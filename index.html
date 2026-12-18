@@ -1,0 +1,4749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="二选一的分步安装引导：电脑 ChatGPT（Codex）安装教程，或手机 DSH GO 安装教程。">
+<meta name="color-scheme" content="light">
+<title>分步安装引导</title>
+<!-- 本地素材预加载：既加快首屏，也确保静态发布时自动打包 assets 目录 -->
+<link rel="preload" as="image" href="assets/bg-dsh.jpg">
+<link rel="preload" as="image" href="assets/beg-sticker.png">
+<link rel="preload" as="image" href="assets/clash-subscribe.png">
+<link rel="preload" as="image" href="assets/clash-home-proxy.png">
+<link rel="preload" as="image" href="assets/ninjacloud-plan-popup.png">
+<link rel="preload" as="image" href="assets/llmrouter-keys.png">
+<link rel="preload" as="image" href="assets/llmrouter-create-key.png">
+<link rel="preload" as="image" href="assets/packycode-models.png">
+<link rel="preload" as="image" href="assets/ccswitch-codex.png">
+<link rel="preload" as="image" href="assets/ccswitch-add-provider.png">
+<link rel="preload" as="image" href="assets/ccswitch-desktop-shortcut.png">
+<link rel="preload" as="image" href="assets/llmrouter-endpoints.png">
+<link rel="preload" as="image" href="assets/chatgpt-login-api.png">
+<link rel="preload" as="image" href="assets/chatgpt-language-zh.png">
+<link rel="preload" as="image" href="assets/clash-mi-ios.png">
+<link rel="preload" as="image" href="assets/clash-meta-create-config.jpg">
+<link rel="preload" as="image" href="assets/clash-meta-url.jpg">
+<link rel="preload" as="image" href="assets/dshgo-home.jpg">
+<style>
+/* ============================================================
+   1. 设计变量与基础样式
+   ============================================================ */
+:root {
+  --primary: #4f5ff0;
+  --primary-600: #3f4edb;
+  --primary-700: #3542ba;
+  --primary-100: #edf0ff;
+  --primary-050: #f6f8ff;
+  --pink: #f58fb6;
+  --sky: #76c8ff;
+  --ink: #1d2744;
+  --ink-2: #4b5777;
+  --ink-3: #63708c;
+  --line: #e5e9f5;
+  --line-strong: #d3daee;
+  --surface: #f7f9fe;
+  --success: #0b7a5d;
+  --success-bg: #eafaf5;
+  --warning: #8a5200;
+  --warning-bg: #fff4dc;
+  --warning-line: #ffd58a;
+  --danger: #d4415b;
+  --danger-bg: #fff1f4;
+  --card: rgba(255, 255, 255, .955);
+  --shadow-card: 0 16px 42px rgba(58, 76, 140, .10), 0 2px 8px rgba(58, 76, 140, .05);
+  --shadow-soft: 0 8px 24px rgba(58, 76, 140, .08);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #eef2fb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+body.no-scroll { overflow: hidden; }
+[hidden] { display: none !important; }
+button, input, a { font-family: inherit; }
+button { color: inherit; }
+h1, h2, h3, p, figure { margin-top: 0; }
+img { max-width: 100%; }
+::selection { background: rgba(79, 95, 240, .2); }
+a { color: var(--primary-700); }
+a:hover { color: var(--primary-600); }
+:focus-visible { outline: 3px solid rgba(79, 95, 240, .46); outline-offset: 2px; }
+#viewHeading:focus { outline: none; }
+#app:focus { outline: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: 8px; left: 12px;
+  z-index: 2000;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: #fff;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: transform .18s ease;
+}
+.skip-link:focus { transform: translateY(0); color: #fff; }
+
+.ico {
+  width: 20px; height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   2. 背景层：本地图片 / 浅色插画兜底 / 白色半透明遮罩
+   ============================================================ */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.bg-layer.is-hidden { opacity: 0; visibility: hidden; }
+.bg-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #dff1ff 0%, #ece8ff 48%, #ffeaf3 100%);
+  transition: opacity .45s ease;
+}
+.bg-art {
+  display: block;
+  width: 100%; height: 100%;
+}
+.bg-photo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.015);
+  transition: opacity .55s ease;
+}
+.bg-layer.has-photo .bg-photo { opacity: 1; }
+/* 窄屏裁切时把大肥鱼保持在画面里 */
+@media (max-width: 820px) {
+  .bg-photo { background-position: 86% bottom; }
+}
+.bg-layer.has-photo .bg-fallback { opacity: 0; }
+.bg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, rgba(250, 252, 255, .78) 0%, rgba(247, 249, 255, .72) 48%, rgba(246, 247, 255, .82) 100%);
+}
+
+/* 背景插画里的轻微动效（尊重减少动态效果偏好） */
+.bg-art .petal { animation: petalDrift 7.5s ease-in-out infinite; transform-origin: center; }
+.bg-art .petal.slow { animation-duration: 10s; animation-delay: -3s; }
+.bg-art .twinkle { animation: twinkle 3.8s ease-in-out infinite; transform-origin: center; }
+.bg-art .twinkle.late { animation-delay: -1.8s; animation-duration: 4.6s; }
+@keyframes petalDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(9px, -13px) rotate(12deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .5; transform: scale(.84); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* ============================================================
+   3. 顶部栏（sticky，不遮挡正文）
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom: 1px solid rgba(224, 229, 245, .88);
+}
+.topbar-inner {
+  max-width: 960px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 4px 4px 2px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .01em;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.brand-mark {
+  width: 36px; height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #4a5ae6 0%, #6d7cff 100%);
+  box-shadow: 0 6px 14px rgba(79, 95, 240, .28);
+}
+.brand-mark svg { width: 21px; height: 21px; display: block; }
+.brand-title {
+  min-width: 0;
+  max-width: 42vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.bg-toggle, .switch-btn, .res-btn {
+  min-height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bg-toggle, .res-btn { min-width: 44px; }
+.bg-toggle:hover, .switch-btn:hover, .res-btn:hover { border-color: rgba(79, 95, 240, .34); color: var(--primary-700); }
+.bg-toggle:active, .switch-btn:active, .res-btn:active { transform: translateY(1px); }
+.res-btn { color: var(--primary-700); border-color: rgba(79, 95, 240, .22); background: #f7f8ff; }
+.res-btn .ico { width: 18px; height: 18px; }
+.switch-short { display: none; }
+.bg-toggle .icon-off { display: none; }
+.bg-toggle[aria-pressed="false"] { background: #f3f5fb; color: var(--ink-3); }
+.bg-toggle[aria-pressed="false"] .icon-on { display: none; }
+.bg-toggle[aria-pressed="false"] .icon-off { display: inline-block; }
+.switch-btn {
+  background: var(--primary-100);
+  border-color: transparent;
+  color: var(--primary-700);
+  padding: 0 14px;
+}
+.switch-btn:hover { background: #e4e9ff; }
+
+/* ============================================================
+   4. 主容器与通用卡片 / 按钮 / 待补充标签
+   ============================================================ */
+.main-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 12px 44px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, .92);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.view { animation: viewRise .28s ease-out both; }
+@keyframes viewRise {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: .02em;
+}
+.eyebrow .ico { width: 15px; height: 15px; }
+
+.pending-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-line);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.55;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.pending-badge::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #e8961f;
+  flex: none;
+}
+.placeholder-copy { color: var(--ink-3); font-weight: 500; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn:disabled {
+  cursor: not-allowed;
+  transform: none;
+  background: #e9ecf5;
+  border-color: #e9ecf5;
+  color: #8f9ab3;
+  box-shadow: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #4352df 0%, #5261ee 100%);
+  color: #fff;
+  box-shadow: 0 9px 20px rgba(79, 95, 240, .24);
+}
+.btn-primary:hover { color: #fff; box-shadow: 0 12px 24px rgba(79, 95, 240, .30); }
+.btn-primary[disabled], .btn-primary:disabled {
+  background: #e9ecf5;
+  color: #8f9ab3;
+  box-shadow: none;
+}
+.btn-secondary {
+  background: #fff;
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+.btn-secondary:hover { background: var(--primary-050); border-color: rgba(79, 95, 240, .36); color: var(--primary-700); }
+.btn-ghost {
+  background: var(--primary-100);
+  color: var(--primary-700);
+}
+.btn-ghost:hover { background: #e2e7ff; color: var(--primary-700); }
+.btn-ghost[disabled], .btn-ghost:disabled { background: #eef1f7; color: #9aa4bb; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #bf344e; color: #fff; }
+.btn-danger-soft { background: var(--danger-bg); border-color: #ffd2db; color: #b9314b; }
+.btn-danger-soft:hover { background: #ffe5ea; border-color: #ffc0cd; color: #a82a42; }
+.btn-sm { min-height: 44px; padding: 0 14px; font-size: 14px; border-radius: 13px; }
+.btn-sm .ico { width: 16px; height: 16px; }
+
+/* ============================================================
+   5. 首页
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 32px 28px;
+  margin-bottom: 20px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .98) 0%, rgba(247, 249, 255, .96) 56%, rgba(255, 244, 250, .96) 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 260px; height: 260px;
+  right: -80px; top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(118, 200, 255, .28) 0%, rgba(118, 200, 255, 0) 68%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 230px; height: 230px;
+  left: -100px; bottom: -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 143, 182, .24) 0%, rgba(245, 143, 182, 0) 70%);
+  pointer-events: none;
+}
+.hero-copy { position: relative; z-index: 1; min-width: 0; max-width: 610px; }
+.hero-title {
+  margin: 14px 0 11px;
+  font-size: clamp(1.9rem, 5.2vw, 2.55rem);
+  line-height: 1.24;
+  letter-spacing: -.02em;
+}
+.hero-sub {
+  margin: 0 0 17px;
+  max-width: 540px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+.hero-trust { display: flex; flex-wrap: wrap; gap: 8px; }
+.trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.trust-chip .ico { width: 15px; height: 15px; color: var(--primary); }
+.hero-art {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: 190px;
+  flex: none;
+  margin-left: auto;
+}
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 14px;
+  margin: 0 4px 12px;
+}
+.section-heading h2 { margin: 0; font-size: 1.16rem; line-height: 1.4; }
+.section-heading p { margin: 0; color: var(--ink-3); font-size: 13px; }
+
+.route-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.route-card {
+  --rc-accent: var(--primary);
+  --rc-soft: var(--primary-100);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 20px;
+  min-width: 0;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.route-card--1 { --rc-accent: #b04a76; --rc-soft: #fff0f6; }
+.route-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--rc-accent), rgba(255, 255, 255, 0));
+  opacity: .85;
+}
+.route-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.route-icon {
+  width: 52px; height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--rc-soft);
+  color: var(--rc-accent);
+}
+.route-icon .ico { width: 27px; height: 27px; stroke-width: 1.75; }
+.route-letter {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--rc-soft);
+  color: var(--rc-accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .03em;
+}
+.route-top .pending-badge { margin-left: auto; }
+.route-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.42rem;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.route-desc {
+  flex: 1;
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+.route-progress { margin-bottom: 16px; }
+.progress-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  margin-bottom: 7px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.progress-meta strong { color: var(--ink); }
+.progress-meta .progress-percent { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--primary-700); }
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e9edf8;
+  overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4a5ae6 0%, #7885ff 100%);
+  transition: width .38s ease;
+}
+.route-cta { width: 100%; min-height: 48px; border-radius: 15px; }
+@media (hover: hover) {
+  .route-card:hover { transform: translateY(-3px); box-shadow: 0 20px 46px rgba(58, 76, 140, .14); border-color: rgba(79, 95, 240, .14); }
+}
+
+/* ============================================================
+   6. 路线页：路线概览 + 步骤条 + 步骤卡片
+   ============================================================ */
+.route-head {
+  padding: 22px 20px 20px;
+  margin-bottom: 12px;
+}
+.route-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.text-btn .ico { width: 16px; height: 16px; }
+.text-btn.danger:hover { background: var(--danger-bg); color: #b9314b; }
+.route-head-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+.route-head h1 {
+  margin: 0;
+  font-size: clamp(1.52rem, 4.4vw, 1.95rem);
+  line-height: 1.32;
+  letter-spacing: -.015em;
+}
+.route-head .route-desc { margin: 6px 0 15px; flex: none; }
+.route-head .route-progress { margin-bottom: 0; }
+
+/* 顶部步骤条：吸附在顶栏下方，手机端横向滑动 */
+.step-nav-wrap {
+  position: sticky;
+  top: 65px;
+  z-index: 80;
+  margin: 0 -4px 12px;
+  padding: 7px 4px;
+}
+.step-nav {
+  padding: 7px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .93);
+  border: 1px solid rgba(255, 255, 255, .96);
+  box-shadow: 0 8px 22px rgba(58, 76, 140, .09);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.step-scroller {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+.step-scroller::-webkit-scrollbar { display: none; }
+.step-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  max-width: min(248px, 72vw);
+  padding: 6px 13px 6px 7px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: #f5f7fc;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.step-btn .step-icon {
+  width: 29px; height: 29px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7ecf8;
+  color: #5c6888;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.step-btn .step-icon .ico { width: 16px; height: 16px; stroke-width: 2.2; }
+.step-btn .step-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.step-btn .step-name.is-pending-name { color: var(--warning); }
+.step-btn.is-done { background: #f1fbf7; color: var(--ink-2); }
+.step-btn.is-done .step-icon { background: #d9f6ec; color: var(--success); }
+.step-btn.is-current { background: var(--primary-100); border-color: rgba(79, 95, 240, .58); color: var(--primary-700); }
+.step-btn.is-current .step-icon { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(79, 95, 240, .26); }
+.step-btn.is-viewing { border-color: var(--primary); box-shadow: 0 5px 14px rgba(79, 95, 240, .15); }
+.step-btn.is-done.is-viewing { background: #fff; }
+.step-btn.is-locked {
+  background: #f2f4f9;
+  color: #929cb4;
+  cursor: not-allowed;
+  opacity: .9;
+}
+.step-btn.is-locked .step-icon { background: #e6e9f2; color: #98a2b8; }
+.step-btn:disabled { pointer-events: none; }
+
+.step-card { padding: 22px 17px 20px; }
+.step-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.step-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.step-count .sep { opacity: .45; margin: 0 3px; }
+.time-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.time-chip > .ico { width: 15px; height: 15px; color: var(--ink-3); }
+.step-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.34rem, 4.4vw, 1.72rem);
+  line-height: 1.38;
+  letter-spacing: -.015em;
+}
+.review-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--primary-050);
+  border: 1px solid #dce3ff;
+  color: var(--primary-700);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.review-banner .ico { width: 17px; height: 17px; margin-top: 2px; }
+
+.goal-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 14px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eff2ff 0%, #f8faff 100%);
+  border: 1px solid #dfe5ff;
+}
+.goal-icon {
+  width: 38px; height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 4px 10px rgba(79, 95, 240, .12);
+}
+.goal-copy { min-width: 0; }
+.box-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--primary-700);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.goal-copy p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.72; }
+
+.step-section { margin-bottom: 22px; }
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.section-title > .ico { width: 18px; height: 18px; color: var(--primary); }
+.sub-count {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #f2f5fb;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.sub-count.is-done { background: var(--success-bg); color: var(--success); }
+
+/* 小步勾选列表 */
+.substep-list { display: flex; flex-direction: column; gap: 9px; }
+.substep {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-height: 54px;
+  padding: 13px 13px;
+  border-radius: 16px;
+  background: #f8f9fe;
+  border: 1.5px solid #e6eaf7;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.substep.is-checked {
+  background: var(--primary-050);
+  border-color: rgba(79, 95, 240, .34);
+}
+.substep.is-readonly { cursor: default; }
+.substep-input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.substep-box {
+  width: 24px; height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 8px;
+  border: 2px solid #c5cde3;
+  background: #fff;
+  color: #fff;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.substep-box .ico {
+  width: 16px; height: 16px;
+  stroke-width: 2.8;
+  opacity: 0;
+  transform: scale(.55);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.substep-input:checked + .substep-box {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.substep-input:checked + .substep-box .ico { opacity: 1; transform: scale(1); }
+.substep-input:focus-visible + .substep-box { outline: 3px solid rgba(79, 95, 240, .46); outline-offset: 3px; }
+.substep-content { min-width: 0; flex: 1; }
+.substep-text { display: block; color: var(--ink); font-size: 15px; line-height: 1.68; overflow-wrap: anywhere; }
+.substep.is-checked .substep-text { color: var(--ink-2); }
+.substep.is-readonly .substep-input:not(:checked) + .substep-box { background: #f4f6fb; border-color: #d8deee; }
+@media (hover: hover) {
+  .substep:not(.is-readonly):hover { border-color: rgba(79, 95, 240, .4); background: #fff; }
+  .substep.is-checked:not(.is-readonly):hover { background: var(--primary-050); }
+}
+
+/* 链接卡片 */
+.link-list { display: flex; flex-direction: column; gap: 10px; }
+.link-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px;
+  border-radius: 17px;
+  background: #f8f9fe;
+  border: 1.5px solid #e6eaf7;
+}
+.link-card.is-pending { border-style: dashed; background: #fafbff; }
+.link-icon {
+  width: 38px; height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--primary);
+  box-shadow: 0 3px 8px rgba(58, 76, 140, .05);
+}
+.link-icon .ico { width: 19px; height: 19px; }
+.link-main { min-width: 0; flex: 1; }
+.link-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-bottom: 2px;
+}
+.link-name { font-size: 15px; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+.link-host {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.link-purpose { margin: 0 0 9px; color: var(--ink-2); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.link-missing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.link-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 图片区 + 占位 + 灯箱缩略图 */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 13px;
+}
+.image-item { margin: 0; min-width: 0; }
+.image-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 460px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #eef2fb;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.image-thumb img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .32s ease;
+}
+.img-zoom-hint {
+  position: absolute;
+  right: 10px; bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(20, 27, 48, .66);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.img-zoom-hint .ico { width: 14px; height: 14px; }
+.img-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(118, 200, 255, .2), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(245, 143, 182, .18), transparent 44%),
+    #f8faff;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.img-fallback .ico { width: 26px; height: 26px; color: #8b97b5; }
+.img-fallback .img-fallback-sub { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.image-thumb.is-broken { cursor: default; }
+.image-thumb.is-broken img, .image-thumb.is-broken .img-zoom-hint, .image-thumb.is-broken .anno-layer { display: none; }
+.image-thumb.is-broken .img-fallback { display: flex; }
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  max-height: 280px;
+  min-height: 172px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1.5px dashed #bdc8e6;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(118, 200, 255, .2), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(245, 143, 182, .18), transparent 44%),
+    #f8faff;
+  color: var(--ink-3);
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.placeholder-icon {
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #8b97b5;
+  box-shadow: 0 6px 16px rgba(78, 92, 140, .10);
+}
+.placeholder-icon .ico { width: 24px; height: 24px; }
+.image-caption {
+  margin: 8px 2px 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.empty-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px dashed #cfd7ec;
+  background: #fafbff;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* 提示 + 完成标准 */
+.info-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 17px;
+  min-width: 0;
+}
+.tip-box { background: #fffaf0; border: 1px solid #ffe0a8; }
+.verify-box { background: #effbf7; border: 1px solid #bae7d7; }
+.info-icon {
+  width: 31px; height: 31px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #fff;
+}
+.info-icon .ico { width: 18px; height: 18px; }
+.tip-box .info-icon { color: #c47a13; }
+.verify-box .info-icon { color: var(--success); }
+.info-copy { min-width: 0; }
+.info-copy h3 { margin: 2px 0 3px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.tip-box h3 { color: var(--warning); }
+.verify-box h3 { color: #0a765a; }
+.info-copy p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+
+/* 底部操作区 */
+.step-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 19px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.action-status { min-height: 24px; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+.action-status > span { display: inline-flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+.action-status .ico { width: 17px; height: 17px; margin-top: 2px; }
+.status-warn { color: var(--warning); }
+.status-ok { color: #0a765a; font-weight: 700; }
+.action-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+.action-buttons .btn { width: 100%; }
+.btn-next { min-height: 50px; padding: 0 22px; border-radius: 16px; font-size: 15.5px; }
+
+/* ============================================================
+   7. 完成页
+   ============================================================ */
+.done-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 18px 24px;
+  text-align: center;
+}
+.done-card::before {
+  content: "";
+  position: absolute;
+  width: 270px; height: 270px;
+  top: -150px; right: -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(118, 200, 255, .26) 0%, rgba(118, 200, 255, 0) 68%);
+  pointer-events: none;
+}
+.done-art { width: 124px; height: 124px; margin: 0 auto 8px; position: relative; z-index: 1; }
+.done-art svg { display: block; width: 100%; height: 100%; }
+.done-card h1 {
+  margin: 11px 0 8px;
+  font-size: clamp(1.65rem, 5vw, 2.2rem);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+.done-desc { margin: 0 auto 18px; max-width: 540px; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+.done-desc strong { color: var(--ink); }
+.done-progress { max-width: 430px; margin: 0 auto 22px; text-align: left; }
+.done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; position: relative; z-index: 1; }
+.done-reset-row { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line-strong); position: relative; z-index: 1; }
+.done-hint { margin: 10px 0 0; color: var(--ink-3); font-size: 12.5px; line-height: 1.6; }
+
+/* 空状态 */
+.empty-card { padding: 28px 20px; text-align: center; color: var(--ink-2); }
+.empty-card p { margin: 10px 0 0; }
+
+/* ============================================================
+   8. 页脚 / 存储提示 / 灯箱 / 弹窗 / 轻提示
+   ============================================================ */
+.site-footer { display: flex; justify-content: center; margin-top: 20px; }
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(255, 255, 255, .96);
+  box-shadow: 0 4px 14px rgba(58, 76, 140, .06);
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: center;
+}
+.footer-pill .ico { width: 15px; height: 15px; color: var(--primary); }
+
+.storage-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-line);
+  color: #744500;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.storage-banner .ico { width: 18px; height: 18px; margin-top: 2px; flex: none; color: #c47a13; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(17, 23, 46, .84);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+  animation: fadeIn .18s ease-out;
+}
+.lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: min(94vw, 1100px);
+  max-height: 94vh;
+  cursor: zoom-out;
+}
+.lightbox-close {
+  position: absolute;
+  top: -6px; right: -2px;
+  z-index: 2;
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3);
+  background: rgba(20, 26, 50, .76);
+  color: #fff;
+  cursor: pointer;
+}
+.lightbox-close .ico { width: 22px; height: 22px; }
+.lightbox-close:focus-visible { outline-color: #fff; }
+#lightboxImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 78vh;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .42);
+  object-fit: contain;
+}
+.lightbox-caption {
+  margin: 0;
+  max-width: min(94vw, 760px);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+  overflow-wrap: anywhere;
+}
+.lightbox-caption .pending-badge { color: var(--warning); text-shadow: none; }
+.lightbox-caption .placeholder-copy { color: rgba(255, 255, 255, .8); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+  background: rgba(22, 29, 56, .54);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fadeIn .18s ease-out;
+}
+.modal-card {
+  width: min(100%, 420px);
+  padding: 24px 20px 20px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 26px 74px rgba(22, 29, 56, .3);
+  text-align: center;
+  animation: modalIn .22s ease-out both;
+}
+.modal-icon {
+  width: 54px; height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.modal-icon .ico { width: 26px; height: 26px; }
+.modal-card h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+.modal-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
+.modal-card p strong { color: var(--ink); }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1300;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: rgba(25, 32, 58, .94);
+  color: #fff;
+  box-shadow: 0 14px 36px rgba(16, 22, 44, .28);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============================================================
+   8.5 醒目警告条 / 使用须知弹窗 / 图片标注
+   ============================================================ */
+.alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 17px;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.alert-box .alert-icon {
+  width: 31px; height: 31px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #fff;
+}
+.alert-box .alert-icon .ico { width: 18px; height: 18px; }
+.alert-copy { min-width: 0; }
+.alert-copy h3 { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+.alert-copy p { margin: 0; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.alert-copy ul { margin: 4px 0 0; padding-left: 18px; }
+.alert-copy li { margin: 3px 0; font-size: 13.8px; line-height: 1.7; overflow-wrap: anywhere; }
+.alert-danger { background: var(--danger-bg); border-color: #ffc2ce; color: #8f2436; }
+.alert-danger .alert-icon { color: #c2334d; }
+.alert-danger h3 { color: #7d1f2f; }
+.alert-danger strong { color: #7d1f2f; }
+.alert-warn { background: var(--warning-bg); border-color: var(--warning-line); color: #744500; }
+.alert-warn .alert-icon { color: #c47a13; }
+.alert-warn h3 { color: var(--warning); }
+.route-head .alert-box { margin-top: 12px; }
+.step-card .alert-box { margin-bottom: 12px; }
+.done-card .alert-box { margin-top: 14px; text-align: left; }
+
+/* 使用须知（免责）弹窗：比确认弹窗更宽，内容左对齐可滚动 */
+.modal-card--wide {
+  width: min(100%, 560px);
+  max-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+}
+/* 内容区可滚动，底部「不同意 / 同意」始终可见 */
+.gate-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.modal-card--wide .modal-actions { flex: none; margin-top: 14px; }
+.modal-card--wide .modal-icon { margin: 0 0 12px; }
+.modal-card--wide h2 { font-size: 19px; }
+.gate-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.gate-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.gate-item .gate-num {
+  flex: none;
+  width: 22px; height: 22px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+}
+.gate-item.is-danger {
+  background: var(--danger-bg);
+  border-color: #ffc2ce;
+  color: #8f2436;
+  font-weight: 700;
+}
+.gate-item.is-danger .gate-num { background: #fff; border-color: #ffc2ce; color: #b9314b; }
+.gate-note { margin: 12px 0 0; color: var(--ink-3); font-size: 13px; line-height: 1.65; }
+.modal-actions .btn[disabled] { opacity: .6; cursor: not-allowed; box-shadow: none; }
+.modal-card--wide .modal-actions .btn { white-space: nowrap; }
+/* 窄屏时两个按钮上下排列，避免「我已阅读并同意（5）」被挤断行 */
+@media (max-width: 480px) {
+  .modal-card--wide .modal-actions { grid-template-columns: 1fr; }
+}
+
+/* 未同意须知时，下载链接区域保持锁定 */
+.gate-locked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed #ffc2ce;
+  background: #fff5f7;
+  color: #8f2436;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.gate-locked .gate-locked-title { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+.gate-locked .ico { width: 18px; height: 18px; }
+
+/* 图片标注：高亮框 + 序号 pin（按百分比定位，缩放自动对齐） */
+.image-thumb.is-contain {
+  aspect-ratio: var(--img-ratio, 16 / 10);
+  max-height: none;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.image-thumb.is-contain img { object-fit: contain; }
+.image-thumb.is-portrait {
+  width: min(100%, 330px);
+  margin: 0 auto;
+  max-height: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+.anno-layer { position: absolute; inset: 0; pointer-events: none; }
+.anno-ring {
+  position: absolute;
+  border: 2.5px solid #ff2f63;
+  border-radius: 9px;
+  box-shadow: 0 0 0 3px rgba(255, 47, 99, .18), 0 2px 12px rgba(120, 10, 40, .18);
+}
+.anno-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 25px; height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #ff2f63;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(160, 16, 52, .38);
+}
+.anno-legend { margin: 10px 2px 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.anno-legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.anno-legend .anno-num {
+  flex: none;
+  width: 22px; height: 22px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff2f63;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.lightbox-stage { position: relative; display: inline-block; line-height: 0; max-width: 94vw; }
+.lightbox-stage .anno-pin { width: 30px; height: 30px; font-size: 14px; }
+.lightbox-stage .anno-ring { border-width: 3px; }
+
+/* ============================================================
+   9. 响应式：手机优先，≥480 / ≥700 / ≥860 逐级增强
+   ============================================================ */
+@media (max-width: 420px) {
+  .brand-title { max-width: 100px; font-size: 15.5px; }
+  .switch-btn { padding: 0 12px; font-size: 13.5px; }
+  .bg-toggle, .res-btn { padding: 0; width: 44px; }
+  .bg-toggle .top-label, .res-btn .top-label { display: none; }
+  .switch-full { display: none; }
+  .switch-short { display: inline; }
+}
+@media (min-width: 480px) {
+  .main-wrap { padding: 20px 18px 52px; }
+  .route-card { padding: 24px 22px 22px; }
+  .route-head { padding: 24px 24px 21px; }
+  .step-card { padding: 25px 24px 23px; }
+  .done-card { padding: 34px 24px 26px; }
+  .done-actions .btn { min-width: 156px; }
+  .link-card { padding: 14px; }
+  .goal-box { padding: 15px 16px; }
+}
+@media (min-width: 640px) {
+  .topbar-inner { padding: 0 22px; }
+  .hero { padding: 34px 34px 30px; }
+  .hero-copy { padding-right: 10px; }
+  .hero-art { display: block; }
+  .step-actions { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+  .action-status { flex: 1; }
+  .action-buttons { flex: none; }
+  .action-buttons .btn { width: auto; }
+  .info-panels { grid-template-columns: 1fr 1fr; }
+  .image-grid { grid-template-columns: 1fr; }
+  .done-card { padding: 38px 34px 28px; }
+  .modal-card { padding: 28px 26px 24px; }
+}
+@media (min-width: 700px) {
+  .route-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero { padding: 38px 38px 34px; }
+  .step-nav-wrap { margin-left: -4px; margin-right: -4px; }
+  .step-card { padding: 28px 30px 26px; }
+  .route-head { padding: 26px 28px 24px; }
+}
+@media (min-width: 860px) {
+  .main-wrap { padding: 26px 24px 60px; }
+  .step-scroller { gap: 8px; }
+}
+@media (max-width: 380px) {
+  .step-card { padding: 19px 14px 18px; }
+  .route-head { padding: 19px 16px 18px; }
+  .route-card { padding: 20px 17px 18px; }
+  .link-card { gap: 9px; padding: 12px; }
+  .link-icon { width: 34px; height: 34px; border-radius: 11px; }
+  .link-icon .ico { width: 17px; height: 17px; }
+  .substep { padding: 12px; gap: 10px; }
+  .goal-box { padding: 13px; gap: 10px; }
+  .goal-icon { width: 34px; height: 34px; }
+}
+
+/* ============================================================
+   8.8 彩色重点文字 / 登录路线卡 / 乞求表情包 / 资源速查 / 跳过提示
+   ============================================================ */
+.txt-red { color: #d5344f; font-weight: 800; }
+.txt-blue { color: #3d4ddb; font-weight: 800; }
+.txt-orange { color: #b45309; font-weight: 800; }
+.txt-green { color: #0b7a5d; font-weight: 800; }
+.txt-pink { color: #c0267a; font-weight: 800; }
+
+/* 乞求表情包 */
+.sticker-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px 16px 12px 10px;
+  border-radius: 20px;
+  border: 1.5px solid #ffd0e2;
+  background: linear-gradient(135deg, #fff7fb 0%, #f5f7ff 100%);
+}
+.sticker-img {
+  flex: none;
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .7);
+}
+.sticker-copy { min-width: 0; }
+.sticker-title { display: block; font-size: 15px; font-weight: 800; color: #a32462; margin-bottom: 4px; }
+.sticker-text { margin: 0; font-size: 14px; line-height: 1.7; color: #5b4360; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .sticker-box { gap: 10px; padding: 10px 12px 10px 8px; }
+  .sticker-img { width: 94px; height: 94px; }
+}
+
+/* 登录路线 / 方案卡片 */
+.paths-wrap { display: grid; gap: 12px; }
+.paths-note { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-3); }
+.path-card {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--primary);
+  background: #fff;
+  padding: 15px 16px;
+  box-shadow: 0 6px 18px rgba(58, 76, 140, .06);
+}
+.path-card.tone-pink { border-left-color: #f58fb6; }
+.path-card.tone-green { border-left-color: #2bb48b; }
+.path-card.tone-orange { border-left-color: #f0a23a; }
+.path-card.tone-sky { border-left-color: #5bb8f5; }
+.path-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.path-badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 12px; font-weight: 800;
+}
+.path-card.tone-pink .path-badge { background: #fff0f6; color: #b32466; }
+.path-card.tone-green .path-badge { background: #e9faf4; color: #0b7a5d; }
+.path-card.tone-orange .path-badge { background: #fff4e2; color: #9a5708; }
+.path-card.tone-sky .path-badge { background: #eaf6ff; color: #176a9e; }
+.path-title { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.path-desc { margin: 0 0 8px; font-size: 14px; line-height: 1.75; color: var(--ink-2); overflow-wrap: anywhere; }
+.path-bullets { margin: 8px 0 0; padding-left: 0; list-style: none; display: grid; gap: 7px; }
+.path-bullets li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 13.8px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.path-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 3px; top: .68em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #8a98f5;
+}
+.path-links { margin-top: 12px; }
+.path-disclaimer {
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #fff8e9;
+  border: 1px solid #ffe2ad;
+  color: #8a5200;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.path-card .link-card { background: #fafbff; box-shadow: none; }
+.path-card .empty-panel { margin-top: 10px; }
+
+/* 可选跳过本步 */
+.skip-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed #c9d2f7;
+  background: #f7f9ff;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.skip-box p { margin: 0; }
+.skip-box .btn { width: auto; }
+
+/* 联系作者 + 完成页收尾 */
+.contact-card { margin-top: 18px; padding: 16px 18px; display: grid; gap: 10px; }
+.contact-heading { margin: 0; }
+.contact-heading h2 { font-size: 16px; }
+.contact-heading p { margin: 2px 0 0; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.contact-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px; font-weight: 800; letter-spacing: .3px;
+  color: var(--ink);
+  background: #f2f5ff;
+  border: 1.5px dashed #b9c4ff;
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+.contact-note { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+.contact-reminder {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cfe0ff;
+  background: #f3f8ff;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.done-final { margin: 4px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.6; }
+.done-view .contact-card { margin-top: 14px; }
+.download-tip { margin-top: 14px; padding: 14px 16px; border: 1.5px solid #ffd9a8; background: #fff8ef; }
+.download-tip-head { display: flex; align-items: center; gap: 8px; }
+.download-tip-head .ico { width: 18px; height: 18px; flex: none; color: #c77800; }
+.download-tip-head h2 { margin: 0; font-size: 15px; color: #8a5200; }
+.download-tip p { margin: 8px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
+
+/* 资源速查：首页区块 + 弹窗 */
+.home-resources { margin-top: 12px; padding: 6px 18px; }
+.home-res-heading { margin-top: 22px; }
+.resources-body { display: grid; gap: 16px; }
+.resource-group { display: grid; gap: 8px; }
+.resource-group-title {
+  margin: 0;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 14.5px; font-weight: 800; color: var(--ink);
+}
+.resource-group-title .count { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.resource-list { display: grid; gap: 8px; }
+.resource-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.home-resources .resource-item { background: #fbfcff; }
+.resources-locked-note {
+  margin: 2px 0 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px dashed #ffd0a8;
+  background: #fff8ef;
+  color: #8a5200;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.resources-locked-note .ico { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.resource-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.resource-name { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+.resource-source {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-050);
+  color: var(--primary-700);
+  font-size: 11.5px; font-weight: 700;
+}
+.resource-purpose { margin: 0; font-size: 12.8px; line-height: 1.65; color: var(--ink-3); overflow-wrap: anywhere; }
+.resource-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.resource-actions .btn { min-height: 44px; }
+.modal-card--resources {
+  width: min(100%, 760px);
+  max-height: min(88vh, 760px);
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.resources-modal-head {
+  flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.resources-modal-head h2 { margin: 0; font-size: 18px; }
+.resources-modal-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+.modal-close-btn {
+  flex: none;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.modal-close-btn:hover { border-color: rgba(79, 95, 240, .34); color: var(--primary-700); }
+.modal-close-btn .ico { width: 20px; height: 20px; }
+.resources-modal-body { padding: 16px 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 480px) {
+  .home-resources { padding: 2px 12px; }
+  .resources-modal-head { padding: 12px 14px; }
+  .resources-modal-body { padding: 12px 14px 18px; }
+  .path-card { padding: 13px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#app"><span>跳到主要内容</span></a>
+
+<!-- ===== 背景层：本地背景图（有则显示）/ 内联 SVG 浅色插画兜底 / 浅白半透明遮罩 ===== -->
+<div class="bg-layer" id="bgLayer" aria-hidden="true">
+  <div class="bg-fallback">
+    <svg class="bg-art" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfeaff"/>
+          <stop offset=".46" stop-color="#e7e6ff"/>
+          <stop offset="1" stop-color="#ffe6f1"/>
+        </linearGradient>
+        <radialGradient id="bgOrb" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fffdf3" stop-opacity=".98"/>
+          <stop offset=".44" stop-color="#fff1d2" stop-opacity=".56"/>
+          <stop offset="1" stop-color="#fff1d2" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bgCloud" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#edf2ff"/>
+        </linearGradient>
+        <linearGradient id="bgFlower" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffd7e6"/>
+          <stop offset="1" stop-color="#ffb3d0"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1440" height="960" fill="url(#bgSky)"/>
+      <circle cx="1136" cy="198" r="340" fill="url(#bgOrb)"/>
+      <circle cx="1136" cy="198" r="94" fill="#fffdf5" opacity=".74"/>
+      <circle cx="1136" cy="198" r="138" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2"/>
+      <circle cx="1136" cy="198" r="188" fill="none" stroke="#ffffff" stroke-opacity=".26" stroke-width="2" stroke-dasharray="4 15"/>
+
+      <!-- 云朵 -->
+      <g fill="url(#bgCloud)" opacity=".9">
+        <g transform="translate(96 252)">
+          <ellipse cx="172" cy="76" rx="176" ry="37"/>
+          <circle cx="84" cy="56" r="44"/>
+          <circle cx="148" cy="32" r="64"/>
+          <circle cx="220" cy="50" r="50"/>
+          <circle cx="276" cy="69" r="31"/>
+        </g>
+        <g transform="translate(886 366) scale(.94)">
+          <ellipse cx="172" cy="76" rx="176" ry="37"/>
+          <circle cx="84" cy="56" r="44"/>
+          <circle cx="148" cy="32" r="64"/>
+          <circle cx="220" cy="50" r="50"/>
+          <circle cx="276" cy="69" r="31"/>
+        </g>
+        <g transform="translate(520 108) scale(.52)" opacity=".72">
+          <ellipse cx="172" cy="76" rx="176" ry="37"/>
+          <circle cx="84" cy="56" r="44"/>
+          <circle cx="148" cy="32" r="64"/>
+          <circle cx="220" cy="50" r="50"/>
+          <circle cx="276" cy="69" r="31"/>
+        </g>
+      </g>
+
+      <!-- 远山 -->
+      <path d="M0 742 C180 680 330 716 520 752 C740 794 900 652 1120 680 C1270 700 1360 668 1440 632 L1440 960 L0 960 Z" fill="#b9c9ff" opacity=".62"/>
+      <path d="M0 812 C220 746 420 790 640 814 C860 838 1040 742 1240 764 C1330 774 1400 760 1440 744 L1440 960 L0 960 Z" fill="#d1c5ff" opacity=".58"/>
+      <path d="M0 884 C240 836 460 872 700 892 C980 914 1170 844 1440 862 L1440 960 L0 960 Z" fill="#ffdfee" opacity=".62"/>
+
+      <!-- 樱花枝 -->
+      <g fill="none" stroke="#9e92ce" stroke-linecap="round" opacity=".62">
+        <path d="M-10 104 C78 86 158 108 238 176" stroke-width="5"/>
+        <path d="M102 108 C132 76 174 64 218 74" stroke-width="3"/>
+        <path d="M42 96 C56 66 78 48 108 38" stroke-width="2.5"/>
+        <path d="M192 142 C210 130 232 128 250 136" stroke-width="2"/>
+      </g>
+      <g fill="url(#bgFlower)" opacity=".82">
+        <g transform="translate(218 74)">
+          <circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-3" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-3" r="7"/>
+          <circle cx="0" cy="0" r="4" fill="#fff6fa"/>
+        </g>
+        <g transform="translate(108 38) scale(.9)">
+          <circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-3" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-3" r="7"/>
+          <circle cx="0" cy="0" r="4" fill="#fff6fa"/>
+        </g>
+        <g transform="translate(166 94) scale(.82)">
+          <circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-3" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-3" r="7"/>
+          <circle cx="0" cy="0" r="4" fill="#fff6fa"/>
+        </g>
+        <g transform="translate(246 184) scale(.72)">
+          <circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-3" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-3" r="7"/>
+          <circle cx="0" cy="0" r="4" fill="#fff6fa"/>
+        </g>
+        <g transform="translate(58 86) scale(.68)">
+          <circle cx="0" cy="-9" r="7"/><circle cx="9" cy="-3" r="7"/><circle cx="6" cy="8" r="7"/><circle cx="-6" cy="8" r="7"/><circle cx="-9" cy="-3" r="7"/>
+          <circle cx="0" cy="0" r="4" fill="#fff6fa"/>
+        </g>
+      </g>
+      <circle cx="84" cy="102" r="4" fill="#ffd0e1" opacity=".8"/>
+      <circle cx="138" cy="66" r="3" fill="#ffd0e1" opacity=".75"/>
+      <circle cx="190" cy="122" r="3.5" fill="#ffd0e1" opacity=".7"/>
+
+      <!-- 飘落花瓣 -->
+      <g transform="translate(360 176) rotate(24)">
+        <g class="petal"><path d="M0 0C11-14 30-13 36 2 28 21 8 25 0 0Z" fill="#ffaed0" opacity=".68"/></g>
+      </g>
+      <g transform="translate(1286 484) rotate(-28)">
+        <g class="petal slow"><path d="M0 0C10-12 27-11 33 2 25 19 7 22 0 0Z" fill="#ffb5d3" opacity=".62"/></g>
+      </g>
+      <g transform="translate(1178 590) rotate(42) scale(.82)">
+        <g class="petal slow"><path d="M0 0C11-14 30-13 36 2 28 21 8 25 0 0Z" fill="#ffd0e3" opacity=".74"/></g>
+      </g>
+      <g transform="translate(116 520) rotate(-18) scale(.78)">
+        <g class="petal"><path d="M0 0C10-12 27-11 33 2 25 19 7 22 0 0Z" fill="#ffbfd9" opacity=".62"/></g>
+      </g>
+      <g transform="translate(744 156) rotate(54) scale(.62)">
+        <g class="petal slow"><path d="M0 0C11-14 30-13 36 2 28 21 8 25 0 0Z" fill="#ffc4dc" opacity=".64"/></g>
+      </g>
+      <g transform="translate(1376 250) rotate(12) scale(.7)">
+        <g class="petal"><path d="M0 0C10-12 27-11 33 2 25 19 7 22 0 0Z" fill="#ffb5d3" opacity=".56"/></g>
+      </g>
+
+      <!-- 星星 / 闪光 -->
+      <g fill="#ffffff">
+        <g transform="translate(430 148) scale(.9)"><path class="twinkle" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+        <g transform="translate(806 88) scale(.64)"><path class="twinkle late" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+        <g transform="translate(1338 356) scale(.8)"><path class="twinkle" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+        <g transform="translate(88 406) scale(.7)"><path class="twinkle late" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+        <g transform="translate(624 300) scale(.5)"><path class="twinkle" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+        <g transform="translate(1032 108) scale(.5)"><path class="twinkle late" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+        <g transform="translate(1216 688) scale(.54)"><path class="twinkle" d="M0-16Q2-3 16 0Q2 3 0 16Q-2 3-16 0Q-2-3 0-16Z"/></g>
+      </g>
+      <g fill="none" stroke="#8495c9" stroke-width="2.4" stroke-linecap="round" opacity=".4">
+        <path d="M1018 310 q 9 -9 18 0 q 9 -9 18 0"/>
+        <path d="M1072 288 q 7 -7 14 0 q 7 -7 14 0"/>
+      </g>
+    </svg>
+  </div>
+  <div class="bg-photo" id="bgPhoto"></div>
+  <div class="bg-veil"></div>
+</div>
+
+<!-- ===== 顶部栏 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" id="brandBtn" data-action="go-home" aria-label="返回路线选择">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M12 2.7l1.9 5.6 5.7 2-5.7 2L12 18l-1.9-5.7-5.7-2 5.7-2L12 2.7z" fill="currentColor"/>
+          <circle cx="19" cy="5" r="1.5" fill="currentColor" opacity=".82"/>
+        </svg>
+      </span>
+      <span class="brand-title" id="brandTitle">分步安装引导</span>
+    </button>
+    <div class="top-actions">
+      <button type="button" class="res-btn" id="resourcesBtn" data-action="open-resources" aria-label="打开资源速查">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4.5 4.5 0 006.4 0l2.2-2.2a4.5 4.5 0 00-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-2.2 2.2a4.5 4.5 0 006.4 6.4l1.2-1.2"/></svg>
+        <span class="top-label">资源</span>
+      </button>
+      <button type="button" class="bg-toggle" id="bgToggle" data-action="toggle-bg" aria-pressed="true" aria-label="显示背景" title="隐藏背景">
+        <svg class="ico icon-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="ico icon-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 6c.46-.08.93-.12 1.4-.12 6 0 9.5 6.12 9.5 6.12a16.8 16.8 0 01-2.55 3.24M6.2 7.2A16.5 16.5 0 002.5 12s3.5 6.5 9.5 6.5c1.2 0 2.3-.24 3.3-.62"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+        <span class="top-label">背景</span>
+      </button>
+      <button type="button" class="switch-btn" id="switchBtn" data-action="go-home" aria-label="切换路线" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg>
+        <span class="switch-full">切换路线</span><span class="switch-short" aria-hidden="true">路线</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 主内容区 ===== -->
+<main class="main-wrap" id="app" tabindex="-1">
+  <div class="storage-banner" id="storageBanner" role="alert" hidden>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>
+    <span>当前浏览器无法使用本地存储（可能处于隐私模式或无痕窗口）。页面仍可正常使用，但刷新或关闭后不会保留勾选和步骤进度。</span>
+  </div>
+  <div id="viewRoot"></div>
+  <footer class="site-footer">
+    <div class="footer-pill">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 2.8v5.4c0 4.4-2.8 7.7-7 9.8-4.2-2.1-7-5.4-7-9.8V5.8L12 3z"/><path d="M8.8 12l2.2 2.2 4.2-4.5"/></svg>
+      <span>进度只保存在本机浏览器，不会上传，也不收集任何个人信息。</span>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== 图片放大灯箱（点击任意处 / 手机单击即可关闭） ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭图片预览">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" alt="图片放大预览">
+      <span class="anno-layer" id="lightboxAnno" aria-hidden="true"></span>
+    </span>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<!-- ===== 重置进度二次确认弹窗 ===== -->
+<div class="modal-backdrop" id="resetModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc">
+    <div class="modal-icon" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24" focusable="false"><path d="M4.5 12a7.5 7.5 0 101.9-5"/><path d="M4.5 4.5V9H9"/><path d="M12 8.5v4.5M12 16.2h.01"/></svg>
+    </div>
+    <h2 id="resetModalTitle">重置进度？</h2>
+    <p id="resetModalDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="resetCancelBtn" data-modal-action="cancel"><span>取消</span></button>
+      <button type="button" class="btn btn-danger" id="resetConfirmBtn" data-modal-action="confirm"><span>确认重置</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 使用须知 / 免责弹窗：同意后才显示下载地址 ===== -->
+<div class="modal-backdrop" id="gateModal" hidden>
+  <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="gateModalTitle" aria-describedby="gateModalIntro">
+    <div class="gate-body">
+      <div class="modal-icon" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24" focusable="false"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>
+      </div>
+      <h2 id="gateModalTitle">使用前请先阅读</h2>
+      <p id="gateModalIntro"></p>
+      <ul class="gate-list" id="gateModalList"></ul>
+      <p class="gate-note" id="gateModalNote"></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="gateDeclineBtn" data-gate-action="decline"><span>不同意</span></button>
+      <button type="button" class="btn btn-primary" id="gateAgreeBtn" data-gate-action="agree" disabled><span>我已阅读并同意</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 资源速查弹窗：汇总全站所有链接，随时打开 / 复制 ===== -->
+<div class="modal-backdrop" id="resourcesModal" hidden>
+  <div class="modal-card modal-card--resources" role="dialog" aria-modal="true" aria-labelledby="resourcesModalTitle">
+    <div class="resources-modal-head">
+      <div>
+        <h2 id="resourcesModalTitle">资源速查</h2>
+        <p>所有步骤里的链接都汇总在这里，不用往前翻。</p>
+      </div>
+      <button type="button" class="modal-close-btn" data-action="close-resources" aria-label="关闭资源速查">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="resources-modal-body" id="resourcesBody"></div>
+  </div>
+</div>
+
+<!-- ===== 轻提示 ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* ============================================================
+ * SITE_CONFIG：全站唯一内容数据源
+ * ------------------------------------------------------------
+ * 修改步骤、链接、图片、标题或背景图时，只需要改这里。
+ * 约定：文本留空，或文本中包含「待补充」三个字，页面会自动显示
+ *       醒目的「待补充」标签；补齐内容后标签会自动消失。
+ *
+ * 字段说明：
+ *   title / subtitle       页面标题与首页说明
+ *   backgroundImage        背景图相对路径，例如 'assets/bg.jpg'；留空用内置浅色插画
+ *   彩色重点文字           任意文本可用 [[red:文字]] [[blue:文字]] [[orange:文字]]
+ *                          [[green:文字]] [[pink:文字]] 给重点内容加颜色和加粗
+ *   tracks[]               路线列表（可两条，也可增删）
+ *     id                   路线唯一标识（英文、数字、短横线）
+ *     name / desc          路线名称与一句简介
+ *     icon                 desktop（电脑）/ phone（手机）/ sparkle（通用）
+ *     steps[]              步骤列表
+ *       id                 步骤唯一标识（在本路线内不要重复）
+ *       title / time       步骤标题 / 预计时间（如 '约 5 分钟'）
+ *       goal               这一步的目标
+ *       substeps[]         { id, text } 小步清单，id 在本步骤内不要重复
+ *       links[]            { name, url, purpose }，url 需以 https:// 开头
+ *       paths              可选：分组路线卡（如三条登录路线任选其一）
+ *                          { title, note, items: [{ badge, title, tone, desc, bullets[], links[], disclaimer }] }
+ *       sticker            可选：表情包块 { src, alt, title, text }，显示在目标下方
+ *       optional           可选：允许跳过本步 { buttonLabel, note, confirmTitle, confirmDesc, confirmButton }
+ *       images[]           { src, caption }，src 填相对路径，如 'assets/step1.png'
+ *                          可选 width / height：原图像素宽高，用于完整显示不裁切
+ *                          可选 annotations[]：{ box:[左,上,右,下]（0~1 比例）, text }
+ *                          会在图上画高亮框 + 序号，并在图下方列出对应说明
+ *       hideLinks          true 表示这一步不需要链接（不显示「待补充」占位）
+ *       hideImages         true 表示这一步不需要配图（不显示「待补充」占位）
+ *       warning            这一步的醒目警告（红框），例如临时订阅随时失效
+ *       gate               进入这一步前必须同意的使用须知弹窗
+ *                          { title, intro, items[], countdown, note, agreeText, declineText }
+ *                          items 可以是字符串，或 { text, level:'danger' }
+ *       tip / verify       注意提示 / 完成标准
+ *     notice               路线级醒目提醒 { title, items[] }，显示在路线头部与完成页
+ * ============================================================ */
+const SITE_CONFIG = {
+  title: '分步安装引导',
+  subtitle: '电脑装 ChatGPT（Codex），还是手机装 DSH GO？选一条路线，跟着小步逐个打勾。',
+  backgroundImage: 'assets/bg-dsh.jpg',
+  contact: {
+    wechat: '_gptinstall',
+    label: '作者微信（点击复制）',
+    note: '加我微信请[[red:备注来意]]，否则不通过。我可以[[green:免费发所有安装包]]：电脑端 Clash Verge / ChatGPT（Codex）/ CC Switch，手机端 Clash Meta / Clash Mi / DSH GO 等，[[green:无需🪜]]。',
+    reminder: '电脑端改完 CC Switch 要[[red:重启 GPT]] 才生效；国外软件需[[blue:开启系统代理（挂🪜）]]；[[green:手机版 DSH GO 本身无需🪜]]。'
+  },
+  downloadTip: {
+    title: '下载慢 / 打不开怎么办（电脑手机通用）',
+    text: 'GitHub / F-Droid 直链慢，多半是[[orange:还没开代理（🪜）]]。两个办法：① 把下载链接发给任意一个 AI，让它[[blue:换源]]生成国内加速直链，快很多；② [[blue:电脑手机互传]]——电脑下载好用微信 / QQ 传到手机，或手机下载好传回电脑。本页所有 GitHub / F-Droid 直链都适用。'
+  },
+
+  tracks: [
+    {
+      id: 'pc-codex',
+      name: '电脑 ChatGPT（Codex）安装教程',
+      icon: 'desktop',
+      desc: '先装 Clash Verge 打通代理，再注册自己的机场（1 元试用），最后安装 ChatGPT（Codex）并用 CC Switch 配好 API 登录。',
+      notice: {
+        title: '使用前必读（很重要）',
+        items: [
+          '禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。',
+          '只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。',
+          '需要代理时请改用手机热点等非校园网网络，风险与责任自负。'
+        ]
+      },
+      steps: [
+        {
+          id: 's1',
+          title: '下载 Clash Verge 安装包',
+          time: '约 5 分钟',
+          goal: '拿到 Windows 版安装包 Clash.Verge_2.6.0_x64-setup.exe。三个渠道任选一个能用的即可。',
+          gate: {
+            title: '开始前请先阅读使用须知',
+            intro: '本页面只是操作说明。继续之前，请确认你能遵守下面几条：',
+            items: [
+              '文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。',
+              { text: '严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。', level: 'danger' },
+              '如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。',
+              '页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。',
+              '本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。'
+            ],
+            countdown: 5,
+            note: '同意后才会显示下面的下载地址；不同意会回到路线选择页。',
+            agreeText: '我已阅读并同意',
+            declineText: '不同意，返回'
+          },
+          substeps: [
+            { id: 'a', text: '已阅读并同意上面的使用须知（同意后下载链接才会出现）。' },
+            { id: 'b', text: '先试官方 Releases；国内直连很慢或打不开，就改用下面的换源直链。' },
+            { id: 'c', text: '换源也失效时，用百度网盘链接下载（提取码 r4db）。' },
+            { id: 'd', text: '下载 Windows x64 安装包 Clash.Verge_2.6.0_x64-setup.exe，并确认文件已下载完整。' }
+          ],
+          links: [
+            {
+              name: '官方 Releases（GitHub）',
+              url: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+              purpose: '官方发布页，版本最全。国内没有代理时下载会很慢；没有 GitHub 账号也可能不方便，这时用下面的换源。'
+            },
+            {
+              name: '换源直链 ①（gh.dpik.top）',
+              url: 'https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe',
+              purpose: '国内加速直链，点开直接下载 2.6.0 的 x64 安装包。镜像随时可能失效，失效就换下一个。'
+            },
+            {
+              name: '换源直链 ②（gh-proxy.com）',
+              url: 'https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe',
+              purpose: '备用加速直链，同样直接下载 2.6.0 x64 安装包。镜像随时可能失效。'
+            },
+            {
+              name: '百度网盘（提取码 r4db）',
+              url: 'https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db',
+              purpose: '前两种都下不动时的兜底下载。打开后输入提取码 r4db 保存或下载。'
+            }
+          ],
+          images: [],
+          hideImages: true,
+          warning: '[[red:禁止在校园网下使用代理，会被学校通报]]；请文明用网，只用于查资料和 AI。',
+          tip: '国内直连 GitHub 很慢；两个换源链接随时可能失效，一个不行就换另一个，再不行走百度网盘。',
+          verify: '本地已经拿到 Clash.Verge_2.6.0_x64-setup.exe（或官网上更新版本的 Windows x64 安装包）。'
+        },
+        {
+          id: 's2',
+          title: '安装并导入订阅链接',
+          time: '约 3 分钟',
+          goal: '装好 Clash Verge，把订阅链接导入进去，订阅页面出现机场卡片。',
+          substeps: [
+            { id: 'a', text: '双击安装包完成安装，然后打开 Clash Verge。' },
+            { id: 'b', text: '点左侧菜单的「订阅」（见下图标注 ①）。' },
+            { id: 'c', text: '点下面链接卡片的「复制链接」，把订阅链接粘贴到顶部输入框（标注 ②）。' },
+            { id: 'd', text: '点输入框右边的「导入」按钮（标注 ③）。' },
+            { id: 'e', text: '订阅列表里出现新的机场卡片，能看到流量和更新时间。' }
+          ],
+          links: [
+            {
+              name: '订阅链接（临时免费，随时失效）',
+              url: 'https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678',
+              purpose: '导入 Clash Verge 用的订阅地址。点「复制链接」后粘贴到软件顶部输入框，再点「导入」。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/clash-subscribe.png',
+              caption: 'Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。',
+              width: 1181,
+              height: 907,
+              annotations: [
+                { box: [0.0152, 0.2944, 0.2049, 0.3605], text: '左侧菜单点「订阅」，进入订阅页面。' },
+                { box: [0.2269, 0.1345, 0.8340, 0.1797], text: '把复制好的订阅链接粘贴到这个顶部输入框里。' },
+                { box: [0.8433, 0.1367, 0.9111, 0.1786], text: '点输入框右边的「导入」按钮完成导入（旁边的「新建」不是这一步要点的）。' }
+              ]
+            }
+          ],
+          warning: '这个机场是我临时免费共享的，[[red:随时可能失效或限速]]。下一步开启代理后，跟着「注册自己的机场」去弄一个 1 元试用（教程在后面），也可以再多导入一个备用机场。',
+          tip: '粘贴时注意别带上多余空格或换行；导入后没出现卡片，就重新复制一次完整链接再导入。',
+          verify: '「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。'
+        },
+        {
+          id: 's3',
+          title: '开启系统代理并测试节点',
+          time: '约 2 分钟',
+          goal: '刷新节点延迟，打开系统代理开关，确认代理已经生效。',
+          hideLinks: true,
+          substeps: [
+            { id: 'a', text: '回到「首页」，在「当前节点」卡片点右上的延迟测试图标刷新一次（标注 ①）。' },
+            { id: 'b', text: '确认「网络设置」里选中的是「系统代理」模式（标注 ②）。' },
+            { id: 'c', text: '把左下的「系统代理」开关打开，开关变蓝、提示「系统代理已启用」（标注 ③）。' },
+            { id: 'd', text: '记住：这个开关打开就是开代理，关掉就是关代理，不用时随手关掉。' }
+          ],
+          links: [],
+          images: [
+            {
+              src: 'assets/clash-home-proxy.png',
+              caption: 'Clash Verge「首页」：右上延迟测试＝刷新节点；左下系统代理开关＝开 / 关代理。',
+              width: 916,
+              height: 902,
+              annotations: [
+                { box: [0.7460, 0.1420, 0.8120, 0.2040], text: '「当前节点」卡片右上的这个图标就是延迟测试（鼠标悬停会显示「延迟测试」），点一下＝刷新节点延迟。' },
+                { box: [0.0338, 0.6840, 0.2434, 0.7439], text: '「网络设置」里保持选中「系统代理」模式（蓝色高亮＝已选中）。' },
+                { box: [0.3680, 0.8200, 0.4400, 0.8690], text: '左下「系统代理」开关：蓝色＝已开启代理，灰色＝已关闭。' }
+              ]
+            }
+          ],
+          warning: '再次提醒：[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。临时订阅随时失效，记得去下一步注册自己的机场 / 备用机场。',
+          tip: '文明上网：只用来查资料和用 AI。延迟测试后如果节点全是超时，先换个节点或更新一次订阅。',
+          verify: '「系统代理」开关是打开状态（蓝色），并且延迟测试能看到节点延迟数值。'
+        },
+        {
+          id: 's4',
+          title: '注册自己的机场（1 元试用 / 备用机场）',
+          time: '约 10 分钟',
+          goal: '挂好代理后，用自己的专属链接注册机场，选 1 元试用套餐，拿到自己的订阅链接并导入 Clash Verge；多备一个备用机场更稳。',
+          sticker: {
+            src: 'assets/beg-sticker.png',
+            alt: '拜托拜托表情包',
+            title: '拜托拜托啦～',
+            text: '注册时请用下面的[[pink:专属链接]]，我能拿到一点点绵薄拉新奖励，对你的价格和使用没有影响，感谢支持！'
+          },
+          substeps: [
+            { id: 'a', text: '确认 Clash Verge 已经打开「[[blue:系统代理]]」（第 3 步的开关，蓝色＝已开启），再点下面「忍者云（专属链接）」打开机场网站；打不开就换「备用机场」，步骤完全一样。' },
+            { id: 'b', text: '先点左侧「[[blue:购买套餐]]」→ 选择「[[green:1 元试用]]」完成选购（图 1 标注 ①）。' },
+            { id: 'c', text: '再点左侧「[[blue:用户中心]]」（图 1 标注 ②），在页面中间下方找到「[[blue:订阅]]」并点开（图 1 标注 ③）。' },
+            { id: 'd', text: '弹出「订阅」窗口后，点「[[blue:复制链接]]」或「[[blue:导入 Clash]]」（图 1 标注 ④）：复制后回 Clash Verge 粘贴导入，或者直接用「导入 Clash」一键导入。' },
+            { id: 'e', text: '备用机场也是同样的步骤：登录后在「[[blue:用户中心]]」里找到订阅链接，复制或导入 Clash 即可。' },
+            { id: 'f', text: '如果忘了 Clash Verge 怎么导入订阅，照着本步第二张图（第 2 步的过程图）再做一次即可。' }
+          ],
+          links: [
+            {
+              name: '忍者云（专属链接 · 优先用这个）',
+              url: 'https://app5.ninjacloud.online/register?code=KQFasPbo',
+              purpose: '专属注册链接，用它能给我一点绵薄奖励，对你的价格和使用没有影响。打开前先确认 Clash Verge 的「系统代理」已经开启。'
+            },
+            {
+              name: '备用机场（主链接打不开时用）',
+              url: 'https://url.didiaolink.top/#/desxa4?code=DDeGk4nR',
+              purpose: '备用注册链接；步骤和主链接完全一样，登录后在「用户中心」里找订阅链接即可。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/ninjacloud-plan-popup.png',
+              caption: '图 1：机场网站示例——左侧「购买套餐」选 1 元试用 → 左侧「用户中心」→ 中间下方「订阅」→ 弹窗里点「复制链接 / 导入 Clash」。',
+              width: 1263,
+              height: 917,
+              annotations: [
+                { box: [0.012, 0.312, 0.195, 0.365], text: '先点左侧「购买套餐」，选择「1 元试用」。' },
+                { box: [0.012, 0.138, 0.195, 0.192], text: '再点左侧「用户中心」。' },
+                { box: [0.325, 0.612, 0.475, 0.678], text: '在页面中间下方找到「订阅」快捷入口并点开，右边就会弹出订阅窗口。' },
+                { box: [0.62, 0.395, 0.905, 0.645], text: '弹窗里点「复制链接」或「导入 Clash」：复制后回 Clash Verge 粘贴导入，或直接一键导入。' }
+              ]
+            },
+            {
+              src: 'assets/clash-subscribe.png',
+              caption: '忘记 Clash Verge 怎么导入？把第 2 步的过程图再放一次：左侧「订阅」→ 粘贴订阅链接 → 点「导入」。',
+              width: 1181,
+              height: 907,
+              annotations: [
+                { box: [0.0152, 0.2944, 0.2049, 0.3605], text: '左侧菜单点「订阅」。' },
+                { box: [0.2269, 0.1345, 0.8340, 0.1797], text: '把刚刚复制的订阅链接粘贴到顶部输入框。' },
+                { box: [0.8433, 0.1367, 0.9111, 0.1786], text: '点右侧「导入」按钮。' }
+              ]
+            }
+          ],
+          warning: '再次提醒：文明上网，只用于查资料和用 AI；[[red:严禁在校园网下挂梯子，会被学校通报]]。需要代理时请用手机热点。',
+          tip: '弹窗没出现就点「用户中心」里的「订阅」重新打开；用我的专属链接注册对我有一点绵薄奖励，谢谢啦～ 机场与订阅以页面实际显示为准。',
+          verify: '已经拿到自己的订阅链接（复制或一键导入 Clash），并且 Clash Verge 的「订阅」页出现自己的机场卡片。'
+        },
+        {
+          id: 's5',
+          title: '下载安装 ChatGPT（Codex）并登录',
+          time: '约 10 分钟',
+          goal: '代理通了以后，从官网下载并安装 ChatGPT（Codex），再从下面三条登录路线里选一条完成登录。',
+          substeps: [
+            { id: 'a', text: '确认 Clash Verge 的「[[blue:系统代理]]」已开启，然后点下面「ChatGPT 官方下载」打开下载官网。' },
+            { id: 'b', text: '下载 Windows 版并完成安装，打开 ChatGPT / Codex。' },
+            { id: 'c', text: '在下面「三条登录路线」里[[red:任选一条]]完成登录：前两条登录成功就等于配置好了；选第 3 条 API 登录的，准备好 API Key，下一步继续配置 CC Switch。' },
+            { id: 'd', text: '[[green:API 登录具体怎么登]]：在登录页点「[[blue:使用其他方式登录]]」（Codex 里叫「换一种方式登录」）→ 选「[[blue:API 密钥登录]]」→ 粘贴[[blue:任意一家中转站]]创建的 [[blue:OpenAI 分组]]密钥，就能登进去（见下方登录图）。' },
+            { id: 'e', text: '登录后换中文：设置 →「[[blue:常规设置 / General]]」→「[[blue:语言 / App language]]」→ 选「[[green:简体中文 / 中文（中国）]]」（见下方语言图）。' }
+          ],
+          links: [
+            {
+              name: 'ChatGPT 官方下载',
+              url: 'https://chatgpt.com/zh-Hans-CN/download/',
+              purpose: '挂好代理后打开，下载 Windows 版 ChatGPT（Codex）安装包。'
+            }
+          ],
+          paths: {
+            title: '安装完成后：三条登录路线（选一条）',
+            note: '前两条登录成功，电脑端 ChatGPT 就已经配置好了；选第 3 条 API 登录的，下一步去配置 CC Switch。',
+            items: [
+              {
+                badge: '路线 1',
+                tone: 'sky',
+                title: '海外手机号 + 自己的账号登录',
+                desc: '适合自己有海外手机号，或者朋友有海外手机号可以帮忙验证的情况。',
+                bullets: [
+                  '用海外手机号验证登录自己的 ChatGPT 账号；登录后仍然需要[[orange:海外卡充值]]，不过登进去之后用起来就很方便。',
+                  '下面这个网站可以对比代充价格（菲区卡充、美区 iOS、官方直充），按需选择。'
+                ],
+                links: [
+                  {
+                    name: 'PriceAI：ChatGPT Plus 代充价格对比',
+                    url: 'https://priceai.cc/products/chatgpt-plus-recharge',
+                    purpose: '对比菲区卡充、美区 iOS 和官方直充的价格；第三方代充与本教程无关，不归我管。'
+                  }
+                ],
+                disclaimer: '免责声明：第三方代充平台与本教程无关，不归我管；充值前请自行判断风险。'
+              },
+              {
+                badge: '路线 2',
+                tone: 'pink',
+                title: 'Telegram（纸飞机）买成品 Plus 账号',
+                desc: '去 Telegram（纸飞机）直接搜索「gpt 成品 plus」等会员号，自己辨别真假后购买。',
+                bullets: [
+                  '打开 Telegram，搜索「[[pink:gpt成品plus]]」等关键词。',
+                  '自己辨别卖家和账号真假，谨慎交易。'
+                ],
+                links: [],
+                disclaimer: '免责声明：第三方账号交易与本教程无关，不归我管；注意防骗并自行承担风险。'
+              },
+              {
+                badge: '路线 3 · 推荐',
+                tone: 'green',
+                title: 'API 登录（推荐）：在下面三家中转站里选一家',
+                desc: '三家都是「先充值 → 去令牌 / API 密钥添加密钥」，操作基本一样，[[green:多备几家互为备用]]最好；下面三家不是三选一，是都列出来给你备用。',
+                bullets: [
+                  '[[blue:① LLMRouter（对新手友好）]]：可以充值任意金额；缺点是有时候会慢。充值后点右侧「API 密钥」→ 右上角「创建密钥」；选择 [[blue:OpenAI]] 分组，推荐 [[green:GPT-5xPro【首选】]]（倍率越大越贵、速度越快，其他分组自行摸索）。选 Anthropic 分组可以用 Claude，Claude Code 同理，这里主要讲 GPT。',
+                  '[[pink:② Layso]]：可以小额充值，对 DeepSeek 好像也适用，GPT 速度也还行；有时候会搞充值活动（充三十免费使用指定模型），这里不多介绍。',
+                  '[[orange:③ PackyAPI（我主要在用）]]：最低一次充 50，速度真的很快，DeepSeek 也快，就是贵；上游节点故障时多选几家备用最好。',
+                  '一定要选对[[red:分组和模型]]。每家都有类似图 4 的「模型广场」，里面有价格和对应模型。记住：[[blue:OpenAI 就是 GPT 的公司]]。',
+                  '[[green:拿到 Key 后怎么登进去]]：回到 ChatGPT / Codex 登录页，点「[[blue:使用其他方式登录 / 换一种方式登录]]」→「[[blue:API 密钥登录]]」，粘贴任意一家中转站创建的 OpenAI 分组密钥即可登录。'
+                ],
+                links: [
+                  {
+                    name: '中转站 ①：LLMRouter',
+                    url: 'https://console.llmrouter.pro/register?aff=59U69XSGWTEX',
+                    purpose: '可以充值任意金额，对新手非常友好，有时会慢。充值后点右侧「API 密钥」→ 右上角「创建密钥」→ 选 OpenAI 分组（推荐 GPT-5xPro【首选】）。'
+                  },
+                  {
+                    name: '中转站 ②：Layso',
+                    url: 'https://layso.ai/?aff=oEGS',
+                    purpose: '可以小额充值，对 DeepSeek 好像也适用，GPT 速度也还行；有时有充值活动（充三十免费使用指定模型）。'
+                  },
+                  {
+                    name: '中转站 ③：PackyAPI',
+                    url: 'https://www.packyapi.ai/register?aff=U9Nk',
+                    purpose: '我主要在用的一家：最低一次充 50，速度很快，DeepSeek 也快，就是贵；建议多备几家。'
+                  }
+                ],
+                disclaimer: '以上三家不是三选一，是都列出来给你备用；请按预算和速度需求选择。'
+              }
+            ]
+          },
+          images: [
+            {
+              src: 'assets/llmrouter-keys.png',
+              caption: '图 2：LLMRouter「API 密钥」页：充值后点左侧「API 密钥」，再点右上角绿色「创建密钥」。',
+              width: 1871,
+              height: 747,
+              annotations: [
+                { box: [0.008, 0.205, 0.162, 0.285], text: '充值完之后，先点左侧「API 密钥」。' },
+                { box: [0.905, 0.165, 0.992, 0.255], text: '再点右上角绿色「创建密钥」。' }
+              ]
+            },
+            {
+              src: 'assets/llmrouter-create-key.png',
+              caption: '图 3：创建密钥弹窗：选 OpenAI 分组，推荐「GPT-5xPro【首选】」，选好后点右下角「创建」。',
+              width: 677,
+              height: 851,
+              annotations: [
+                { box: [0.09, 0.09, 0.94, 0.475], text: '先选「OpenAI」分组，下方会列出 GPT 系列分组。' },
+                { box: [0.095, 0.238, 0.93, 0.302], text: '推荐「GPT-5xPro【首选】」；倍率越大越贵、速度越快（图中倍率只是示例，以实际显示为准）。' },
+                { box: [0.82, 0.90, 0.965, 0.968], text: '点右下角「创建」生成密钥；有的 Key 只有创建时能复制一次，记得保存好。' }
+              ]
+            },
+            {
+              src: 'assets/packycode-models.png',
+              caption: '图 4：每家都有类似的「模型广场」：可以看模型、令牌分组倍率和价格。',
+              width: 1910,
+              height: 915,
+              annotations: [
+                { box: [0.115, 0.385, 0.21, 0.435], text: '左侧供应商可以筛选「OpenAI」（OpenAI 就是 GPT 的公司）。' },
+                { box: [0.01, 0.705, 0.205, 0.89], text: '左侧「可用令牌分组」：创建令牌 / 密钥时要选对分组，不同分组倍率不同。' },
+                { box: [0.765, 0.335, 0.975, 0.64], text: '模型卡片会列出价格（输入、输出、缓存等）和计费方式，充值前先看清楚。' }
+              ]
+            },
+            {
+              src: 'assets/chatgpt-login-api.png',
+              caption: '登录图：API 登录点「使用其他方式登录」（Codex 叫「换一种方式登录」）→「API 密钥登录」；路线 1 / 2 才点黑色「继续登录」用账密登录。',
+              width: 1152,
+              height: 647,
+              annotations: [
+                { box: [0.200, 0.668, 0.800, 0.817], text: 'API 登录点这个「使用其他方式登录 / 换一种方式登录」，下一步选「API 密钥登录」，粘贴中转站的 OpenAI 分组密钥。' },
+                { box: [0.199, 0.444, 0.801, 0.578], text: '路线 1 / 2（海外手机号 / 成品号）才点黑色「继续登录」，用 ChatGPT 账密登录。' }
+              ]
+            },
+            {
+              src: 'assets/chatgpt-language-zh.png',
+              caption: '语言图：登录后换中文：设置 → 常规设置（General）→ 语言（App language）→ 选「简体中文 / 中文（中国）」。',
+              width: 1598,
+              height: 1032,
+              annotations: [
+                { box: [0.008, 0.190, 0.192, 0.228], text: '先在左侧点「常规设置 / General」。' },
+                { box: [0.836, 0.602, 0.908, 0.645], text: '找到「语言 / App language」，点右侧下拉框（当前是 English）。' },
+                { box: [0.722, 0.412, 0.902, 0.450], text: '在展开的列表里选「简体中文」（Codex 里叫「中文（中国）」）。' }
+              ]
+            }
+          ],
+          tip: '三条登录路线任选一条；前两条登录成功后电脑端就已经能用了。选 API 登录的，记得把创建好的 API Key 保存好（以 [[red:sk-]] 开头），下一步要用；[[red:千万不要把 Key 发给别人]]。登录后可按语言图把界面换成中文。',
+          verify: 'ChatGPT / Codex 已经能登录使用（API 登录用「API 密钥登录」+ 中转站 OpenAI 分组密钥）；或者已经拿到中转站的 API Key，准备进入下一步配置 CC Switch。'
+        },
+        {
+          id: 's6',
+          title: '配置 CC Switch（仅 API 登录需要）',
+          time: '约 8 分钟',
+          goal: '用 CC Switch 把中转站拿到的 API Key 接进 Codex。如果你用了路线 1 或 2 登录，直接跳过这一步即可。',
+          optional: {
+            buttonLabel: '我用了路线 1 / 2，跳过这一步',
+            note: '用海外手机号或成品号登录成功后，电脑端 ChatGPT 已经配置好，不需要再配 CC Switch。',
+            confirmTitle: '跳过 CC Switch 配置？',
+            confirmDesc: '将把这一步标记为已跳过，并直接完成本路线。如果之后想回来配置，可以在完成页重置本路线再走一遍。',
+            confirmButton: '确认跳过'
+          },
+          substeps: [
+            { id: 'a', text: '打开 CC Switch 官网下载并安装 / 解压；图 7 教你放到桌面：右键 [[blue:cc-switch.exe]] →「发送到」→「桌面快捷方式」。' },
+            { id: 'b', text: '打开 CC Switch，左侧选中「[[blue:Codex]]」，点右上角橙色「[[orange:添加供应商]]」（图 5 标注 ①）。' },
+            { id: 'c', text: '在添加供应商页确认顶部是「[[blue:自定义配置]]」；如果不是，点右上角「更换」切成自定义（图 6 标注 ①）。' },
+            { id: 'd', text: '按图 6 填写：名称、备注、官网链接随便填；[[red:API Key]] 填中转站创建的 Key（[[red:sk-]] 开头的一串字母）；[[red:API 请求地址]] 填对应中转站地址，[[red:末尾一定加上 /v1]]（见下方三个地址和图 8）。' },
+            { id: 'e', text: '其余项按默认或随意填写，确认后点右下角橙色「[[orange:添加]]」（图 6 标注 ⑤）。回到 Codex 页面能看到刚添加的供应商并显示「使用中」就完成了。' },
+            { id: 'f', text: '[[red:每次写入 / 修改 CC Switch 配置后，都要完全退出并重新打开 ChatGPT / Codex]]，配置才会生效；重启后就能正常使用了。' }
+          ],
+          links: [
+            {
+              name: 'CC Switch 官方网站',
+              url: 'https://ccswitch.io/zh/',
+              purpose: '下载 CC Switch（AI 编程工具统一管理平台），用来把中转站的 API 接进 Codex。'
+            },
+            {
+              name: 'API 请求地址 ① · LLMRouter',
+              url: 'https://api.llmrouter.pro/v1',
+              purpose: 'API Key 是 LLMRouter 的，CC Switch 的「API 请求地址」就填这个（已带 /v1，可直接复制）。'
+            },
+            {
+              name: 'API 请求地址 ② · Layso',
+              url: 'https://api.layso.ai/v1',
+              purpose: 'Layso 中转站对应的 API 请求地址（已带 /v1，可直接复制）。'
+            },
+            {
+              name: 'API 请求地址 ③ · PackyAPI',
+              url: 'https://www.packyapi.ai/v1',
+              purpose: 'PackyAPI 中转站对应的 API 请求地址（已带 /v1，可直接复制）。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/ccswitch-desktop-shortcut.png',
+              caption: '图 7：把 CC Switch 放到桌面：右键 cc-switch.exe →「发送到」→「桌面快捷方式」。',
+              width: 1376,
+              height: 877,
+              annotations: [
+                { box: [0.008, 0.226, 0.494, 0.282], text: '找到并右键「cc-switch.exe」（先把 CC Switch 解压 / 安装好）。' },
+                { box: [0.498, 0.812, 0.745, 0.862], text: '在右键菜单里选「发送到(N)」。' },
+                { box: [0.748, 0.936, 0.976, 0.994], text: '再点「桌面快捷方式」，以后就能从桌面直接打开 CC Switch。' }
+              ]
+            },
+            {
+              src: 'assets/ccswitch-codex.png',
+              caption: '图 5：CC Switch 的 Codex 页面：左侧选中 Codex，点右上角「添加供应商」；添加成功后这里会显示供应商和「使用中」。',
+              width: 1365,
+              height: 807,
+              annotations: [
+                { box: [0.008, 0.145, 0.178, 0.205], text: '先在左侧选中「Codex」。' },
+                { box: [0.742, 0.008, 0.858, 0.070], text: '点右上角橙色「添加供应商」。' },
+                { box: [0.800, 0.292, 0.880, 0.352], text: '添加成功后，这里会显示「使用中」。' }
+              ]
+            },
+            {
+              src: 'assets/ccswitch-add-provider.png',
+              caption: '图 6：添加供应商（自定义配置）：除了 API Key 和 API 请求地址，其他随意填；API Key 以 sk- 开头，请求地址末尾加 /v1。',
+              width: 1106,
+              height: 796,
+              annotations: [
+                { box: [0.865, 0.11, 0.985, 0.185], text: '顶部确认是「自定义配置·手动填写所有字段」；如果不是，点这里的「更换」切成自定义。' },
+                { box: [0.018, 0.262, 0.492, 0.33], text: '名称、备注、官网链接随便填（这里框出的是「名称」输入框）。' },
+                { box: [0.018, 0.525, 0.978, 0.592], text: 'API Key：填中转站创建的密钥，以 sk- 开头的一串字母；忘了可以回中转站重新创建，千万别泄露。' },
+                { box: [0.018, 0.665, 0.978, 0.728], text: 'API 请求地址：填对应中转站地址，末尾一定加上 /v1（见上方链接卡或下方图 8）。' },
+                { box: [0.902, 0.935, 0.98, 0.995], text: '确认无误后点右下角「添加」。' }
+              ]
+            },
+            {
+              src: 'assets/llmrouter-endpoints.png',
+              caption: '图 8：以 LLMRouter「API 密钥」页为例，顶部有三个 API 端点；复制任一节点后，在末尾加上 /v1 再填进 CC Switch。',
+              width: 1896,
+              height: 807,
+              annotations: [
+                { box: [0.185, 0.322, 0.405, 0.378], text: 'API 端点（默认）：复制地址后，在末尾加上 /v1。' },
+                { box: [0.407, 0.322, 0.623, 0.378], text: 'Api2 备用端口：同样在末尾加上 /v1。' },
+                { box: [0.626, 0.322, 0.842, 0.378], text: 'Api3 备用端口：同样在末尾加上 /v1。' }
+              ]
+            }
+          ],
+          warning: '[[red:API Key 千万不要泄露给别人]]。有的 Key 只有创建时能复制一次，忘了可以回中转站重新创建一个；建议记在自己电脑上。',
+          tip: '图 6 里除了 API Key 和 API 请求地址要填对，其他字段都可以随意。请求地址末尾一定要加 /v1；注意有的端点就是不给 /v1，如果加了 /v1 不通，就按端点原始地址试试。[[red:每次改完配置都要重启 GPT 才生效]]；这些国外软件都需要[[blue:开启系统代理（挂🪜）]]才能联网。',
+          verify: 'CC Switch 的 Codex 页面能看到刚添加的供应商并显示「使用中」，[[red:重启 GPT]] 后能正常使用；或者你用了路线 1 / 2 已完成并跳过本步。'
+        }
+      ]
+    },
+    {
+      id: 'phone-dshgo',
+      name: '手机 DSH GO 安装教程',
+      icon: 'phone',
+      desc: '安卓装 Clash Meta、苹果装 Clash Mi，导入订阅并开启代理，再装国产 DSH GO。与电脑路线进度互不影响，随时可以切换。',
+      notice: {
+        title: '使用前必读（很重要）',
+        items: [
+          '禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。',
+          '只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。',
+          '需要代理时请改用手机热点等非校园网网络，风险与责任自负。'
+        ]
+      },
+      steps: [
+        {
+          id: 'b1',
+          title: '安装 Clash Meta（安卓）/ Clash Mi（iOS）',
+          time: '约 6 分钟',
+          goal: '安卓拿到 Clash Meta（cmfa）apk 并安装；苹果在 App Store 安装 Clash Mi。先同意使用须知，下载链接才会出现。',
+          gate: {
+            title: '开始前请先阅读使用须知',
+            intro: '本页面只是操作说明。继续之前，请确认你能遵守下面几条：',
+            items: [
+              '文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。',
+              { text: '严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。', level: 'danger' },
+              '如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。',
+              '页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。',
+              '本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。'
+            ],
+            countdown: 5,
+            note: '同意后才会显示下面的下载地址；不同意会回到路线选择页。',
+            agreeText: '我已阅读并同意',
+            declineText: '不同意，返回'
+          },
+          substeps: [
+            { id: 'a', text: '已阅读并同意上面的使用须知（同意后下载链接才会出现）。' },
+            { id: 'b', text: '安卓：先试「安卓官方直链（F-Droid）」；没有🪜很慢或打不开，就[[blue:换源]]或改用「安卓备用直链」/「网盘下载」。' },
+            { id: 'c', text: '安卓：下载 apk 后允许「安装未知来源应用」，完成 Clash Meta（cmfa）安装。' },
+            { id: 'd', text: '苹果：点「苹果 Clash Mi · App Store」跳转安装；部分地区 App Store 搜不到 / 不显示，需自行换区（换区教程自查，见配图说明）。' }
+          ],
+          links: [
+            {
+              name: '安卓官方直链（F-Droid）',
+              url: 'https://f-droid.org/repo/com.github.metacubex.clash.meta_211036.apk',
+              purpose: 'Clash Meta 官方仓库直链 apk。没有代理时可能很慢；可换源或改用下面的备用直链 / 网盘。'
+            },
+            {
+              name: '安卓备用直链（universal 通用版）',
+              url: 'https://bucket.universalnetwork.online/clients/cmfa-2.11.30-universal.apk',
+              purpose: '通用版 apk 备用直链；官网慢或打不开时用这个。'
+            },
+            {
+              name: '网盘下载（与电脑端同一网盘）',
+              url: 'https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db',
+              purpose: '提取码 r4db。也可以电脑下载好用微信 / QQ 传手机，或手机下载好传回电脑。'
+            },
+            {
+              name: '苹果 Clash Mi · App Store',
+              url: 'https://apps.apple.com/us/app/clash-mi/id6744321968',
+              purpose: 'Clash Mi 的 App Store 链接（见图 1）。部分地区不显示该应用，需自行换区；换区教程自查。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/clash-mi-ios.png',
+              caption: '图 1（iOS）：Apple 用户通过 App Store 下载 Clash Mi；下方蓝链即 App Store 地址，已在链接卡里可一键复制。',
+              width: 793,
+              height: 372,
+              annotations: [
+                { box: [0.010, 0.925, 0.610, 0.995], text: 'Clash Mi 的 App Store 链接；点下方链接卡「打开」跳转，或「复制链接」。' },
+                { box: [0.010, 0.260, 0.965, 0.640], text: '部分地区 App Store 可能不显示该应用；需要换区的用户自行查阅视频教程，并确认订阅 / 余额 / 付款方式不受影响。' }
+              ]
+            }
+          ],
+          tip: '没有🪜时 GitHub / F-Droid 直链会很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机（见顶部「下载慢 / 打不开怎么办」）。',
+          verify: '安卓已安装 Clash Meta（cmfa）；或苹果已安装 Clash Mi。'
+        },
+        {
+          id: 'b2',
+          title: '导入免费临时订阅并开启代理',
+          time: '约 3 分钟',
+          goal: '把临时免费订阅导入手机 Clash 并连接成功，先免费用起来；尽快自备机场。',
+          substeps: [
+            { id: 'a', text: '复制下面「临时免费订阅（先用这个）」链接。' },
+            { id: 'b', text: '安卓 Clash Meta：打开「配置 / Profile」→ 新建 / 导入 → 粘贴 URL 保存；苹果 Clash Mi：在「配置 / 订阅」里添加订阅 URL。' },
+            { id: 'c', text: '选中刚导入的配置，回首页点「启动 / 连接」，并[[blue:允许 VPN 权限]]。' },
+            { id: 'd', text: '刷新 / 测延迟：节点出现绿色延迟数值即代理通了；全超时换节点或更新订阅。' }
+          ],
+          links: [
+            {
+              name: '临时免费订阅（先用这个）',
+              url: 'https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678',
+              purpose: '免费共享订阅，先导入用起来；随时可能失效 / 限速，尽早换自己的机场（下一步）。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/clash-meta-create-config.jpg',
+              caption: '图 1（安卓 Clash Meta）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。',
+              width: 1272,
+              height: 2772,
+              annotations: [
+                { box: [0.16, 0.245, 0.52, 0.315], text: '点「URL · 从 URL 导入」，不要选文件和二维码。' }
+              ]
+            },
+            {
+              src: 'assets/clash-meta-url.jpg',
+              caption: '图 2（安卓 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。',
+              width: 1272,
+              height: 2772,
+              annotations: [
+                { box: [0.13, 0.455, 0.87, 0.56], text: '把复制好的订阅链接粘贴到「配置 URL」输入框（红框处）。' },
+                { box: [0.735, 0.588, 0.905, 0.635], text: '粘贴完成后点「确认」保存。' }
+              ]
+            }
+          ],
+          warning: '再次提醒：[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。',
+          tip: '手机界面与电脑不同，但思路一样：导入订阅 URL → 选中配置 → 启动并允许 VPN。跟着配图里的红框点就行；苹果 Clash Mi 在「配置 / 订阅」里添加订阅链接即可。',
+          verify: '手机 Clash 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。'
+        },
+        {
+          id: 'b3',
+          title: '注册自己的机场（1 元试用 / 备用机场）',
+          time: '约 8 分钟',
+          goal: '用专属链接注册机场、选 1 元试用，拿到自己的订阅链接替换临时订阅；多备一个备用机场更稳。',
+          sticker: {
+            src: 'assets/beg-sticker.png',
+            alt: '拜托拜托表情包',
+            title: '拜托拜托啦～',
+            text: '注册时请用下面的[[pink:专属链接]]，我能拿到一点点绵薄拉新奖励，对你的价格和使用没有影响，感谢支持！'
+          },
+          substeps: [
+            { id: 'a', text: '确认手机 Clash 已连接（上一步），再点「忍者云（专属链接）」打开机场网站；打不开换「备用机场」，步骤一样。' },
+            { id: 'b', text: '先点左侧「[[blue:购买套餐]]」→ 选「[[green:1 元试用]]」完成选购（图 1 标注 ①）。' },
+            { id: 'c', text: '再点左侧「[[blue:用户中心]]」（标注 ②），在页面中间下方找到「[[blue:订阅]]」点开（标注 ③）。' },
+            { id: 'd', text: '弹窗里点「[[blue:复制链接]]」或「[[blue:导入 Clash]]」（标注 ④），按上一步方法导入手机 Clash，替换临时订阅。' },
+            { id: 'e', text: '备用机场同样步骤：登录后在「[[blue:用户中心]]」里找到订阅链接，复制或导入即可。' }
+          ],
+          links: [
+            {
+              name: '忍者云（专属链接 · 优先用这个）',
+              url: 'https://app5.ninjacloud.online/register?code=KQFasPbo',
+              purpose: '专属注册链接，用它能给我一点绵薄奖励，对你的价格和使用没有影响。'
+            },
+            {
+              name: '备用机场（注册链接二）',
+              url: 'https://url.didiaolink.top/#/desxa4?code=DDeGk4nR',
+              purpose: '备用机场；步骤与忍者云一样，在用户中心找订阅链接。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/ninjacloud-plan-popup.png',
+              caption: '图 1：机场网站（手机浏览器同样适用）：购买套餐 → 用户中心 → 订阅 → 弹窗复制 / 导入。',
+              width: 1263,
+              height: 917,
+              annotations: [
+                { box: [0.012, 0.312, 0.195, 0.365], text: '先点左侧「购买套餐」，选「1 元试用」。' },
+                { box: [0.012, 0.138, 0.195, 0.192], text: '再点左侧「用户中心」。' },
+                { box: [0.325, 0.612, 0.475, 0.678], text: '页面中间下方找到「订阅」并点开。' },
+                { box: [0.62, 0.395, 0.905, 0.645], text: '弹窗里「复制链接」或「一键导入 Clash」。' }
+              ]
+            }
+          ],
+          warning: '[[red:禁止在校园网下挂🪜，会被学校通报]]；需要时用手机热点。本提醒无需读秒。',
+          tip: '备用链接二一样的步骤：找到用户中心里的订阅链接即可。',
+          verify: '已用自己的机场订阅替换临时订阅，并连接成功。'
+        },
+        {
+          id: 'b4',
+          title: '下载并安装 DSH GO',
+          time: '约 5 分钟',
+          goal: '按系统拿到 DSH GO 安装包并安装；安卓更推荐官网。安装后合理授权再使用。',
+          substeps: [
+            { id: 'a', text: '安卓：优先「DSH GO 官网下载」（一般不用🪜）；或 GitHub arm64 apk（慢就[[blue:换源]]或开 Clash 再下）。' },
+            { id: 'b', text: '苹果：GitHub 的 ios-unsigned.ipa；鸿蒙：ohos-unsigned.hap。两者[[red:未签名]]，安装 / 签名问题自己去 B 站找教程。' },
+            { id: 'c', text: '安装后打开 DSH GO。[[green:手机版 DSH GO 是国产软件，使用本身不需要🪜]]。' },
+            { id: 'd', text: '[[red:合理授权]]：只给必要权限；别把支付、短信、无障碍等敏感权限随便交给 AI，防止被乱扣费、乱花手机里的钱。' }
+          ],
+          links: [
+            {
+              name: 'DSH GO 官网下载（安卓推荐）',
+              url: 'https://go.chimneys.ai/download',
+              purpose: '官网下载页，应该只有安卓、一般不用挂🪜；安卓用户更推荐这个。'
+            },
+            {
+              name: '安卓 GitHub 直链（arm64 apk）',
+              url: 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk',
+              purpose: '安卓 arm64 安装包；慢就换源或开 Clash 再下载。'
+            },
+            {
+              name: '苹果 GitHub 直链（ios 未签名 ipa）',
+              url: 'https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa',
+              purpose: 'iOS 未签名 ipa；签名 / 安装问题自己去 B 站找教程。'
+            },
+            {
+              name: '鸿蒙 GitHub 直链（ohos 未签名 hap）',
+              url: 'https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ohos-unsigned.hap',
+              purpose: '鸿蒙未签名 hap；签名 / 安装问题自己去 B 站找教程。'
+            }
+          ],
+          images: [
+            {
+              src: 'assets/dshgo-home.jpg',
+              caption: '图 1（安卓 DSH GO）：装好打开后进入主界面，顶部能看到 DSH 和模型名称，在底部输入框「给 DSH 发消息…」就能开始对话。',
+              width: 1272,
+              height: 2772,
+              annotations: [
+                { box: [0.06, 0.412, 0.64, 0.455], text: '看到「DSH」和模型名（图里是 V4.1 Flash），说明已经进入 DSH 主界面，使用不需要🪜。' },
+                { box: [0.03, 0.925, 0.975, 0.982], text: '在底部输入框「给 DSH 发消息…」输入问题即可开始使用。' }
+              ]
+            }
+          ],
+          tip: '苹果 / 鸿蒙的签名问题自查 B 站教程；安卓更推荐官网。DSH GO 使用本身不需要🪜。',
+          verify: 'DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。'
+        }
+      ]
+    }
+  ]
+};
+
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * 1. 常量、DOM 引用与本地存储
+   * ============================================================ */
+  const STORAGE_KEYS = Object.freeze({
+    progress: 'gptUse.v1.progress',
+    ui: 'gptUse.v1.ui'
+  });
+  const STORAGE_PROBE_KEY = 'gptUse.v1.__probe__';
+  const PENDING_WORD = '待补充';
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const viewRoot = document.getElementById('viewRoot');
+  const bgLayer = document.getElementById('bgLayer');
+  const bgPhoto = document.getElementById('bgPhoto');
+  const bgToggle = document.getElementById('bgToggle');
+  const resourcesModal = document.getElementById('resourcesModal');
+  const resourcesBody = document.getElementById('resourcesBody');
+  const brandBtn = document.getElementById('brandBtn');
+  const brandTitle = document.getElementById('brandTitle');
+  const switchBtn = document.getElementById('switchBtn');
+  const storageBanner = document.getElementById('storageBanner');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxAnno = document.getElementById('lightboxAnno');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const gateModal = document.getElementById('gateModal');
+  const gateModalTitle = document.getElementById('gateModalTitle');
+  const gateModalIntro = document.getElementById('gateModalIntro');
+  const gateModalList = document.getElementById('gateModalList');
+  const gateModalNote = document.getElementById('gateModalNote');
+  const gateAgreeBtn = document.getElementById('gateAgreeBtn');
+  const gateDeclineBtn = document.getElementById('gateDeclineBtn');
+  const resetModal = document.getElementById('resetModal');
+  const resetModalTitle = document.getElementById('resetModalTitle');
+  const resetModalDesc = document.getElementById('resetModalDesc');
+  const resetCancelBtn = document.getElementById('resetCancelBtn');
+  const resetConfirmBtn = document.getElementById('resetConfirmBtn');
+  const toastEl = document.getElementById('toast');
+
+  /* 把配置里的路线整理成带稳定 id 的内部数组（不改动原配置） */
+  const TRACKS = (Array.isArray(SITE_CONFIG.tracks) ? SITE_CONFIG.tracks : [])
+    .filter(function (track) { return track && typeof track === 'object'; })
+    .map(function (track, index) {
+      return Object.assign({}, track, {
+        id: String(track.id != null && track.id !== '' ? track.id : 'track-' + (index + 1))
+      });
+    });
+
+  let storageAvailable = true;
+  let progressState = createEmptyProgress();
+  let uiState = { bgHidden: false };
+  let currentView = { screen: 'home' };
+  let lastFocusBeforeModal = null;
+  let lastFocusBeforeLightbox = null;
+  let lastFocusBeforeResources = null;
+  let resetModalTrackId = null;
+  let resetModalMode = 'reset';     /* reset：重置路线；skip：跳过可选步骤 */
+  let resetModalStepIndex = -1;
+  let toastTimer = null;
+  let gateContext = null;      /* 当前弹出的使用须知属于哪条路线的哪一步 */
+  let gateTimer = null;        /* 同意按钮的倒计时定时器 */
+  let gateLeft = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function createEmptyProgress() { return { lastTrackId: null, tracks: {} }; }
+  function createTrackProgress() { return { activeStep: 0, viewStep: 0, checks: {}, gates: {}, skipped: {}, finished: false }; }
+  function clampInt(value, min, max) {
+    const n = Number(value);
+    if (!isFinite(n)) return min;
+    return Math.min(max, Math.max(min, Math.floor(n)));
+  }
+
+  /* 检测 localStorage 是否可用；不可用时页面继续以内存状态运行 */
+  function detectStorage() {
+    try {
+      window.localStorage.setItem(STORAGE_PROBE_KEY, '1');
+      window.localStorage.removeItem(STORAGE_PROBE_KEY);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+  function readJson(key, fallback) {
+    if (!storageAvailable) return fallback;
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+  function markStorageUnavailable() {
+    if (!storageAvailable) return;
+    storageAvailable = false;
+    storageBanner.hidden = false;
+    showToast('本地存储不可用，之后的进度将不会保存');
+  }
+  function saveProgress() {
+    if (!storageAvailable) return false;
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(progressState));
+      return true;
+    } catch (error) {
+      markStorageUnavailable();
+      return false;
+    }
+  }
+  function saveUi() {
+    if (!storageAvailable) return false;
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.ui, JSON.stringify(uiState));
+      return true;
+    } catch (error) {
+      markStorageUnavailable();
+      return false;
+    }
+  }
+
+  /* ============================================================
+   * 2. 配置读取、文本转义与「待补充」判断
+   * ============================================================ */
+  function getTracks() { return TRACKS; }
+  function getTrackById(id) {
+    const key = String(id);
+    return TRACKS.find(function (track) { return track.id === key; }) || null;
+  }
+  function getSteps(track) {
+    return track && Array.isArray(track.steps) ? track.steps.filter(function (step) { return step && typeof step === 'object'; }) : [];
+  }
+  function getStepKey(track, step, stepIndex) {
+    return String(step && step.id != null && step.id !== '' ? step.id : 's-' + (stepIndex + 1));
+  }
+  function getSubsteps(step) {
+    return step && Array.isArray(step.substeps) ? step.substeps.filter(function (sub) { return sub && typeof sub === 'object'; }) : [];
+  }
+  function getSubKey(step, sub, subIndex) {
+    return String(sub && sub.id != null && sub.id !== '' ? sub.id : 'sub-' + (subIndex + 1));
+  }
+  function getTrackIcon(track) {
+    const icon = track && track.icon;
+    return icon === 'desktop' || icon === 'phone' || icon === 'sparkle' ? icon : 'sparkle';
+  }
+  function trackLetter(index) { return String.fromCharCode(65 + (index % 26)); }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function isPending(value) {
+    return typeof value !== 'string' || value.trim() === '' || value.indexOf(PENDING_WORD) !== -1;
+  }
+  function plainText(value, fallback) {
+    return isPending(value) ? String(fallback == null ? '' : fallback) : value.trim();
+  }
+  function pendingBadge() {
+    return '<span class="pending-badge"><span>待补充</span></span>';
+  }
+  /* 给重点文字加颜色：先转义，再把 [[red:文字]] 这类标记替换成安全的高亮标签 */
+  function emphasize(escaped) {
+    return String(escaped).replace(/\[\[(red|blue|orange|green|pink):([\s\S]*?)\]\]/g, function (_, color, inner) {
+      return '<strong class="txt-' + color + '">' + inner + '</strong>';
+    });
+  }
+  function fmtInline(value) {
+    return emphasize(esc(String(value == null ? '' : value)));
+  }
+  function stripInlineMarks(value) {
+    return String(value == null ? '' : value).replace(/\[\[(red|blue|orange|green|pink):([\s\S]*?)\]\]/g, '$2');
+  }
+  /* 单行文本：待补充时显示标签 + 灰色占位说明 */
+  function richText(value, fallback) {
+    if (isPending(value)) {
+      return pendingBadge() + ' <span class="placeholder-copy">' + esc(fallback || '') + '</span>';
+    }
+    return fmtInline(value.trim());
+  }
+  /* 多行文本：保留换行 */
+  function multiline(value, fallback) {
+    if (isPending(value)) {
+      return pendingBadge() + ' <span class="placeholder-copy">' + esc(fallback || '') + '</span>';
+    }
+    return emphasize(esc(value.trim()).replace(/\r?\n/g, '<br>'));
+  }
+  /* 只接受 http(s) 链接，避免把待补充或脚本地址渲染成可点击链接 */
+  function validUrl(value) {
+    if (isPending(value)) return '';
+    const url = value.trim();
+    if (!/^https?:\/\//i.test(url)) return '';
+    try {
+      const parsed = new URL(url);
+      return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? url : '';
+    } catch (error) {
+      return '';
+    }
+  }
+  function hostOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./i, ''); } catch (error) { return ''; }
+  }
+  function validImageSrc(value) {
+    return typeof value === 'string' && value.trim() !== '' && !isPending(value);
+  }
+  function trackHasPending(track) {
+    if (!track || isPending(track.desc)) return true;
+    const steps = getSteps(track);
+    if (!steps.length) return true;
+    return steps.some(function (step) {
+      if (isPending(step.title) || isPending(step.time) || isPending(step.goal) || isPending(step.tip) || isPending(step.verify)) return true;
+      const subs = getSubsteps(step);
+      if (!subs.length || subs.some(function (sub) { return isPending(sub.text); })) return true;
+      const links = Array.isArray(step.links) ? step.links : [];
+      if (step.hideLinks !== true) {
+        if (!links.length || links.some(function (link) { return !link || isPending(link.name) || isPending(link.purpose) || !validUrl(link.url); })) return true;
+      }
+      const images = Array.isArray(step.images) ? step.images : [];
+      if (step.hideImages !== true && (!images.length || images.some(function (img) { return !img || !validImageSrc(img.src) || isPending(img.caption); }))) return true;
+      return false;
+    });
+  }
+
+  /* 轻量内联图标库（全部本地绘制，不依赖外部资源） */
+  const ICONS = {
+    check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    desktop: '<rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/>',
+    phone: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.8"/><path d="M10.5 5.5h3M11 18.3h2"/>',
+    sparkle: '<path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>',
+    shield: '<path d="M12 3l7 2.8v5.4c0 4.4-2.8 7.7-7 9.8-4.2-2.1-7-5.4-7-9.8V5.8L12 3z"/><path d="M8.8 12l2.2 2.2 4.2-4.5"/>',
+    list: '<path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.5" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="1" fill="currentColor" stroke="none"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13.5V18a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4.5"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2 2 0 0013.5 4h-7A2.5 2.5 0 004 6.5v7A2 2 0 006.5 16h2"/>',
+    image: '<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 2.5-2 5 4"/>',
+    bulb: '<path d="M9 18h6M10 21h4"/><path d="M8.6 14.6A6 6 0 1115.4 14.6c-.8.6-1.4 1.3-1.4 2.4h-4c0-1.1-.6-1.8-1.4-2.4z"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+    verify: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8 5.4-6"/>',
+    link: '<path d="M10 14a4.5 4.5 0 006.4 0l2.2-2.2a4.5 4.5 0 00-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-2.2 2.2a4.5 4.5 0 006.4 6.4l1.2-1.2"/>',
+    arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    reset: '<path d="M4.5 12a7.5 7.5 0 101.9-5"/><path d="M4.5 4.5V9H9"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5h.01"/>',
+    zoom: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    alert: '<path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4.5M12 17.5h.01"/>'
+  };
+  function svgIcon(name) {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.sparkle) + '</svg>';
+  }
+
+  /* ============================================================
+   * 2.5 使用须知（gate）、醒目警告与图片标注
+   * ============================================================ */
+  function getGate(step) {
+    const gate = step && step.gate;
+    if (!gate || typeof gate !== 'object') return null;
+    const items = Array.isArray(gate.items) ? gate.items.filter(Boolean) : [];
+    return items.length ? gate : null;
+  }
+  /* 这一步是否已经同意过须知（没配置须知的步骤永远视为已同意） */
+  function gateAccepted(track, step, stepIndex, p) {
+    if (!getGate(step)) return true;
+    return !!(p && p.gates && p.gates[getStepKey(track, step, stepIndex)] === true);
+  }
+  function gateItemsHtml(items) {
+    return items.map(function (item, index) {
+      const obj = typeof item === 'string' ? { text: item } : (item || {});
+      const danger = obj.level === 'danger';
+      return '<li class="gate-item' + (danger ? ' is-danger' : '') + '">' +
+        '<span class="gate-num" aria-hidden="true"><span>' + (index + 1) + '</span></span>' +
+        '<span>' + fmtInline(String(obj.text == null ? '' : obj.text)) + '</span>' +
+      '</li>';
+    }).join('');
+  }
+  /* 路线级醒目提醒 */
+  function renderNoticeHtml(notice) {
+    if (!notice || typeof notice !== 'object') return '';
+    const items = Array.isArray(notice.items) ? notice.items.filter(Boolean) : [];
+    if (!items.length) return '';
+    const title = plainText(notice.title, '请特别注意');
+    return '<div class="alert-box alert-danger" role="note">' +
+      '<span class="alert-icon" aria-hidden="true">' + svgIcon('alert') + '</span>' +
+      '<div class="alert-copy"><h3>' + esc(title) + '</h3><ul>' +
+        items.map(function (item) {
+          const text = typeof item === 'string' ? item : (item && item.text) || '';
+          return '<li>' + fmtInline(String(text)) + '</li>';
+        }).join('') +
+      '</ul></div>' +
+    '</div>';
+  }
+  /* 步骤级醒目警告 */
+  function renderWarningHtml(text) {
+    if (isPending(text)) return '';
+    return '<div class="alert-box alert-danger" role="note">' +
+      '<span class="alert-icon" aria-hidden="true">' + svgIcon('alert') + '</span>' +
+      '<div class="alert-copy"><h3>请特别注意</h3><p>' + multiline(text, '') + '</p></div>' +
+    '</div>';
+  }
+  /* 图片标注：box 为 0~1 的比例坐标 [左, 上, 右, 下] */
+  function getAnnotations(img) {
+    const list = img && Array.isArray(img.annotations) ? img.annotations : [];
+    const out = [];
+    list.forEach(function (item) {
+      if (!item || !Array.isArray(item.box) || item.box.length !== 4) return;
+      const nums = item.box.map(Number);
+      if (nums.some(function (n) { return !isFinite(n); })) return;
+      const x0 = Math.min(Math.max(nums[0], 0), 1);
+      const y0 = Math.min(Math.max(nums[1], 0), 1);
+      const x1 = Math.min(Math.max(nums[2], 0), 1);
+      const y1 = Math.min(Math.max(nums[3], 0), 1);
+      if (x1 <= x0 || y1 <= y0) return;
+      out.push({ n: out.length + 1, x0: x0, y0: y0, x1: x1, y1: y1, text: String(item.text == null ? '' : item.text) });
+    });
+    return out;
+  }
+  function pct(value) { return (Math.round(value * 10000) / 100) + '%'; }
+  function renderAnnoLayerHtml(annotations) {
+    if (!annotations.length) return '';
+    return '<span class="anno-layer" aria-hidden="true">' + annotations.map(function (a) {
+      return '<span class="anno-ring" style="left:' + pct(a.x0) + ';top:' + pct(a.y0) +
+        ';width:' + pct(a.x1 - a.x0) + ';height:' + pct(a.y1 - a.y0) + '"></span>' +
+        '<span class="anno-pin" style="left:' + pct(a.x0) + ';top:' + pct(a.y0) + '"><span>' + a.n + '</span></span>';
+    }).join('') + '</span>';
+  }
+  function renderAnnoLegendHtml(annotations) {
+    if (!annotations.length) return '';
+    return '<ul class="anno-legend">' + annotations.map(function (a) {
+      return '<li><span class="anno-num" aria-hidden="true"><span>' + a.n + '</span></span><span>' + fmtInline(a.text) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ============================================================
+   * 2.6 登录路线（paths）、资源速查、可选跳过
+   * ============================================================ */
+  function getPathItems(step) {
+    const paths = step && step.paths;
+    if (!paths || typeof paths !== 'object') return [];
+    return Array.isArray(paths.items) ? paths.items.filter(function (item) { return item && typeof item === 'object'; }) : [];
+  }
+  /* 收集一步里的全部有效链接：普通 links + 分组 paths 里的 links */
+  function getStepAllLinks(step) {
+    const list = [];
+    if (step && Array.isArray(step.links)) list.push.apply(list, step.links);
+    getPathItems(step).forEach(function (path) {
+      if (Array.isArray(path.links)) list.push.apply(list, path.links);
+    });
+    return list.filter(function (link) { return link && typeof link === 'object' && validUrl(link.url); });
+  }
+  /* 汇总所有路线的全部链接，按路线分组、按 url 去重；尚未同意使用须知的步骤，其链接先不显示 */
+  function getAllLinkGroups() {
+    const groups = [];
+    getTracks().forEach(function (track) {
+      const p = progressState.tracks[track.id] || null;
+      const items = [];
+      const seen = {};
+      let lockedCount = 0;
+      getSteps(track).forEach(function (step, stepIndex) {
+        const stepLinks = getStepAllLinks(step);
+        if (!gateAccepted(track, step, stepIndex, p)) {
+          lockedCount += stepLinks.length;
+          return;
+        }
+        stepLinks.forEach(function (link) {
+          const url = validUrl(link.url);
+          if (!url || seen[url]) return;
+          seen[url] = true;
+          items.push({
+            name: plainText(link.name, '链接'),
+            url: url,
+            purpose: plainText(link.purpose, ''),
+            source: '第 ' + (stepIndex + 1) + ' 步 · ' + plainText(step.title, '步骤')
+          });
+        });
+      });
+      if (items.length || lockedCount) {
+        groups.push({ id: track.id, name: plainText(track.name, '路线'), items: items, lockedCount: lockedCount });
+      }
+    });
+    return groups;
+  }
+  function linkActionsHtml(url, nameText) {
+    return '<a class="btn btn-primary btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        svgIcon('external') + '<span>打开</span></a>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="copy-link" data-url="' + esc(url) + '" aria-label="复制链接：' + esc(stripInlineMarks(nameText)) + '">' +
+        svgIcon('copy') + '<span class="copy-label">复制链接</span></button>';
+  }
+  function renderLinkCardHtml(safeLink) {
+    const url = validUrl(safeLink.url);
+    const host = url ? hostOf(url) : '';
+    const nameText = plainText(safeLink.name, '链接名称');
+    const actions = url
+      ? linkActionsHtml(url, nameText)
+      : '<button type="button" class="btn btn-primary btn-sm" disabled>' + svgIcon('external') + '<span>打开</span></button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" disabled>' + svgIcon('copy') + '<span>复制链接</span></button>';
+
+    return '<div class="link-card' + (url ? '' : ' is-pending') + '">' +
+      '<span class="link-icon" aria-hidden="true">' + svgIcon('link') + '</span>' +
+      '<div class="link-main">' +
+        '<div class="link-head">' +
+          '<span class="link-name">' + richText(safeLink.name, '链接名称') + '</span>' +
+          (url && host ? '<span class="link-host">' + esc(host) + '</span>' : '') +
+        '</div>' +
+        '<p class="link-purpose">' + multiline(safeLink.purpose, '这个链接的作用说明') + '</p>' +
+        (url ? '' : '<div class="link-missing">' + pendingBadge() + '<span class="placeholder-copy">链接地址待补充（需以 https:// 开头）</span></div>') +
+        '<div class="link-actions">' + actions + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function renderResourcesGroupsHtml() {
+    const groups = getAllLinkGroups();
+    if (!groups.length) {
+      return '<div class="empty-panel">' + svgIcon('info') + '<span>还没有可用的链接；在 SITE_CONFIG 里填好 links 后会自动汇总到这里。</span></div>';
+    }
+    return '<div class="resources-body">' + groups.map(function (group) {
+      return '<section class="resource-group" aria-label="' + esc(group.name) + '">' +
+        '<h3 class="resource-group-title"><span>' + esc(group.name) + '</span><span class="count">' + group.items.length + ' 个链接</span></h3>' +
+        (group.lockedCount > 0
+          ? '<p class="resources-locked-note">' + svgIcon('lock') + '<span>还有 ' + group.lockedCount + ' 个下载链接已锁定：先在对应路线里阅读并同意使用须知，就会自动出现在这里。</span></p>'
+          : '') +
+        '<div class="resource-list">' + group.items.map(function (item) {
+          return '<div class="resource-item">' +
+            '<div class="resource-head">' +
+              '<span class="resource-name">' + fmtInline(item.name) + '</span>' +
+              '<span class="resource-source">' + esc(item.source) + '</span>' +
+              '<span class="link-host">' + esc(hostOf(item.url)) + '</span>' +
+            '</div>' +
+            (item.purpose ? '<p class="resource-purpose">' + fmtInline(item.purpose) + '</p>' : '') +
+            '<div class="resource-actions">' + linkActionsHtml(item.url, item.name) + '</div>' +
+          '</div>';
+        }).join('') + '</div>' +
+      '</section>';
+    }).join('') + '</div>';
+  }
+
+  /* ============================================================
+   * 3. 进度状态：读取、校验、持久化
+   * ============================================================ */
+  function normalizeUi(raw) {
+    return { bgHidden: !!(raw && raw.bgHidden === true) };
+  }
+
+  /* 加载时按当前 SITE_CONFIG 校正进度：
+     - 过滤掉已不存在的步骤 / 小步
+     - 如果前面的步骤没勾完，绝不能停留在后面的步骤
+     - 配置新增小步后，旧的「已完成」会自动失效，回到对应步骤继续 */
+  function normalizeState(raw) {
+    const out = createEmptyProgress();
+    if (!raw || typeof raw !== 'object') return out;
+    const rawTracks = raw.tracks && typeof raw.tracks === 'object' ? raw.tracks : {};
+
+    getTracks().forEach(function (track) {
+      const steps = getSteps(track);
+      if (!steps.length) return;
+      const rp = rawTracks[track.id];
+      if (!rp || typeof rp !== 'object') return;
+
+      const last = steps.length - 1;
+      const checks = {};
+      const gates = {};
+      const skipped = {};
+
+      steps.forEach(function (step, stepIndex) {
+        const stepKey = getStepKey(track, step, stepIndex);
+        if (rp.gates && typeof rp.gates === 'object' && rp.gates[stepKey] === true) gates[stepKey] = true;
+        if (rp.skipped && typeof rp.skipped === 'object' && rp.skipped[stepKey] === true) skipped[stepKey] = true;
+        const source = rp.checks && typeof rp.checks === 'object' && rp.checks[stepKey] && typeof rp.checks[stepKey] === 'object'
+          ? rp.checks[stepKey] : null;
+        const subs = getSubsteps(step);
+        if (!source || !subs.length) return;
+        const clean = {};
+        subs.forEach(function (sub, subIndex) {
+          const subKey = getSubKey(step, sub, subIndex);
+          if (source[subKey]) clean[subKey] = true;
+        });
+        if (Object.keys(clean).length) checks[stepKey] = clean;
+      });
+
+      const incompleteIndex = steps.findIndex(function (step, stepIndex) {
+        const stepKey = getStepKey(track, step, stepIndex);
+        if (skipped[stepKey]) return false;
+        const subs = getSubsteps(step);
+        const stepChecks = checks[stepKey] || {};
+        return !subs.every(function (sub, subIndex) {
+          return !!stepChecks[getSubKey(step, sub, subIndex)];
+        });
+      });
+      const allComplete = incompleteIndex === -1;
+      const savedActive = clampInt(rp.activeStep, 0, last);
+      let finished = rp.finished === true;
+      if (finished && !allComplete) finished = false;
+
+      const activeStep = finished ? last : Math.min(savedActive, allComplete ? last : incompleteIndex);
+      let viewStep = clampInt(rp.viewStep, 0, finished ? last : activeStep);
+      if (finished) viewStep = clampInt(rp.viewStep, 0, last);
+
+      out.tracks[track.id] = {
+        activeStep: activeStep,
+        viewStep: viewStep,
+        checks: checks,
+        gates: gates,
+        skipped: skipped,
+        finished: finished
+      };
+    });
+
+    if (raw.lastTrackId != null) {
+      const lastId = String(raw.lastTrackId);
+      if (TRACKS.some(function (track) { return track.id === lastId; }) && out.tracks[lastId]) {
+        out.lastTrackId = lastId;
+      }
+    }
+    return out;
+  }
+
+  function ensureTrackProgress(track) {
+    const id = String(track.id);
+    if (!progressState.tracks[id]) {
+      progressState.tracks[id] = createTrackProgress();
+    }
+    return progressState.tracks[id];
+  }
+
+  function allSubstepsChecked(track, step, stepIndex, p) {
+    const subs = getSubsteps(step);
+    const checks = (p && p.checks[getStepKey(track, step, stepIndex)]) || {};
+    return subs.every(function (sub, subIndex) {
+      return !!checks[getSubKey(step, sub, subIndex)];
+    });
+  }
+
+  function getTrackStats(track) {
+    const steps = getSteps(track);
+    const p = progressState.tracks[track.id];
+    let totalSub = 0;
+    let doneSub = 0;
+    let completedSteps = 0;
+
+    steps.forEach(function (step, stepIndex) {
+      const subs = getSubsteps(step);
+      const stepKey = getStepKey(track, step, stepIndex);
+      const stepSkipped = !!(p && p.skipped && p.skipped[stepKey] === true);
+      const checks = (p && p.checks[stepKey]) || {};
+      totalSub += subs.length;
+      if (stepSkipped) {
+        /* 主动跳过的步骤按全部小步已完成计算进度 */
+        doneSub += subs.length;
+      } else {
+        subs.forEach(function (sub, subIndex) {
+          if (checks[getSubKey(step, sub, subIndex)]) doneSub += 1;
+        });
+      }
+      if (p && (p.finished || stepIndex < p.activeStep)) completedSteps += 1;
+    });
+
+    let percent = 0;
+    if (p && p.finished) percent = 100;
+    else if (totalSub > 0) percent = Math.round((doneSub / totalSub) * 100);
+    else if (steps.length > 0) percent = Math.round((completedSteps / steps.length) * 100);
+
+    return { totalSteps: steps.length, totalSub: totalSub, doneSub: doneSub, completedSteps: completedSteps, percent: percent };
+  }
+
+  /* ============================================================
+   * 4. 页面模板（全部从 SITE_CONFIG 渲染）
+   * ============================================================ */
+  function renderDownloadTipHtml() {
+    const d = SITE_CONFIG.downloadTip || {};
+    if (!d.text) return '';
+    return '<section class="card download-tip" aria-label="下载慢或打不开怎么办">' +
+      '<div class="download-tip-head">' + svgIcon('alert') + '<h2>' + esc(plainText(d.title, '下载慢怎么办')) + '</h2></div>' +
+      '<p>' + fmtInline(d.text) + '</p>' +
+    '</section>';
+  }
+
+  function renderContactHtml() {
+    const c = SITE_CONFIG.contact || {};
+    const wx = String(c.wechat || '').trim();
+    if (!wx) return '';
+    return '<section class="card contact-card" aria-label="联系作者">' +
+      '<div class="section-heading contact-heading">' +
+        '<h2>' + esc(plainText(c.label, '联系作者')) + '</h2>' +
+        '<p>安装或使用遇到问题，可以加我微信解决。</p>' +
+      '</div>' +
+      '<div class="contact-row">' +
+        '<span class="contact-id" title="微信号">' + esc(wx) + '</span>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-action="copy-text" data-text="' + esc(wx) + '" data-toast="微信号已复制" aria-label="复制微信号 ' + esc(wx) + '">' +
+          svgIcon('copy') + '<span class="copy-label">点击复制</span></button>' +
+      '</div>' +
+      (c.note ? '<p class="contact-note">' + fmtInline(c.note) + '</p>' : '') +
+      (c.reminder ? '<p class="contact-reminder">' + fmtInline(c.reminder) + '</p>' : '') +
+    '</section>';
+  }
+
+  function renderHomeHtml() {
+    const tracks = getTracks();
+    let cardsHtml = '';
+
+    if (!tracks.length) {
+      cardsHtml = '<div class="card empty-card">' + pendingBadge() +
+        '<p>还没有配置路线。请在 index.html 的 SITE_CONFIG.tracks 中添加路线与步骤。</p></div>';
+    } else {
+      cardsHtml = '<div class="route-grid">' + tracks.map(function (track, index) {
+        return renderRouteCardHtml(track, index);
+      }).join('') + '</div>';
+    }
+
+    return '<section class="view home-view" aria-labelledby="viewHeading">' +
+      '<div class="hero card">' +
+        '<div class="hero-copy">' +
+          '<span class="eyebrow">' + svgIcon('sparkle') + '<span>二选一 · 分步引导</span></span>' +
+          '<h1 class="hero-title" id="viewHeading" tabindex="-1">' + richText(SITE_CONFIG.title, '这里填写页面标题') + '</h1>' +
+          '<p class="hero-sub">' + multiline(SITE_CONFIG.subtitle, '这里填写一句说明：选一条路线，按步骤完成。') + '</p>' +
+          '<div class="hero-trust">' +
+            '<span class="trust-chip">' + svgIcon('verify') + '<span>小步全部打勾才能继续</span></span>' +
+            '<span class="trust-chip">' + svgIcon('shield') + '<span>进度只存在本机</span></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-art" aria-hidden="true">' +
+          '<svg viewBox="0 0 220 190" fill="none" focusable="false">' +
+            '<defs>' +
+              '<linearGradient id="heroCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0ff"/></linearGradient>' +
+              '<linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1ff"/><stop offset="1" stop-color="#fff1f7"/></linearGradient>' +
+            '</defs>' +
+            '<circle cx="132" cy="96" r="76" fill="#eef2ff" opacity=".7"/>' +
+            '<circle cx="132" cy="96" r="56" fill="#fff4f9" opacity=".85"/>' +
+            '<g fill="url(#heroCloud)">' +
+              '<ellipse cx="92" cy="142" rx="56" ry="14"/>' +
+              '<circle cx="62" cy="130" r="16"/><circle cx="86" cy="120" r="23"/><circle cx="112" cy="128" r="18"/><circle cx="132" cy="136" r="12"/>' +
+            '</g>' +
+            '<rect x="96" y="48" width="82" height="58" rx="14" fill="url(#heroCard)" stroke="#ffffff" stroke-width="2"/>' +
+            '<rect x="110" y="63" width="34" height="7" rx="3.5" fill="#8794f8" opacity=".8"/>' +
+            '<rect x="110" y="77" width="52" height="6" rx="3" fill="#bfc8f8"/>' +
+            '<rect x="110" y="89" width="42" height="6" rx="3" fill="#ffc4da"/>' +
+            '<circle cx="68" cy="58" r="15" fill="#ffffff" stroke="#dfe6ff" stroke-width="2"/>' +
+            '<path d="M62 58.5l4 4 8-8.5" stroke="#4f5ff0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M186 46l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" fill="#ffd16e"/>' +
+            '<path d="M38 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#8acbff"/>' +
+            '<circle cx="192" cy="112" r="5" fill="#ffb6d3"/>' +
+          '</svg>' +
+        '</div>' +
+      '</div>' +
+      '<div class="section-heading">' +
+        '<h2>选择你的路线</h2>' +
+        '<p>每条路线独立保存进度，随时可以回来继续。</p>' +
+      '</div>' +
+      cardsHtml +
+      '<div class="section-heading home-res-heading" id="homeResources">' +
+        '<h2>资源速查</h2>' +
+        '<p>所有步骤里的链接都汇总在这里，随时打开或复制，不用往前翻。</p>' +
+      '</div>' +
+      '<section class="card home-resources" aria-label="资源速查">' + renderResourcesGroupsHtml() + '</section>' +
+      renderDownloadTipHtml() +
+      renderContactHtml() +
+    '</section>';
+  }
+
+  function renderRouteCardHtml(track, index) {
+    const steps = getSteps(track);
+    const p = progressState.tracks[track.id];
+    const stats = getTrackStats(track);
+    const pending = trackHasPending(track);
+    const iconName = getTrackIcon(track);
+    let ctaLabel = '开始这条路线';
+
+    if (p) {
+      if (p.finished) ctaLabel = '查看完成页';
+      else ctaLabel = '继续这条路线';
+    }
+    if (!steps.length) ctaLabel = '步骤待补充';
+
+    const subText = stats.totalSub > 0
+      ? '已完成 ' + stats.doneSub + ' / ' + stats.totalSub + ' 小步'
+      : '已完成 ' + stats.completedSteps + ' / ' + stats.totalSteps + ' 步';
+
+    return '<article class="route-card card route-card--' + (index % 2) + '" aria-labelledby="routeTitle' + index + '">' +
+      '<div class="route-top">' +
+        '<span class="route-icon" aria-hidden="true">' + svgIcon(iconName) + '</span>' +
+        '<span class="route-letter"><span>路线 ' + trackLetter(index) + '</span></span>' +
+        (pending ? pendingBadge() : '') +
+      '</div>' +
+      '<h2 id="routeTitle' + index + '">' + richText(track.name, '路线 ' + trackLetter(index) + ' 名称') + '</h2>' +
+      '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
+      '<div class="route-progress">' +
+        '<div class="progress-meta">' +
+          '<span>' + esc(subText) + '</span>' +
+          '<span>共 ' + steps.length + ' 步</span>' +
+          '<span class="progress-percent">' + stats.percent + '%</span>' +
+        '</div>' +
+        '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + stats.percent + '" aria-label="路线 ' + trackLetter(index) + ' 完成进度">' +
+          '<span class="progress-fill" style="width:' + stats.percent + '%"></span>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary route-cta" data-action="select-track" data-track-index="' + index + '" data-focus-key="route-' + index + '"' + (steps.length ? '' : ' disabled') + '>' +
+        '<span>' + esc(ctaLabel) + '</span>' + svgIcon('arrowRight') +
+      '</button>' +
+    '</article>';
+  }
+
+  function renderRouteHeadHtml(track, index, steps, stats) {
+    const pending = trackHasPending(track);
+    return '<section class="route-head card" aria-labelledby="trackHeading">' +
+      '<div class="route-head-top">' +
+        '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>路线 ' + trackLetter(index) + '</span></span>' +
+        '<button type="button" class="text-btn danger" data-action="open-reset">' + svgIcon('reset') + '<span>重置本路线</span></button>' +
+      '</div>' +
+      '<div class="route-head-main">' +
+        '<h1 id="trackHeading">' + richText(track.name, '路线 ' + trackLetter(index)) + '</h1>' +
+        (pending ? pendingBadge() : '') +
+      '</div>' +
+      '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
+      renderNoticeHtml(track.notice) +
+      renderDownloadTipHtml() +
+      '<div class="route-progress">' +
+        '<div class="progress-meta">' +
+          '<span>已完成 <strong>' + stats.doneSub + '</strong> / ' + stats.totalSub + ' 小步</span>' +
+          '<span>' + stats.completedSteps + ' / ' + steps.length + ' 步</span>' +
+          '<span class="progress-percent">' + stats.percent + '%</span>' +
+        '</div>' +
+        '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + stats.percent + '" aria-label="当前路线完成进度">' +
+          '<span class="progress-fill" style="width:' + stats.percent + '%"></span>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderStepNavHtml(track, steps, viewedIndex, p) {
+    const items = steps.map(function (step, index) {
+      const pendingTitle = isPending(step.title);
+      const titleText = pendingTitle ? '标题待补充' : step.title.trim();
+      const done = !!(p && (p.finished || index < p.activeStep));
+      const current = !!(p && !p.finished && index === p.activeStep);
+      const locked = !p || (!p.finished && index > p.activeStep);
+      const viewing = index === viewedIndex;
+
+      let cls = 'step-btn';
+      if (done) cls += ' is-done';
+      if (current) cls += ' is-current';
+      if (locked) cls += ' is-locked';
+      if (viewing) cls += ' is-viewing';
+
+      const iconHtml = done ? svgIcon('check') : locked ? svgIcon('lock') : '<span class="step-num">' + (index + 1) + '</span>';
+      const stateText = done ? '，已完成' : current ? '，当前步骤' : locked ? '，未解锁' : '';
+      const aria = '第 ' + (index + 1) + ' 步：' + titleText + stateText + (viewing ? '，正在查看' : '');
+
+      return '<button type="button" class="' + cls + '" data-action="goto-step" data-step-index="' + index + '" data-focus-key="stepnav-' + index + '"' +
+        (locked ? ' disabled aria-disabled="true"' : '') +
+        (viewing ? ' aria-current="step"' : '') +
+        ' aria-label="' + esc(aria) + '" title="' + esc(titleText) + '">' +
+        '<span class="step-icon" aria-hidden="true">' + iconHtml + '</span>' +
+        '<span class="step-name' + (pendingTitle ? ' is-pending-name' : '') + '">' + esc(titleText) + '</span>' +
+      '</button>';
+    }).join('');
+
+    return '<nav class="step-nav-wrap" aria-label="步骤导航">' +
+      '<div class="step-nav"><div class="step-scroller" id="stepScroller">' + items + '</div></div>' +
+    '</nav>';
+  }
+
+  function renderSubstepsHtml(track, step, stepIndex, subs, checks, readonly) {
+    if (!subs.length) {
+      return '<div class="empty-panel">' + pendingBadge() + '<span>小步清单待补充：请在 SITE_CONFIG 的 substeps 中添加。</span></div>';
+    }
+    return '<div class="substep-list">' + subs.map(function (sub, subIndex) {
+      const subKey = getSubKey(step, sub, subIndex);
+      const checked = !!checks[subKey];
+      const textHtml = isPending(sub.text)
+        ? pendingBadge() + ' <span class="placeholder-copy">小步 ' + (subIndex + 1) + ' 的具体操作</span>'
+        : fmtInline(sub.text.trim());
+      return '<label class="substep' + (checked ? ' is-checked' : '') + (readonly ? ' is-readonly' : '') + '">' +
+        '<input class="substep-input" type="checkbox" data-action="toggle-substep" data-step-index="' + stepIndex + '" data-sub-index="' + subIndex + '" data-focus-key="sub-' + stepIndex + '-' + subIndex + '"' + (checked ? ' checked' : '') + (readonly ? ' disabled' : '') + '>' +
+        '<span class="substep-box" aria-hidden="true">' + svgIcon('check') + '</span>' +
+        '<span class="substep-content"><span class="substep-text">' + textHtml + '</span></span>' +
+      '</label>';
+    }).join('') + '</div>';
+  }
+
+  function renderLinksHtml(step, locked) {
+    /* 未同意使用须知前，下载地址保持锁定 */
+    if (locked) {
+      return '<div class="gate-locked">' +
+        '<span class="gate-locked-title">' + svgIcon('lock') + '<span>下载地址已锁定</span></span>' +
+        '<span>请先阅读并同意使用须知，同意后这里会显示全部下载链接。</span>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-action="open-gate">' + svgIcon('alert') + '<span>查看使用须知</span></button>' +
+      '</div>';
+    }
+    const links = Array.isArray(step.links) ? step.links : [];
+    if (!links.length) {
+      if (step.hideLinks === true) {
+        return '<div class="empty-panel">' + svgIcon('info') + '<span>这一步不需要额外链接，照着上面的小步操作即可。</span></div>';
+      }
+      return '<div class="empty-panel">' + pendingBadge() + '<span>本步骤的链接待补充：请在 SITE_CONFIG 的 links 中添加。</span></div>';
+    }
+    return '<div class="link-list">' + links.map(function (link) {
+      const safeLink = link && typeof link === 'object' ? link : {};
+      return renderLinkCardHtml(safeLink);
+    }).join('') + '</div>';
+  }
+
+  /* 登录路线 / 多选一方案卡片（从 SITE_CONFIG 的 step.paths 渲染） */
+  function renderPathsHtml(step) {
+    const paths = step && step.paths;
+    const items = getPathItems(step);
+    if (!paths || typeof paths !== 'object' || !items.length) return '';
+    const title = plainText(paths.title, '可选路线');
+    const note = isPending(paths.note) ? '' : '<p class="paths-note">' + multiline(paths.note, '') + '</p>';
+    return '<section class="step-section" aria-labelledby="pathTitle">' +
+      '<div class="section-row"><h3 class="section-title" id="pathTitle">' + svgIcon('sparkle') + '<span>' + esc(title) + '</span></h3></div>' +
+      '<div class="paths-wrap">' + note + items.map(function (path, index) {
+        const tone = ['pink', 'green', 'orange', 'sky'].indexOf(path.tone) !== -1 ? path.tone : 'blue';
+        const bullets = Array.isArray(path.bullets) ? path.bullets.filter(Boolean) : [];
+        const links = Array.isArray(path.links) ? path.links.filter(function (l) { return l && typeof l === 'object'; }) : [];
+        return '<article class="path-card tone-' + tone + '">' +
+          '<div class="path-head">' +
+            (isPending(path.badge) ? '' : '<span class="path-badge">' + fmtInline(path.badge) + '</span>') +
+            '<h4 class="path-title">' + richText(path.title, '路线 ' + (index + 1)) + '</h4>' +
+          '</div>' +
+          (isPending(path.desc) ? '' : '<p class="path-desc">' + multiline(path.desc, '') + '</p>') +
+          (bullets.length ? '<ul class="path-bullets">' + bullets.map(function (b) { return '<li>' + fmtInline(b) + '</li>'; }).join('') + '</ul>' : '') +
+          (links.length ? '<div class="link-list path-links">' + links.map(function (l) { return renderLinkCardHtml(l); }).join('') + '</div>' : '') +
+          (isPending(path.disclaimer) ? '' : '<p class="path-disclaimer">' + fmtInline(path.disclaimer) + '</p>') +
+        '</article>';
+      }).join('') + '</div>' +
+    '</section>';
+  }
+
+  /* 乞求表情包块 */
+  function renderStickerHtml(sticker) {
+    if (!sticker || typeof sticker !== 'object' || !validImageSrc(sticker.src)) return '';
+    const title = isPending(sticker.title) ? '' : '<span class="sticker-title">' + fmtInline(sticker.title) + '</span>';
+    const text = isPending(sticker.text) ? '' : '<p class="sticker-text">' + multiline(sticker.text, '') + '</p>';
+    return '<div class="sticker-box">' +
+      '<img class="sticker-img" src="' + esc(sticker.src.trim()) + '" alt="' + esc(plainText(sticker.alt, '表情包')) + '" loading="lazy" decoding="async">' +
+      '<div class="sticker-copy">' + title + text + '</div>' +
+    '</div>';
+  }
+
+  /* 可选跳过本步（例如用前两种方式登录后跳过 CC Switch 配置） */
+  function renderSkipBoxHtml(step) {
+    const opt = step && step.optional;
+    if (!opt || typeof opt !== 'object') return '';
+    const note = isPending(opt.note) ? '如果你用了前两条登录路线，可以跳过这一步。' : multiline(opt.note, '');
+    return '<div class="skip-box">' +
+      '<p>' + note + '</p>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-action="skip-step">' + svgIcon('arrowRight') + '<span>' + esc(plainText(opt.buttonLabel, '跳过这一步')) + '</span></button>' +
+    '</div>';
+  }
+
+  function renderImagesHtml(step, stepIndex) {
+    const images = Array.isArray(step.images) ? step.images : [];
+    if (!images.length && step.hideImages === true) return '';
+    if (!images.length) {
+      return '<div class="image-grid"><figure class="image-item">' +
+        '<div class="image-placeholder"><span class="placeholder-icon" aria-hidden="true">' + svgIcon('image') + '</span>' + pendingBadge() + '<span class="placeholder-copy">步骤配图</span></div>' +
+        '<figcaption class="image-caption">' + richText('', '配图说明') + '</figcaption>' +
+      '</figure></div>';
+    }
+    return '<div class="image-grid">' + images.map(function (img, imageIndex) {
+      const safeImg = img && typeof img === 'object' ? img : {};
+      const captionText = plainText(safeImg.caption, '步骤配图 ' + (imageIndex + 1));
+      const captionHtml = richText(safeImg.caption, '图片说明');
+      if (!validImageSrc(safeImg.src)) {
+        return '<figure class="image-item">' +
+          '<div class="image-placeholder" aria-label="配图待补充"><span class="placeholder-icon" aria-hidden="true">' + svgIcon('image') + '</span>' + pendingBadge() + '<span class="placeholder-copy">步骤配图</span></div>' +
+          '<figcaption class="image-caption">' + captionHtml + '</figcaption>' +
+        '</figure>';
+      }
+      const annotations = getAnnotations(safeImg);
+      const contain = annotations.length > 0 || safeImg.fit === 'contain';
+      const iw = Number(safeImg.width), ih = Number(safeImg.height);
+      const ratio = (isFinite(iw) && isFinite(ih) && iw > 0 && ih > 0) ? (iw + ' / ' + ih) : '16 / 10';
+      const portrait = isFinite(iw) && isFinite(ih) && iw > 0 && ih > 0 && (iw / ih < 0.72);
+      return '<figure class="image-item">' +
+        '<button type="button" class="image-thumb' + (contain ? ' is-contain' : '') + (portrait ? ' is-portrait' : '') + '"' + (contain ? ' style="--img-ratio:' + ratio + '"' : '') + ' data-action="zoom-image" data-step-index="' + stepIndex + '" data-image-index="' + imageIndex + '" data-focus-key="img-' + stepIndex + '-' + imageIndex + '" aria-label="放大查看配图：' + esc(captionText) + '">' +
+          '<img src="' + esc(safeImg.src.trim()) + '" alt="' + esc(captionText) + '" loading="lazy" decoding="async">' +
+          renderAnnoLayerHtml(annotations) +
+          '<span class="img-fallback">' + svgIcon('image') + '<span>图片未能加载</span><span class="img-fallback-sub">请检查 assets 路径是否正确</span></span>' +
+          '<span class="img-zoom-hint" aria-hidden="true">' + svgIcon('zoom') + '<span>点击放大</span></span>' +
+        '</button>' +
+        '<figcaption class="image-caption">' + captionHtml + '</figcaption>' +
+        renderAnnoLegendHtml(annotations) +
+      '</figure>';
+    }).join('') + '</div>';
+  }
+
+  function renderStepCardHtml(track, stepIndex, p) {
+    const steps = getSteps(track);
+    const lastIndex = steps.length - 1;
+    const step = steps[stepIndex] || {};
+    const stepKey = getStepKey(track, step, stepIndex);
+    const subs = getSubsteps(step);
+    const checks = (p.checks && p.checks[stepKey]) || {};
+    const checkedCount = subs.filter(function (sub, subIndex) {
+      return !!checks[getSubKey(step, sub, subIndex)];
+    }).length;
+    const remain = Math.max(0, subs.length - checkedCount);
+    const allChecked = remain === 0;
+    const finished = p.finished === true;
+    const reviewing = finished || stepIndex < p.activeStep;
+    const isLast = stepIndex === lastIndex;
+    const accepted = gateAccepted(track, step, stepIndex, p);
+    const gateLocked = !accepted;
+
+    let reviewHtml = '';
+    if (reviewing) {
+      reviewHtml = '<div class="review-banner">' + svgIcon('info') + '<p>' +
+        (finished
+          ? '这条路线已经全部完成，你正在回看第 ' + (stepIndex + 1) + ' 步，勾选状态已锁定。'
+          : '你正在回看已完成的第 ' + (stepIndex + 1) + ' 步，勾选状态已锁定，不会影响当前进度。') +
+      '</p></div>';
+    }
+
+    const timeHtml = isPending(step.time)
+      ? pendingBadge() + ' <span class="placeholder-copy">预计时长</span>'
+      : esc(step.time.trim());
+
+    let actionsHtml = '';
+    if (finished) {
+      actionsHtml = '<div class="action-status"><span>' + svgIcon('info') + '<span>回看模式：勾选已锁定，进度不会改变。</span></span></div>' +
+        '<div class="action-buttons"><button type="button" class="btn btn-primary btn-next" data-action="go-done"><span>返回完成页</span>' + svgIcon('arrowRight') + '</button></div>';
+    } else if (stepIndex < p.activeStep) {
+      actionsHtml = '<div class="action-status"><span>' + svgIcon('info') + '<span>正在回看第 ' + (stepIndex + 1) + ' 步，不会影响后面的进度。</span></span></div>' +
+        '<div class="action-buttons"><button type="button" class="btn btn-primary btn-next" data-action="back-current"><span>返回当前步骤（第 ' + (p.activeStep + 1) + ' 步）</span>' + svgIcon('arrowRight') + '</button></div>';
+    } else {
+      const statusHtml = gateLocked
+        ? '<span class="status-warn">' + svgIcon('lock') + '<span>请先阅读并同意使用须知，才能继续这一步</span></span>'
+        : remain > 0
+          ? '<span class="status-warn">' + svgIcon('info') + '<span>还有 <strong>' + remain + '</strong> 小步未完成</span></span>'
+          : '<span class="status-ok">' + svgIcon('verify') + '<span>全部小步已勾选，可以' + (isLast ? '完成本路线' : '进入下一步') + '了</span></span>';
+      const nextLabel = isLast ? '完成并查看结果' : '下一步';
+      actionsHtml = '<div class="action-status" aria-live="polite">' + statusHtml + '</div>' +
+        '<div class="action-buttons"><button type="button" class="btn btn-primary btn-next" data-action="next-step"' + (allChecked ? '' : ' disabled') + '><span>' + nextLabel + '</span>' + svgIcon('arrowRight') + '</button></div>';
+    }
+
+    return '<article class="step-card card" aria-labelledby="viewHeading">' +
+      '<div class="step-topline">' +
+        '<span class="step-count"><span>第 ' + (stepIndex + 1) + ' 步</span><span class="sep">/</span><span>共 ' + steps.length + ' 步</span></span>' +
+        '<span class="time-chip">' + svgIcon('clock') + '<span>' + timeHtml + '</span></span>' +
+      '</div>' +
+      '<h2 class="step-title" id="viewHeading" tabindex="-1">' + richText(step.title, '步骤 ' + (stepIndex + 1) + ' 标题') + '</h2>' +
+      reviewHtml +
+      renderWarningHtml(step.warning) +
+      '<div class="goal-box">' +
+        '<span class="goal-icon" aria-hidden="true">' + svgIcon('target') + '</span>' +
+        '<div class="goal-copy"><span class="box-label">这一步的目标</span><p>' + multiline(step.goal, '用一两句话写清这一步要达成什么目标。') + '</p></div>' +
+      '</div>' +
+      renderStickerHtml(step.sticker) +
+      '<section class="step-section" aria-labelledby="subTitle">' +
+        '<div class="section-row">' +
+          '<h3 class="section-title" id="subTitle">' + svgIcon('list') + '<span>跟着做</span></h3>' +
+          '<span class="sub-count' + (allChecked ? ' is-done' : '') + '">已勾选 ' + checkedCount + ' / ' + subs.length + '</span>' +
+        '</div>' +
+        renderSubstepsHtml(track, step, stepIndex, subs, checks, reviewing || gateLocked) +
+      '</section>' +
+      '<section class="step-section" aria-labelledby="linkTitle">' +
+        '<div class="section-row"><h3 class="section-title" id="linkTitle">' + svgIcon('link') + '<span>需要打开的链接</span></h3></div>' +
+        renderLinksHtml(step, gateLocked) +
+      '</section>' +
+      renderPathsHtml(step) +
+      (step.hideImages === true && !(Array.isArray(step.images) && step.images.length)
+        ? ''
+        : '<section class="step-section" aria-labelledby="imageTitle">' +
+            '<div class="section-row"><h3 class="section-title" id="imageTitle">' + svgIcon('image') + '<span>图文参考</span></h3></div>' +
+            renderImagesHtml(step, stepIndex) +
+          '</section>') +
+      '<div class="info-panels">' +
+        '<div class="info-box tip-box">' +
+          '<span class="info-icon" aria-hidden="true">' + svgIcon('bulb') + '</span>' +
+          '<div class="info-copy"><h3>注意 / 提示</h3><p>' + multiline(step.tip, '操作前值得注意的提示写在这里。') + '</p></div>' +
+        '</div>' +
+        '<div class="info-box verify-box">' +
+          '<span class="info-icon" aria-hidden="true">' + svgIcon('verify') + '</span>' +
+          '<div class="info-copy"><h3>怎样算完成这一步</h3><p>' + multiline(step.verify, '出现什么结果就算这一步成功。') + '</p></div>' +
+        '</div>' +
+      '</div>' +
+      (stepIndex === p.activeStep && !finished ? renderSkipBoxHtml(step) : '') +
+      '<div class="step-actions">' + actionsHtml + '</div>' +
+    '</article>';
+  }
+
+  function renderTrackHtml(track, requestedStepIndex) {
+    const steps = getSteps(track);
+    const p = progressState.tracks[track.id] || createTrackProgress();
+    const stepIndex = clampInt(requestedStepIndex, 0, steps.length - 1);
+    const stats = getTrackStats(track);
+    const trackIndex = Math.max(0, getTracks().indexOf(track));
+
+    return '<section class="view track-view" aria-label="路线：' + esc(plainText(track.name, '路线 ' + trackLetter(trackIndex))) + '">' +
+      renderRouteHeadHtml(track, trackIndex, steps, stats) +
+      renderStepNavHtml(track, steps, stepIndex, p) +
+      renderStepCardHtml(track, stepIndex, p) +
+    '</section>';
+  }
+
+  function renderDoneHtml(track) {
+    const steps = getSteps(track);
+    const p = progressState.tracks[track.id] || createTrackProgress();
+    const stats = getTrackStats(track);
+    const nameText = plainText(track.name, '本路线');
+    const totalSub = stats.totalSub;
+
+    return '<section class="view done-view" aria-labelledby="viewHeading">' +
+      renderStepNavHtml(track, steps, -1, p) +
+      '<div class="done-card card">' +
+        '<div class="done-art" aria-hidden="true">' +
+          '<svg viewBox="0 0 140 140" fill="none" focusable="false">' +
+            '<defs><linearGradient id="doneCircle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5ae6"/><stop offset="1" stop-color="#6c7bff"/></linearGradient></defs>' +
+            '<circle cx="70" cy="70" r="56" fill="#edf1ff"/>' +
+            '<circle cx="70" cy="70" r="43" fill="url(#doneCircle)"/>' +
+            '<path d="M50 71.5l13 13 27-29" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<g fill="#ffd16e"><path d="M110 24l3 7.5 7.5 3-7.5 3-3 7.5-3-7.5-7.5-3 7.5-3 3-7.5z"/><circle cx="22" cy="42" r="5"/></g>' +
+            '<g fill="#ff9fc5"><circle cx="112" cy="104" r="5"/><path d="M22 98l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4 2.4-6z"/></g>' +
+            '<g stroke="#7ec7ff" stroke-width="4" stroke-linecap="round"><path d="M24 18l-6-5M116 66l8-2M34 120l-5 6"/></g>' +
+          '</svg>' +
+        '</div>' +
+        '<span class="eyebrow">' + svgIcon('sparkle') + '<span>路线完成</span></span>' +
+        '<h1 id="viewHeading" tabindex="-1">全部完成，太棒了！</h1>' +
+        '<p class="done-desc">「' + esc(nameText) + '」的 <strong>' + steps.length + '</strong> 个步骤' +
+          (totalSub > 0 ? '、<strong>' + totalSub + '</strong> 个小步' : '') + '都已完成。</p>' +
+        '<p class="done-final">' + fmtInline(track.id === 'pc-codex' ? '至此，GPT 桌面版（ChatGPT / Codex）安装[[green:正式完成]]！' : '本路线[[green:正式完成]]！') + '</p>' +
+        '<div class="done-progress">' +
+          '<div class="progress-meta"><span>本路线进度</span><span class="progress-percent">100%</span></div>' +
+          '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="当前路线完成进度">' +
+            '<span class="progress-fill" style="width:100%"></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="done-actions">' +
+          (steps.length ? '<button type="button" class="btn btn-primary" data-action="review-last">' + svgIcon('list') + '<span>回看步骤</span></button>' : '') +
+          '<button type="button" class="btn btn-secondary" data-action="go-home">' + svgIcon('sparkle') + '<span>切换路线</span></button>' +
+        '</div>' +
+        renderNoticeHtml(track.notice) +
+        '<div class="done-reset-row">' +
+          '<button type="button" class="btn btn-danger-soft" data-action="open-reset">' + svgIcon('reset') + '<span>重置进度</span></button>' +
+        '</div>' +
+        '<p class="done-hint">重置只清空当前路线的进度，另一条路线不受影响。</p>' +
+      '</div>' +
+      renderContactHtml() +
+    '</section>';
+  }
+
+  /* ============================================================
+   * 5. 渲染与焦点 / 滚动管理
+   * ============================================================ */
+  function siteTitle() { return plainText(SITE_CONFIG.title, '分步安装引导'); }
+
+  function focusViewHeading() {
+    const heading = viewRoot.querySelector('#viewHeading');
+    if (heading) heading.focus({ preventScroll: true });
+  }
+  function restoreFocusByKey(key) {
+    if (!key) return;
+    const el = viewRoot.querySelector('[data-focus-key="' + key + '"]');
+    if (el && typeof el.focus === 'function') el.focus({ preventScroll: true });
+  }
+  function centerViewedStep(instant) {
+    const scroller = $('stepScroller');
+    if (!scroller) return;
+    const target = scroller.querySelector('.step-btn.is-viewing') || scroller.querySelector('.step-btn.is-current');
+    if (!target) return;
+    const left = target.offsetLeft - (scroller.clientWidth - target.offsetWidth) / 2;
+    const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    const nextLeft = Math.min(maxLeft, Math.max(0, left));
+    try {
+      scroller.scrollTo({ left: nextLeft, behavior: instant || reduceMotion ? 'auto' : 'smooth' });
+    } catch (error) {
+      scroller.scrollLeft = nextLeft;
+    }
+  }
+
+  function renderView(options) {
+    const opts = options || {};
+    let html = '';
+    let canCenterNav = false;
+
+    if (currentView.screen === 'home') {
+      html = renderHomeHtml();
+      document.title = siteTitle();
+    } else {
+      const track = getTrackById(currentView.trackId);
+      if (!track) {
+        currentView = { screen: 'home' };
+        html = renderHomeHtml();
+        document.title = siteTitle();
+      } else if (currentView.screen === 'done') {
+        html = renderDoneHtml(track);
+        document.title = '完成 · ' + plainText(track.name, '本路线') + ' · ' + siteTitle();
+        canCenterNav = true;
+      } else {
+        const steps = getSteps(track);
+        const stepIndex = clampInt(currentView.stepIndex, 0, Math.max(0, steps.length - 1));
+        html = renderTrackHtml(track, stepIndex);
+        document.title = plainText(steps[stepIndex] && steps[stepIndex].title, '第 ' + (stepIndex + 1) + ' 步') + ' · ' + plainText(track.name, '路线');
+        canCenterNav = true;
+      }
+    }
+
+    viewRoot.innerHTML = html;
+
+    const isHome = currentView.screen === 'home';
+    switchBtn.hidden = isHome;
+    brandBtn.setAttribute('aria-label', isHome ? '回到页面顶部' : '返回路线选择');
+    brandTitle.textContent = siteTitle();
+
+    if (opts.focusKey) restoreFocusByKey(opts.focusKey);
+    else if (opts.focusHeading) focusViewHeading();
+
+    if (canCenterNav) centerViewedStep(opts.instantNav === true || opts.instantScroll === true);
+    if (opts.scrollTop) {
+      window.scrollTo({ top: 0, behavior: reduceMotion || opts.instantScroll ? 'auto' : 'smooth' });
+    }
+  }
+
+  /* ============================================================
+   * 6. Hash 路由：首页 / 路线步骤 / 完成页
+   *    刷新或重新打开时可回到原处；未解锁的步骤地址会被拦截
+   * ============================================================ */
+  function stepHash(track, step, stepIndex) {
+    return '#/' + encodeURIComponent(track.id) + '/' + encodeURIComponent(getStepKey(track, step, stepIndex));
+  }
+  function doneHash(track) {
+    return '#/' + encodeURIComponent(track.id) + '/done';
+  }
+  function targetToHash(target) {
+    if (!target || target.screen === 'home') return '#/';
+    if (target.screen === 'done') return '#/' + encodeURIComponent(String(target.trackId)) + '/done';
+    return '#/' + encodeURIComponent(String(target.trackId)) + '/' + encodeURIComponent(String(target.stepId));
+  }
+  function parseHash() {
+    const rawHash = window.location.hash;
+    if (!rawHash) return { explicit: false };
+    let raw = rawHash.replace(/^#\/?/, '');
+    if (!raw) return { screen: 'home', explicit: true };
+    let parts;
+    try {
+      parts = raw.split('/').map(function (part) { return decodeURIComponent(part); });
+    } catch (error) {
+      return { screen: 'home', explicit: true, invalid: true };
+    }
+    if (parts.length === 2 && parts[0] && parts[1]) {
+      if (parts[1] === 'done') return { screen: 'done', trackId: parts[0], explicit: true };
+      return { screen: 'step', trackId: parts[0], stepId: parts[1], explicit: true };
+    }
+    return { screen: 'home', explicit: true, invalid: true };
+  }
+  function syncHash(hash, replace) {
+    if (window.location.hash === hash) return;
+    if (replace) {
+      try {
+        window.history.replaceState(null, '', hash);
+        return;
+      } catch (error) {
+        /* file:// 等环境若禁止 replaceState，则退回普通 hash 跳转 */
+      }
+    }
+    window.location.hash = hash;
+  }
+  function go(target) {
+    const hash = targetToHash(target);
+    if (window.location.hash === hash) {
+      applyTarget(target, { focusHeading: true, scrollTop: true });
+    } else {
+      window.location.hash = hash;
+    }
+  }
+  function defaultTarget() {
+    const lastId = progressState.lastTrackId;
+    if (lastId) {
+      const track = getTrackById(lastId);
+      const p = track ? progressState.tracks[track.id] : null;
+      const steps = track ? getSteps(track) : [];
+      if (track && p && steps.length) {
+        if (p.finished) return { screen: 'done', trackId: track.id };
+        const index = clampInt(p.viewStep, 0, steps.length - 1);
+        return { screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[index], index) };
+      }
+    }
+    return { screen: 'home' };
+  }
+
+  /* 所有路由解析后的统一入口：校验路线、步骤与锁定状态 */
+  function applyTarget(target, options) {
+    const opts = options || {};
+
+    if (!target || target.screen === 'home') {
+      currentView = { screen: 'home' };
+      syncHash('#/', true);
+      renderView({ focusHeading: !!opts.focusHeading, scrollTop: !!opts.scrollTop, instantScroll: !!opts.instantScroll });
+      return;
+    }
+
+    const track = getTrackById(target.trackId);
+    if (!track) {
+      currentView = { screen: 'home' };
+      syncHash('#/', true);
+      if (!opts.quietToast) showToast('没有找到这条路线，已回到路线选择');
+      renderView({ focusHeading: !!opts.focusHeading, scrollTop: !!opts.scrollTop, instantScroll: !!opts.instantScroll });
+      return;
+    }
+
+    const steps = getSteps(track);
+    if (!steps.length) {
+      currentView = { screen: 'home' };
+      syncHash('#/', true);
+      if (!opts.quietToast) showToast('这条路线还没有步骤，请先补充 SITE_CONFIG');
+      renderView({ focusHeading: !!opts.focusHeading, scrollTop: !!opts.scrollTop, instantScroll: !!opts.instantScroll });
+      return;
+    }
+
+    let p = progressState.tracks[track.id];
+
+    /* --- 完成页 --- */
+    if (target.screen === 'done') {
+      if (p && p.finished) {
+        progressState.lastTrackId = track.id;
+        saveProgress();
+        currentView = { screen: 'done', trackId: track.id };
+        syncHash(doneHash(track), true);
+        renderView({ focusHeading: !!opts.focusHeading, scrollTop: !!opts.scrollTop, instantScroll: !!opts.instantScroll });
+        return;
+      }
+      if (!opts.quietToast) showToast('完成全部步骤后才能查看完成页');
+      if (!p) {
+        applyTarget({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[0], 0) }, Object.assign({}, opts, { quietToast: true }));
+        return;
+      }
+      const fallbackIndex = Math.min(p.finished ? steps.length - 1 : p.activeStep, steps.length - 1);
+      const fb = p.finished
+        ? { screen: 'done', trackId: track.id }
+        : { screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[fallbackIndex], fallbackIndex) };
+      applyTarget(fb, Object.assign({}, opts, { quietToast: true }));
+      return;
+    }
+
+    /* --- 步骤页 --- */
+    let stepIndex = steps.findIndex(function (step, index) {
+      return getStepKey(track, step, index) === String(target.stepId);
+    });
+
+    if (stepIndex === -1) {
+      if (!opts.quietToast) showToast('没有找到这个步骤，已回到可进行的步骤');
+      if (p) {
+        const idx = Math.min(p.finished ? steps.length - 1 : p.viewStep, steps.length - 1);
+        applyTarget({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[idx], idx) }, Object.assign({}, opts, { quietToast: true }));
+      } else {
+        applyTarget({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[0], 0) }, Object.assign({}, opts, { quietToast: true }));
+      }
+      return;
+    }
+
+    /* 直接用链接打开路线步骤时：只允许从第 1 步开始 */
+    if (!p) {
+      p = createTrackProgress();
+      progressState.tracks[track.id] = p;
+    }
+
+    /* 锁定规则：未完成当前步骤时，不能打开后面的步骤 */
+    if (!p.finished && stepIndex > p.activeStep) {
+      if (!opts.quietToast) showToast('这一步尚未解锁，完成前面的步骤后才能进入');
+      const fallbackIndex = Math.min(p.viewStep, p.activeStep, steps.length - 1);
+      applyTarget({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[fallbackIndex], fallbackIndex) }, Object.assign({}, opts, { quietToast: true }));
+      return;
+    }
+
+    p.viewStep = stepIndex;
+    progressState.lastTrackId = track.id;
+    saveProgress();
+
+    currentView = { screen: 'track', trackId: track.id, stepIndex: stepIndex };
+    syncHash(stepHash(track, steps[stepIndex], stepIndex), true);
+    renderView({
+      focusHeading: !!opts.focusHeading,
+      scrollTop: !!opts.scrollTop,
+      instantScroll: !!opts.instantScroll,
+      instantNav: !!opts.instantScroll
+    });
+    maybeOpenGate();
+  }
+
+  function handleHashRoute(focusHeading, scrollTop) {
+    const parsed = parseHash();
+    const target = parsed.explicit ? parsed : defaultTarget();
+    applyTarget(target, {
+      focusHeading: focusHeading !== false,
+      scrollTop: scrollTop !== false,
+      quietToast: !parsed.explicit
+    });
+  }
+
+  /* ============================================================
+   * 7. 交互动作
+   * ============================================================ */
+  function currentTrack() {
+    return currentView && currentView.trackId ? getTrackById(currentView.trackId) : null;
+  }
+
+  function handleSelectTrack(index) {
+    const track = getTracks()[index];
+    if (!track) return;
+    const steps = getSteps(track);
+    if (!steps.length) {
+      showToast('这条路线还没有步骤，请先补充 SITE_CONFIG');
+      return;
+    }
+    const p = ensureTrackProgress(track);
+    progressState.lastTrackId = track.id;
+    saveProgress();
+    if (p.finished) go({ screen: 'done', trackId: track.id });
+    else {
+      const stepIndex = clampInt(p.viewStep, 0, steps.length - 1);
+      go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[stepIndex], stepIndex) });
+    }
+  }
+
+  function handleGotoStep(index) {
+    const track = currentTrack();
+    if (!track) return;
+    const p = progressState.tracks[track.id];
+    const steps = getSteps(track);
+    if (!p || index < 0 || index >= steps.length) return;
+    const locked = !p.finished && index > p.activeStep;
+    if (locked) {
+      showToast('这一步尚未解锁，完成前面的步骤后才能进入');
+      return;
+    }
+    p.viewStep = index;
+    progressState.lastTrackId = track.id;
+    saveProgress();
+    go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[index], index) });
+  }
+
+  function handleToggleSubstep(input) {
+    const track = currentTrack();
+    if (!track || currentView.screen !== 'track') return;
+    const p = progressState.tracks[track.id];
+    if (!p || p.finished) return;
+    const steps = getSteps(track);
+    const stepIndex = Number(input.dataset.stepIndex);
+    const subIndex = Number(input.dataset.subIndex);
+    const step = steps[stepIndex];
+    const subs = getSubsteps(step);
+    const sub = subs[subIndex];
+
+    /* 只有当前步骤可以改勾选；回看旧步骤和已完成路线只读 */
+    if (stepIndex !== p.activeStep || !step || !sub) {
+      renderView({});
+      return;
+    }
+    /* 没同意使用须知前不允许勾选 */
+    if (!gateAccepted(track, step, stepIndex, p)) {
+      renderView({});
+      openGateModal(track, stepIndex);
+      return;
+    }
+
+    const stepKey = getStepKey(track, step, stepIndex);
+    const subKey = getSubKey(step, sub, subIndex);
+    if (!p.checks[stepKey]) p.checks[stepKey] = {};
+    if (input.checked) p.checks[stepKey][subKey] = true;
+    else delete p.checks[stepKey][subKey];
+    if (!Object.keys(p.checks[stepKey]).length) delete p.checks[stepKey];
+
+    saveProgress();
+    renderView({ focusKey: input.dataset.focusKey || ('sub-' + stepIndex + '-' + subIndex) });
+  }
+
+  function handleNextStep() {
+    const track = currentTrack();
+    if (!track || currentView.screen !== 'track') return;
+    const p = progressState.tracks[track.id];
+    const steps = getSteps(track);
+    const stepIndex = currentView.stepIndex;
+    if (!p || p.finished || stepIndex !== p.activeStep) return;
+    const step = steps[stepIndex];
+    if (!step || !allSubstepsChecked(track, step, stepIndex, p)) {
+      showToast('请先勾选完当前步骤的所有小步');
+      renderView({});
+      return;
+    }
+    if (!gateAccepted(track, step, stepIndex, p)) {
+      openGateModal(track, stepIndex);
+      return;
+    }
+
+    if (stepIndex >= steps.length - 1) {
+      p.finished = true;
+      p.viewStep = stepIndex;
+      progressState.lastTrackId = track.id;
+      saveProgress();
+      go({ screen: 'done', trackId: track.id });
+      return;
+    }
+
+    p.activeStep = stepIndex + 1;
+    p.viewStep = p.activeStep;
+    progressState.lastTrackId = track.id;
+    saveProgress();
+    go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[p.activeStep], p.activeStep) });
+  }
+
+  function handleBackToCurrent() {
+    const track = currentTrack();
+    if (!track) return;
+    const p = progressState.tracks[track.id];
+    const steps = getSteps(track);
+    if (!p || !steps.length) return;
+    const targetIndex = p.finished ? steps.length - 1 : clampInt(p.activeStep, 0, steps.length - 1);
+    p.viewStep = targetIndex;
+    saveProgress();
+    go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[targetIndex], targetIndex) });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    let textarea = null;
+    try {
+      textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-1000px';
+      textarea.style.left = '-1000px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return !!ok;
+    } catch (error) {
+      if (textarea && textarea.parentNode) textarea.parentNode.removeChild(textarea);
+      return false;
+    }
+  }
+  function handleCopyLink(button) {
+    const url = validUrl(button.dataset.url || '');
+    if (!url) return;
+    const label = button.querySelector('.copy-label');
+    const originalLabel = label ? label.textContent : '';
+    copyText(url).then(function (ok) {
+      if (ok) {
+        showToast('链接已复制');
+        if (button.isConnected && label) {
+          label.textContent = '已复制';
+          button.classList.add('is-copied');
+          window.setTimeout(function () {
+            if (button.isConnected && label) label.textContent = originalLabel || '复制链接';
+          }, 1800);
+        }
+      } else {
+        showToast('复制失败，请长按或手动选择链接复制');
+      }
+      if (button.isConnected) button.focus({ preventScroll: true });
+    });
+  }
+
+  function handleCopyText(button) {
+    const text = String(button.dataset.text || '').trim();
+    if (!text) return;
+    const label = button.querySelector('.copy-label');
+    const originalLabel = label ? label.textContent : '';
+    copyText(text).then(function (ok) {
+      if (ok) {
+        showToast(button.dataset.toast || '已复制');
+        if (button.isConnected && label) {
+          label.textContent = '已复制';
+          button.classList.add('is-copied');
+          window.setTimeout(function () {
+            if (button.isConnected && label) label.textContent = originalLabel || '点击复制';
+          }, 1800);
+        }
+      } else {
+        showToast('复制失败，请手动选择文字复制');
+      }
+      if (button.isConnected) button.focus({ preventScroll: true });
+    });
+  }
+
+  /* --- 图片灯箱 --- */
+  function updateScrollLock() {
+    const locked = !resetModal.hidden || !lightbox.hidden || !gateModal.hidden || !resourcesModal.hidden;
+    document.body.classList.toggle('no-scroll', locked);
+  }
+  function openLightbox(button) {
+    const track = currentTrack();
+    if (!track) return;
+    const stepIndex = Number(button.dataset.stepIndex);
+    const imageIndex = Number(button.dataset.imageIndex);
+    const step = getSteps(track)[stepIndex];
+    const images = step && Array.isArray(step.images) ? step.images : [];
+    const img = images[imageIndex];
+    if (!img || !validImageSrc(img.src)) return;
+
+    lastFocusBeforeLightbox = button;
+    const captionText = plainText(img.caption, '步骤配图');
+    lightboxImg.src = img.src.trim();
+    lightboxImg.alt = captionText;
+    lightboxAnno.innerHTML = renderAnnoLayerHtml(getAnnotations(img));
+    lightboxCaption.innerHTML = isPending(img.caption) ? pendingBadge() + ' <span class="placeholder-copy">图片说明待补充</span>' : fmtInline(img.caption.trim());
+    lightbox.hidden = false;
+    updateScrollLock();
+    lightboxClose.focus({ preventScroll: true });
+  }
+  function closeLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightboxImg.removeAttribute('src');
+    lightboxImg.alt = '图片放大预览';
+    lightboxAnno.innerHTML = '';
+    lightboxCaption.innerHTML = '';
+    updateScrollLock();
+    if (lastFocusBeforeLightbox && document.contains(lastFocusBeforeLightbox) && typeof lastFocusBeforeLightbox.focus === 'function') {
+      lastFocusBeforeLightbox.focus({ preventScroll: true });
+    }
+    lastFocusBeforeLightbox = null;
+  }
+
+  /* --- 使用须知弹窗：同意（并等待倒计时）后才解锁下载地址 --- */
+  function updateGateAgreeButton(agreeText) {
+    const label = gateAgreeBtn.querySelector('span');
+    if (!label) return;
+    if (gateLeft > 0) {
+      gateAgreeBtn.disabled = true;
+      label.textContent = agreeText + '（' + gateLeft + '）';
+    } else {
+      gateAgreeBtn.disabled = false;
+      label.textContent = agreeText;
+    }
+  }
+  function openGateModal(track, stepIndex) {
+    const steps = getSteps(track);
+    const step = steps[stepIndex];
+    const gate = getGate(step);
+    if (!gate) return;
+    const p = ensureTrackProgress(track);
+    const stepKey = getStepKey(track, step, stepIndex);
+    if (p.gates && p.gates[stepKey] === true) return;
+
+    gateContext = { trackId: track.id, stepIndex: stepIndex, stepKey: stepKey };
+    const agreeText = plainText(gate.agreeText, '我已阅读并同意');
+    gateModalTitle.textContent = plainText(gate.title, '使用前请先阅读');
+    gateModalIntro.innerHTML = multiline(gate.intro, '继续之前，请确认你能遵守下面几条：');
+    gateModalList.innerHTML = gateItemsHtml(gate.items);
+    gateModalNote.textContent = plainText(gate.note, '同意后才会显示下载地址。');
+    const declineLabel = gateDeclineBtn.querySelector('span');
+    if (declineLabel) declineLabel.textContent = plainText(gate.declineText, '不同意，返回');
+
+    const seconds = Math.max(0, Math.min(30, Math.round(Number(gate.countdown) || 0)));
+    gateLeft = seconds;
+    updateGateAgreeButton(agreeText);
+    lastFocusBeforeModal = document.activeElement;
+    gateModal.hidden = false;
+    updateScrollLock();
+    window.clearInterval(gateTimer);
+    if (seconds > 0) {
+      gateTimer = window.setInterval(function () {
+        gateLeft -= 1;
+        updateGateAgreeButton(agreeText);
+        if (gateLeft <= 0) window.clearInterval(gateTimer);
+      }, 1000);
+    }
+    window.requestAnimationFrame(function () { gateDeclineBtn.focus({ preventScroll: true }); });
+  }
+  function closeGateModal(restoreFocus) {
+    if (gateModal.hidden) return;
+    window.clearInterval(gateTimer);
+    gateTimer = null;
+    gateModal.hidden = true;
+    gateContext = null;
+    updateScrollLock();
+    if (restoreFocus !== false && lastFocusBeforeModal && document.contains(lastFocusBeforeModal) && typeof lastFocusBeforeModal.focus === 'function') {
+      lastFocusBeforeModal.focus({ preventScroll: true });
+    }
+    lastFocusBeforeModal = null;
+  }
+  function acceptGate() {
+    if (!gateContext || gateLeft > 0) return;
+    const track = getTrackById(gateContext.trackId);
+    if (!track) { closeGateModal(false); return; }
+    const p = ensureTrackProgress(track);
+    if (!p.gates) p.gates = {};
+    p.gates[gateContext.stepKey] = true;
+    saveProgress();
+    closeGateModal(false);
+    renderView({ focusHeading: true });
+    showToast('已同意使用须知，下载地址已解锁');
+  }
+  function declineGate() {
+    if (!gateContext) return;
+    closeGateModal(false);
+    showToast('未同意使用须知，已返回路线选择');
+    go({ screen: 'home' });
+  }
+  /* 进入带须知的步骤时自动弹出（已同意过则不再打扰） */
+  function maybeOpenGate() {
+    if (currentView.screen !== 'track') return;
+    const track = getTrackById(currentView.trackId);
+    if (!track) return;
+    const steps = getSteps(track);
+    const stepIndex = currentView.stepIndex;
+    const step = steps[stepIndex];
+    const p = progressState.tracks[track.id];
+    if (!getGate(step) || gateAccepted(track, step, stepIndex, p)) return;
+    openGateModal(track, stepIndex);
+  }
+
+  /* --- 资源速查弹窗：汇总全站链接，随时打开 / 复制 --- */
+  function openResourcesModal(trigger) {
+    if (!resourcesModal.hidden) return;
+    resourcesBody.innerHTML = renderResourcesGroupsHtml();
+    lastFocusBeforeResources = trigger || document.activeElement;
+    resourcesModal.hidden = false;
+    updateScrollLock();
+    const closeBtn = resourcesModal.querySelector('[data-action="close-resources"]');
+    if (closeBtn) window.requestAnimationFrame(function () { closeBtn.focus({ preventScroll: true }); });
+  }
+  function closeResourcesModal(restoreFocus) {
+    if (resourcesModal.hidden) return;
+    resourcesModal.hidden = true;
+    updateScrollLock();
+    if (restoreFocus !== false && lastFocusBeforeResources && document.contains(lastFocusBeforeResources) && typeof lastFocusBeforeResources.focus === 'function') {
+      lastFocusBeforeResources.focus({ preventScroll: true });
+    }
+    lastFocusBeforeResources = null;
+  }
+
+  /* --- 重置 / 跳过二次确认弹窗（两种模式共用一个弹窗） --- */
+  function setResetModalAppearance(mode) {
+    const isSkip = mode === 'skip';
+    resetConfirmBtn.classList.toggle('btn-danger', !isSkip);
+    resetConfirmBtn.classList.toggle('btn-primary', isSkip);
+    const cancelLabel = resetCancelBtn.querySelector('span');
+    if (cancelLabel) cancelLabel.textContent = isSkip ? '再想想' : '取消';
+  }
+  function openResetModal(trackId) {
+    const track = getTrackById(trackId);
+    if (!track) return;
+    resetModalMode = 'reset';
+    resetModalStepIndex = -1;
+    resetModalTrackId = track.id;
+    const nameText = plainText(track.name, '本路线');
+    resetModalTitle.textContent = '重置这条路线？';
+    resetModalDesc.innerHTML = '将清空「<strong>' + esc(nameText) + '</strong>」的所有小步勾选和步骤进度，并从第 1 步重新开始。另一条路线不受影响，此操作不可撤销。';
+    setResetModalAppearance('reset');
+    const confirmLabel = resetConfirmBtn.querySelector('span');
+    if (confirmLabel) confirmLabel.textContent = '确认重置';
+    lastFocusBeforeModal = document.activeElement;
+    resetModal.hidden = false;
+    updateScrollLock();
+    window.requestAnimationFrame(function () { resetCancelBtn.focus({ preventScroll: true }); });
+  }
+  function openSkipModal(track, stepIndex) {
+    if (!track) return;
+    const steps = getSteps(track);
+    const step = steps[stepIndex];
+    const opt = step && step.optional;
+    if (!opt || typeof opt !== 'object') return;
+    resetModalMode = 'skip';
+    resetModalStepIndex = stepIndex;
+    resetModalTrackId = track.id;
+    resetModalTitle.textContent = plainText(opt.confirmTitle, '跳过这一步？');
+    resetModalDesc.innerHTML = multiline(opt.confirmDesc, '跳过后这一步会标记为不需要操作，之后仍可回来查看，也可以随时重置进度重新走一遍。');
+    setResetModalAppearance('skip');
+    const confirmLabel = resetConfirmBtn.querySelector('span');
+    if (confirmLabel) confirmLabel.textContent = plainText(opt.confirmButton, '确认跳过');
+    lastFocusBeforeModal = document.activeElement;
+    resetModal.hidden = false;
+    updateScrollLock();
+    window.requestAnimationFrame(function () { resetCancelBtn.focus({ preventScroll: true }); });
+  }
+  function closeResetModal(restoreFocus) {
+    if (resetModal.hidden) return;
+    resetModal.hidden = true;
+    resetModalTrackId = null;
+    resetModalMode = 'reset';
+    resetModalStepIndex = -1;
+    updateScrollLock();
+    if (restoreFocus !== false && lastFocusBeforeModal && document.contains(lastFocusBeforeModal) && typeof lastFocusBeforeModal.focus === 'function') {
+      lastFocusBeforeModal.focus({ preventScroll: true });
+    }
+    lastFocusBeforeModal = null;
+  }
+  function confirmReset() {
+    const track = resetModalTrackId ? getTrackById(resetModalTrackId) : null;
+    if (!track) {
+      closeResetModal(true);
+      return;
+    }
+    const steps = getSteps(track);
+    /* 只删除这条路线在本工具进度里的数据，不动其他路线，也不调用 localStorage.clear() */
+    delete progressState.tracks[track.id];
+    progressState.lastTrackId = track.id;
+    const nameText = plainText(track.name, '本路线');
+
+    if (steps.length) {
+      ensureTrackProgress(track);
+      saveProgress();
+      closeResetModal(false);
+      go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[0], 0) });
+    } else {
+      if (progressState.lastTrackId === track.id) progressState.lastTrackId = null;
+      saveProgress();
+      closeResetModal(false);
+      go({ screen: 'home' });
+    }
+    showToast('已重置「' + nameText + '」的进度');
+  }
+  /* 跳过可选步骤：按「已完成」计入进度，并前进到下一步；最后一步跳过则直接完成路线 */
+  function confirmSkip() {
+    const track = resetModalTrackId ? getTrackById(resetModalTrackId) : null;
+    const stepIndex = resetModalStepIndex;
+    if (!track || currentView.screen !== 'track' || currentView.trackId !== track.id) {
+      closeResetModal(true);
+      return;
+    }
+    const steps = getSteps(track);
+    const step = steps[stepIndex];
+    const p = progressState.tracks[track.id];
+    if (!p || !step || p.finished || stepIndex !== p.activeStep) {
+      closeResetModal(true);
+      return;
+    }
+    const stepKey = getStepKey(track, step, stepIndex);
+    if (!p.skipped || typeof p.skipped !== 'object') p.skipped = {};
+    p.skipped[stepKey] = true;
+    progressState.lastTrackId = track.id;
+
+    if (stepIndex >= steps.length - 1) {
+      p.finished = true;
+      p.viewStep = stepIndex;
+      saveProgress();
+      closeResetModal(false);
+      go({ screen: 'done', trackId: track.id });
+      showToast('已跳过这一步，路线完成');
+      return;
+    }
+    p.activeStep = stepIndex + 1;
+    p.viewStep = p.activeStep;
+    saveProgress();
+    closeResetModal(false);
+    go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[p.activeStep], p.activeStep) });
+    showToast('已跳过这一步，进入下一步');
+  }
+
+  /* --- 背景开关与加载 --- */
+  function applyBgState() {
+    const hidden = !!uiState.bgHidden;
+    bgLayer.classList.toggle('is-hidden', hidden);
+    document.body.classList.toggle('is-bg-hidden', hidden);
+    bgToggle.setAttribute('aria-pressed', hidden ? 'false' : 'true');
+    bgToggle.title = hidden ? '显示背景' : '隐藏背景';
+  }
+  function toggleBg() {
+    uiState.bgHidden = !uiState.bgHidden;
+    applyBgState();
+    saveUi();
+  }
+  function initBackground() {
+    const src = typeof SITE_CONFIG.backgroundImage === 'string' ? SITE_CONFIG.backgroundImage.trim() : '';
+    if (!src || isPending(src)) {
+      bgLayer.classList.remove('has-photo');
+      return;
+    }
+    /* 先预加载，确认能加载再显示；失败则保留内置插画，不会露出裂图 */
+    const probe = new Image();
+    probe.onload = function () {
+      bgPhoto.style.backgroundImage = 'url(' + JSON.stringify(src) + ')';
+      bgLayer.classList.add('has-photo');
+    };
+    probe.onerror = function () {
+      bgLayer.classList.remove('has-photo');
+    };
+    probe.src = src;
+  }
+
+  /* --- 轻提示 --- */
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('is-show');
+    }, 2400);
+  }
+
+  /* ============================================================
+   * 8. 事件绑定
+   * ============================================================ */
+  function bindEvents() {
+    /* 全局点击委托：所有带 data-action 的按钮 */
+    document.addEventListener('click', function (event) {
+      const gateBtn = event.target.closest ? event.target.closest('[data-gate-action]') : null;
+      if (gateBtn) {
+        if (gateBtn.disabled) return;
+        if (gateBtn.dataset.gateAction === 'agree') acceptGate();
+        else if (gateBtn.dataset.gateAction === 'decline') declineGate();
+        return;
+      }
+      /* 使用须知弹窗必须明确选择，点击遮罩不关闭 */
+      if (event.target === gateModal) return;
+
+      const modalBtn = event.target.closest ? event.target.closest('[data-modal-action]') : null;
+      if (modalBtn) {
+        if (modalBtn.dataset.modalAction === 'cancel') closeResetModal(true);
+        else if (modalBtn.dataset.modalAction === 'confirm') {
+          if (resetModalMode === 'skip') confirmSkip();
+          else confirmReset();
+        }
+        return;
+      }
+
+      if (event.target === resetModal) {
+        closeResetModal(true);
+        return;
+      }
+      if (event.target === resourcesModal) {
+        closeResourcesModal(true);
+        return;
+      }
+
+      const actionEl = event.target.closest ? event.target.closest('[data-action]') : null;
+      if (!actionEl || actionEl.disabled) return;
+
+      const action = actionEl.dataset.action;
+      if (action === 'open-resources') {
+        openResourcesModal(actionEl);
+      } else if (action === 'close-resources') {
+        closeResourcesModal(true);
+      } else if (action === 'skip-step') {
+        const track = currentTrack();
+        if (track && currentView.screen === 'track') openSkipModal(track, currentView.stepIndex);
+      } else if (action === 'toggle-bg') {
+        toggleBg();
+      } else if (action === 'go-home') {
+        if (currentView.screen === 'home') {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+          focusViewHeading();
+        } else {
+          go({ screen: 'home' });
+        }
+      } else if (action === 'select-track') {
+        handleSelectTrack(Number(actionEl.dataset.trackIndex));
+      } else if (action === 'goto-step') {
+        handleGotoStep(Number(actionEl.dataset.stepIndex));
+      } else if (action === 'next-step') {
+        handleNextStep();
+      } else if (action === 'back-current') {
+        handleBackToCurrent();
+      } else if (action === 'go-done') {
+        const track = currentTrack();
+        if (track) go({ screen: 'done', trackId: track.id });
+      } else if (action === 'review-last') {
+        const track = currentTrack();
+        if (!track) return;
+        const steps = getSteps(track);
+        if (!steps.length) return;
+        const last = steps.length - 1;
+        go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[last], last) });
+      } else if (action === 'copy-link') {
+        handleCopyLink(actionEl);
+      } else if (action === 'copy-text') {
+        handleCopyText(actionEl);
+      } else if (action === 'zoom-image') {
+        openLightbox(actionEl);
+      } else if (action === 'open-reset') {
+        if (currentView.trackId) openResetModal(currentView.trackId);
+      } else if (action === 'open-gate') {
+        const track = currentTrack();
+        if (track && currentView.screen === 'track') openGateModal(track, currentView.stepIndex);
+      }
+    });
+
+    /* 小步复选框变化 */
+    viewRoot.addEventListener('change', function (event) {
+      const input = event.target.closest ? event.target.closest('input[data-action="toggle-substep"]') : null;
+      if (input) handleToggleSubstep(input);
+    });
+
+    /* 图片加载失败：切到占位样式，避免出现裂图 */
+    viewRoot.addEventListener('error', function (event) {
+      const target = event.target;
+      if (!target || target.tagName !== 'IMG') return;
+      const thumb = target.closest ? target.closest('.image-thumb') : null;
+      if (!thumb) return;
+      thumb.classList.add('is-broken');
+      thumb.disabled = true;
+      thumb.removeAttribute('data-action');
+      thumb.setAttribute('aria-label', '图片未能加载');
+    }, true);
+
+    /* 灯箱：点击任意位置（含图片）即关闭，手机单击也生效 */
+    lightbox.addEventListener('click', function () { closeLightbox(); });
+
+    /* 浏览器前进后退 / 手动修改 hash */
+    window.addEventListener('hashchange', function () {
+      const parsed = parseHash();
+      const target = parsed.explicit ? parsed : defaultTarget();
+      applyTarget(target, {
+        focusHeading: true,
+        scrollTop: true,
+        quietToast: !parsed.explicit
+      });
+    });
+
+    /* 键盘：Esc 关闭弹层，Tab 在弹层内循环 */
+    document.addEventListener('keydown', function (event) {
+      const gateOpen = !gateModal.hidden;
+      const modalOpen = !resetModal.hidden;
+      const lightboxOpen = !lightbox.hidden;
+      const resourcesOpen = !resourcesModal.hidden;
+      if (!gateOpen && !modalOpen && !lightboxOpen && !resourcesOpen) return;
+
+      if (event.key === 'Escape') {
+        if (gateOpen) declineGate();
+        else if (lightboxOpen) closeLightbox();
+        else if (resourcesOpen) closeResourcesModal(true);
+        else if (modalOpen) closeResetModal(true);
+        return;
+      }
+      if (event.key === 'Tab') {
+        const container = gateOpen ? gateModal.querySelector('.modal-card')
+          : lightboxOpen ? lightbox.querySelector('.lightbox-inner')
+          : resourcesOpen ? resourcesModal.querySelector('.modal-card')
+          : resetModal.querySelector('.modal-card');
+        if (!container) return;
+        const focusables = Array.prototype.slice.call(
+          container.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) { return el.offsetParent !== null; });
+        if (!focusables.length) { event.preventDefault(); return; }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* ============================================================
+   * 9. 启动
+   * ============================================================ */
+  function init() {
+    storageAvailable = detectStorage();
+    if (storageAvailable) {
+      progressState = normalizeState(readJson(STORAGE_KEYS.progress, null));
+      uiState = normalizeUi(readJson(STORAGE_KEYS.ui, null));
+    } else {
+      progressState = createEmptyProgress();
+      uiState = { bgHidden: false };
+    }
+    storageBanner.hidden = storageAvailable;
+
+    brandTitle.textContent = siteTitle();
+    applyBgState();
+    initBackground();
+    bindEvents();
+
+    const parsed = parseHash();
+    const target = parsed.explicit ? parsed : defaultTarget();
+    applyTarget(target, {
+      quietToast: !parsed.explicit,
+      focusHeading: false,
+      scrollTop: false,
+      instantScroll: true
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
