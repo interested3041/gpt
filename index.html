@@ -8,23 +8,6 @@
 <title>分步安装引导</title>
 <!-- 本地素材预加载：既加快首屏，也确保静态发布时自动打包 assets 目录 -->
 <link rel="preload" as="image" href="assets/bg-dsh.jpg">
-<link rel="preload" as="image" href="assets/beg-sticker.png">
-<link rel="preload" as="image" href="assets/clash-subscribe.png">
-<link rel="preload" as="image" href="assets/clash-home-proxy.png">
-<link rel="preload" as="image" href="assets/ninjacloud-plan-popup.png">
-<link rel="preload" as="image" href="assets/llmrouter-keys.png">
-<link rel="preload" as="image" href="assets/llmrouter-create-key.png">
-<link rel="preload" as="image" href="assets/packycode-models.png">
-<link rel="preload" as="image" href="assets/ccswitch-codex.png">
-<link rel="preload" as="image" href="assets/ccswitch-add-provider.png">
-<link rel="preload" as="image" href="assets/ccswitch-desktop-shortcut.png">
-<link rel="preload" as="image" href="assets/llmrouter-endpoints.png">
-<link rel="preload" as="image" href="assets/chatgpt-login-api.png">
-<link rel="preload" as="image" href="assets/chatgpt-language-zh.png">
-<link rel="preload" as="image" href="assets/clash-mi-ios.png">
-<link rel="preload" as="image" href="assets/clash-meta-create-config.jpg">
-<link rel="preload" as="image" href="assets/clash-meta-url.jpg">
-<link rel="preload" as="image" href="assets/dshgo-home.jpg">
 <style>
 /* ============================================================
    1. 设计变量与基础样式
@@ -268,8 +251,20 @@ a:hover { color: var(--primary-600); }
 .bg-toggle, .res-btn { min-width: 44px; }
 .bg-toggle:hover, .switch-btn:hover, .res-btn:hover { border-color: rgba(79, 95, 240, .34); color: var(--primary-700); }
 .bg-toggle:active, .switch-btn:active, .res-btn:active { transform: translateY(1px); }
-.res-btn { color: var(--primary-700); border-color: rgba(79, 95, 240, .22); background: #f7f8ff; }
-.res-btn .ico { width: 18px; height: 18px; }
+.res-btn {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #4352df 0%, #6373ff 100%);
+  box-shadow: 0 6px 16px rgba(79, 95, 240, .28);
+  padding: 0 12px;
+}
+.res-btn:hover {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #3a49d2 0%, #5766f2 100%);
+  box-shadow: 0 8px 18px rgba(79, 95, 240, .35);
+}
+.res-btn .ico { width: 17px; height: 17px; flex: none; }
 .switch-short { display: none; }
 .bg-toggle .icon-off { display: none; }
 .bg-toggle[aria-pressed="false"] { background: #f3f5fb; color: var(--ink-3); }
@@ -1503,12 +1498,21 @@ a:hover { color: var(--primary-600); }
    9. 响应式：手机优先，≥480 / ≥700 / ≥860 逐级增强
    ============================================================ */
 @media (max-width: 420px) {
-  .brand-title { max-width: 100px; font-size: 15.5px; }
-  .switch-btn { padding: 0 12px; font-size: 13.5px; }
-  .bg-toggle, .res-btn { padding: 0; width: 44px; }
-  .bg-toggle .top-label, .res-btn .top-label { display: none; }
+  .topbar-inner { padding: 0 10px; gap: 6px; }
+  .top-actions { gap: 5px; }
+  .brand { flex: 1 1 auto; overflow: hidden; }
+  .brand-title { max-width: none; font-size: 15.5px; }
+  .switch-btn { padding: 0 10px; font-size: 13.5px; }
+  .bg-toggle { padding: 0; width: 40px; min-width: 40px; }
+  .bg-toggle .top-label { display: none; }
+  .res-btn { padding: 0 11px; min-width: 0; font-size: 13.5px; }
+  .res-btn .top-label { display: inline; }
   .switch-full { display: none; }
   .switch-short { display: inline; }
+}
+@media (max-width: 350px) {
+  .brand-title { display: none; }
+  .res-btn { padding: 0 9px; }
 }
 @media (min-width: 480px) {
   .main-wrap { padding: 20px 18px 52px; }
@@ -1706,9 +1710,50 @@ a:hover { color: var(--primary-600); }
 .download-tip-head h2 { margin: 0; font-size: 15px; color: #8a5200; }
 .download-tip p { margin: 8px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
 
-/* 资源速查：首页区块 + 弹窗 */
-.home-resources { margin-top: 12px; padding: 6px 18px; }
-.home-res-heading { margin-top: 22px; }
+/* 资源速查：醒目的按钮入口 + 弹窗 */
+.resource-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(79, 95, 240, .18);
+  background: linear-gradient(135deg, #f4f6ff 0%, #eef3ff 55%, #f7efff 100%);
+  box-shadow: 0 8px 20px rgba(79, 95, 240, .10);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.resource-cta:hover { border-color: rgba(79, 95, 240, .38); box-shadow: 0 12px 26px rgba(79, 95, 240, .16); }
+.resource-cta:active { transform: translateY(1px); }
+.resource-cta-icon {
+  flex: none;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #4352df 0%, #6d7cff 100%);
+  box-shadow: 0 6px 14px rgba(79, 95, 240, .28);
+}
+.resource-cta-icon .ico { width: 22px; height: 22px; }
+.resource-cta-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.resource-cta-title { font-size: 16px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.resource-cta-desc { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.resource-cta-go {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 1px;
+  padding: 7px 9px 7px 11px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-700);
+  font-size: 13px; font-weight: 800;
+  box-shadow: 0 2px 8px rgba(79, 95, 240, .10);
+}
+.resource-cta-go .ico { width: 15px; height: 15px; }
 .resources-body { display: grid; gap: 16px; }
 .resource-group { display: grid; gap: 8px; }
 .resource-group-title {
@@ -1727,7 +1772,6 @@ a:hover { color: var(--primary-600); }
   border: 1px solid var(--line);
   background: #fff;
 }
-.home-resources .resource-item { background: #fbfcff; }
 .resources-locked-note {
   margin: 2px 0 4px;
   display: flex;
@@ -1787,7 +1831,11 @@ a:hover { color: var(--primary-600); }
 .modal-close-btn .ico { width: 20px; height: 20px; }
 .resources-modal-body { padding: 16px 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 480px) {
-  .home-resources { padding: 2px 12px; }
+  .resource-cta { padding: 12px; gap: 10px; margin-bottom: 18px; }
+  .resource-cta-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .resource-cta-icon .ico { width: 20px; height: 20px; }
+  .resource-cta-title { font-size: 15.5px; }
+  .resource-cta-desc { font-size: 12px; }
   .resources-modal-head { padding: 12px 14px; }
   .resources-modal-body { padding: 12px 14px 18px; }
   .path-card { padding: 13px 12px; }
@@ -2046,6 +2094,27 @@ a:hover { color: var(--primary-600); }
 </style>
 </head>
 <body>
+  <!-- 静态素材清单：供发布打包/预加载扫描识别，<template> 内不会在页面加载时下载 -->
+  <template id="assetManifest" aria-hidden="true">
+    <img src="assets/beg-sticker.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/ccswitch-add-provider.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/ccswitch-codex.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/ccswitch-desktop-shortcut.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/chatgpt-language-zh.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/chatgpt-login-api.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/clash-home-proxy.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/clash-meta-create-config.jpg" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/clash-meta-url.jpg" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/clash-mi-ios.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/clash-subscribe.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/dshgo-home.jpg" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/llmrouter-create-key.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/llmrouter-endpoints.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/llmrouter-keys.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/ninjacloud-plan-popup.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/packycode-models.png" alt="" width="1" height="1" loading="lazy">
+  </template>
+
 
 <a class="skip-link" href="#app"><span>跳到主要内容</span></a>
 
@@ -2198,7 +2267,7 @@ a:hover { color: var(--primary-600); }
     <div class="top-actions">
       <button type="button" class="res-btn" id="resourcesBtn" data-action="open-resources" aria-label="打开资源速查">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4.5 4.5 0 006.4 0l2.2-2.2a4.5 4.5 0 00-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-2.2 2.2a4.5 4.5 0 006.4 6.4l1.2-1.2"/></svg>
-        <span class="top-label">资源</span>
+        <span class="top-label">资源速查</span>
       </button>
       <button type="button" class="bg-toggle" id="bgToggle" data-action="toggle-bg" aria-pressed="true" aria-label="显示背景" title="隐藏背景">
         <svg class="ico icon-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -4336,16 +4405,19 @@ const SITE_CONFIG = {
           '</svg>' +
         '</div>' +
       '</div>' +
+      '<button type="button" class="resource-cta" data-action="open-resources" aria-label="打开资源速查，查看全部下载链接">' +
+        '<span class="resource-cta-icon" aria-hidden="true">' + svgIcon('link') + '</span>' +
+        '<span class="resource-cta-copy">' +
+          '<span class="resource-cta-title">资源速查</span>' +
+          '<span class="resource-cta-desc">下载链接、机场、API 全在这</span>' +
+        '</span>' +
+        '<span class="resource-cta-go">打开' + svgIcon('arrowRight') + '</span>' +
+      '</button>' +
       '<div class="section-heading">' +
         '<h2>选择你的路线</h2>' +
         '<p>每条路线独立保存进度，随时可以回来继续。</p>' +
       '</div>' +
       cardsHtml +
-      '<div class="section-heading home-res-heading" id="homeResources">' +
-        '<h2>资源速查</h2>' +
-        '<p>所有步骤里的链接都汇总在这里，随时打开或复制，不用往前翻。</p>' +
-      '</div>' +
-      '<section class="card home-resources" aria-label="资源速查">' + renderResourcesGroupsHtml() + '</section>' +
       renderDownloadTipHtml() +
       renderContactHtml() +
     '</section>';
