@@ -1801,6 +1801,248 @@ a:hover { color: var(--primary-600); }
     transition-duration: .01ms !important;
   }
 }
+
+/* ============================================================
+   10. 2026-12 精简重构：压缩臃肿卡片、方法卡片、折叠图文、上一步
+   ============================================================ */
+.route-head--compact { padding: 15px 16px 13px; margin-bottom: 10px; }
+.route-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.route-head-copy { min-width: 0; flex: 1; }
+.route-head--compact .eyebrow { margin-bottom: 3px; }
+.route-head--compact h1 { font-size: clamp(1.16rem, 3.8vw, 1.42rem); line-height: 1.35; }
+.route-head--compact .route-head-main { align-items: center; }
+.route-head--compact .text-btn { min-height: 34px; padding: 0 6px; font-size: 12.5px; white-space: nowrap; }
+.route-head--compact .route-progress { margin: 9px 0 0; }
+.route-head--compact .progress-meta { margin-bottom: 5px; font-size: 12px; }
+.route-more { margin-top: 10px; padding-top: 3px; border-top: 1px dashed var(--line); }
+.route-more summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  cursor: pointer;
+  color: #b9314b;
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+.route-more summary::-webkit-details-marker { display: none; }
+.route-more summary .ico { width: 15px; height: 15px; flex: none; color: #c2334d; }
+.route-more-meta { margin-left: auto; flex: none; color: var(--ink-3); font-size: 12px; font-weight: 600; }
+.route-more-meta::before { content: "展开"; }
+.route-more[open] .route-more-meta::before { content: "收起"; }
+.route-more-body { display: grid; gap: 8px; padding: 4px 0 2px; }
+.route-more-body .alert-box { padding: 9px 10px; border-radius: 13px; gap: 8px; }
+.route-more-body .alert-box .alert-icon { width: 24px; height: 24px; border-radius: 8px; }
+.route-more-body .alert-box .alert-icon .ico { width: 14px; height: 14px; }
+.route-more-body .alert-copy h3 { font-size: 13px; margin: 0 0 2px; }
+.route-more-body .alert-copy li { font-size: 12.4px; line-height: 1.65; margin: 1px 0; }
+.route-more-body .download-tip { margin-top: 0; padding: 9px 10px; border-radius: 13px; }
+.route-more-body .download-tip-head h2 { font-size: 13px; }
+.route-more-body .download-tip p { margin-top: 4px; font-size: 12.4px; line-height: 1.65; }
+
+.step-nav-wrap { padding: 5px 4px; margin-bottom: 10px; }
+.step-nav { padding: 5px; border-radius: 17px; }
+.step-btn { min-height: 40px; max-width: min(220px, 68vw); padding: 4px 11px 4px 5px; gap: 7px; border-radius: 12px; font-size: 13px; }
+.step-btn .step-icon { width: 25px; height: 25px; font-size: 12px; }
+.step-btn .step-icon .ico { width: 14px; height: 14px; }
+
+.step-card { padding: 17px 15px 17px; }
+.step-topline { margin-bottom: 5px; }
+.step-title { margin: 0 0 9px; font-size: clamp(1.24rem, 4.1vw, 1.5rem); line-height: 1.36; }
+.goal-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--primary-050);
+  border: 1px solid #e3e8ff;
+}
+.goal-tag {
+  flex: none;
+  margin-top: 1px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #d9e1ff;
+  color: var(--primary-700);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.65;
+}
+.goal-line p { margin: 0; color: var(--ink); font-size: 13.6px; line-height: 1.62; }
+
+.alert-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--danger-bg);
+  border: 1px solid #ffd0d9;
+  color: #8f2436;
+  font-size: 12.8px;
+  line-height: 1.62;
+}
+.alert-strip-icon { flex: none; display: inline-flex; margin-top: 3px; color: #c2334d; }
+.alert-strip-icon .ico { width: 14px; height: 14px; }
+.alert-strip-copy { min-width: 0; overflow-wrap: anywhere; }
+
+.step-section { margin-bottom: 17px; }
+.section-row { margin-bottom: 8px; }
+.section-title { font-size: 15px; }
+.section-title > .ico { width: 17px; height: 17px; }
+.check-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: #fff8e8;
+  border: 1px solid #ffe2b0;
+  color: #7a4b00;
+  font-size: 12.4px;
+  line-height: 1.58;
+}
+.check-hint .ico { width: 14px; height: 14px; flex: none; margin-top: 3px; color: #c47a13; }
+.check-section .substep-list { gap: 7px; }
+.check-section .substep {
+  min-height: 44px;
+  padding: 9px 11px;
+  gap: 9px;
+  border-radius: 12px;
+  background: #fbfcff;
+  border: 1.5px solid #e6eaf7;
+}
+.check-section .substep-box { width: 21px; height: 21px; border-radius: 7px; }
+.check-section .substep-box .ico { width: 14px; height: 14px; }
+.check-section .substep-text { font-size: 13.6px; line-height: 1.6; }
+.verify-note { margin: 8px 2px 0; color: var(--ink-3); font-size: 12.2px; line-height: 1.6; }
+.verify-note strong { color: #0a765a; }
+
+.howto-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.howto-list li { display: flex; align-items: flex-start; gap: 8px; color: var(--ink-2); font-size: 13.3px; line-height: 1.64; }
+.howto-num { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--primary-100); color: var(--primary-700); display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+.howto-text { min-width: 0; overflow-wrap: anywhere; }
+.methods-wrap { display: grid; gap: 10px; }
+.method-note { margin: 0; color: var(--ink-3); font-size: 12.6px; line-height: 1.62; }
+.method-card {
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  background: #fff;
+  padding: 11px 11px 10px;
+  min-width: 0;
+}
+.method-card.tone-pink { border-left-color: #f58fb6; }
+.method-card.tone-green { border-left-color: #2bb48b; }
+.method-card.tone-orange { border-left-color: #f0a23a; }
+.method-card.tone-sky { border-left-color: #5bb8f5; }
+.method-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 3px; }
+.method-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.65;
+}
+.method-card.tone-pink .method-badge { background: #fff0f6; color: #b32466; }
+.method-card.tone-green .method-badge { background: #e9faf4; color: #0b7a5d; }
+.method-card.tone-orange .method-badge { background: #fff4e2; color: #9a5708; }
+.method-card.tone-sky .method-badge { background: #eaf6ff; color: #176a9e; }
+.method-title { margin: 0; font-size: 14.2px; line-height: 1.45; color: var(--ink); }
+.method-desc { margin: 0; color: var(--ink-2); font-size: 12.8px; line-height: 1.62; overflow-wrap: anywhere; }
+.method-bullets { margin: 5px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.method-bullets li { position: relative; padding-left: 12px; color: var(--ink-2); font-size: 12.5px; line-height: 1.62; overflow-wrap: anywhere; }
+.method-bullets li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 4px; height: 4px; border-radius: 50%; background: #8a98f5; }
+.method-links { margin-top: 8px; gap: 7px; }
+.method-card .link-card { padding: 8px 9px; gap: 8px; border-radius: 12px; background: #f8f9ff; border: 1px solid #e8ecf9; }
+.method-card .link-icon { width: 28px; height: 28px; border-radius: 9px; box-shadow: none; }
+.method-card .link-icon .ico { width: 15px; height: 15px; }
+.method-card .link-name { font-size: 13.2px; line-height: 1.45; }
+.method-card .link-host { font-size: 10.8px; padding: 1px 6px; }
+.method-card .link-purpose { margin: 2px 0 6px; font-size: 12.2px; line-height: 1.55; }
+.method-card .link-actions { gap: 6px; }
+.method-card .link-actions .btn { min-height: 34px; padding: 0 10px; font-size: 12.4px; border-radius: 10px; }
+.method-card .path-disclaimer { margin-top: 7px; padding: 6px 8px; border-radius: 9px; font-size: 12px; line-height: 1.55; }
+
+.fold-box { margin-bottom: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcff; overflow: hidden; }
+.fold-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 11px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13.4px;
+  font-weight: 800;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+.fold-box > summary::-webkit-details-marker { display: none; }
+.fold-box > summary .ico { width: 16px; height: 16px; flex: none; color: var(--primary); }
+.fold-meta { margin-left: auto; flex: none; color: var(--ink-3); font-size: 12px; font-weight: 600; }
+.fold-meta::before { content: "展开"; }
+.fold-box[open] .fold-meta::before { content: "收起"; }
+.fold-box[open] > summary { border-bottom: 1px solid var(--line); }
+.fold-box .fold-body { padding: 10px; }
+.fold-box .fold-body .image-grid { gap: 10px; }
+
+.tip-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 1px solid #ffe0a8;
+  color: var(--ink-2);
+  font-size: 12.6px;
+  line-height: 1.62;
+}
+.tip-line-icon { flex: none; display: inline-flex; margin-top: 3px; color: #c47a13; }
+.tip-line-icon .ico { width: 14px; height: 14px; }
+.tip-line p { margin: 0; overflow-wrap: anywhere; }
+
+.step-actions { margin-top: 15px; padding-top: 13px; gap: 9px; }
+.action-status { font-size: 13px; }
+.action-buttons { align-items: stretch; gap: 8px; }
+.action-buttons .btn { width: auto; }
+.btn-prev { flex: 0 0 auto; min-height: 50px; padding: 0 15px; border-radius: 16px; font-size: 14.5px; }
+.btn-next { flex: 1; min-height: 50px; }
+@media (min-width: 640px) {
+  .btn-next { flex: none; min-width: 148px; }
+}
+.route-head--compact { padding: 10px 13px 9px; margin-bottom: 8px; }
+.route-head--compact .route-head-row { align-items: center; gap: 7px; }
+.route-head--compact .eyebrow { flex: none; margin: 0; padding: 3px 8px; font-size: 11.5px; }
+.route-mini-title { flex: 1; min-width: 0; margin: 0; font-size: 13.6px; font-weight: 800; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.route-reset-btn { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 10px; background: #fff; color: var(--ink-3); cursor: pointer; box-shadow: 0 2px 6px rgba(40, 55, 110, .07); -webkit-tap-highlight-color: transparent; }
+.route-reset-btn .ico { width: 15px; height: 15px; }
+.route-head--compact .route-progress { margin: 7px 0 0; }
+.route-head--compact .progress-meta { margin-bottom: 4px; font-size: 11.8px; }
+.route-head--compact .progress-meta .progress-percent { margin-left: auto; }
+.route-head--compact .route-more { margin-top: 6px; padding-top: 0; border-top: 0; }
+.route-head--compact .route-more summary { min-height: 28px; font-size: 12.2px; }
+@media (max-width: 380px) {
+  .step-card { padding: 15px 12px 15px; }
+  .route-head--compact { padding: 13px 13px 11px; }
+  .method-card { padding: 10px 9px 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -2094,670 +2336,1343 @@ a:hover { color: var(--primary-600); }
  *     notice               路线级醒目提醒 { title, items[] }，显示在路线头部与完成页
  * ============================================================ */
 const SITE_CONFIG = {
-  title: '分步安装引导',
-  subtitle: '电脑装 ChatGPT（Codex），还是手机装 DSH GO？选一条路线，跟着小步逐个打勾。',
-  backgroundImage: 'assets/bg-dsh.jpg',
-  contact: {
-    wechat: '_gptinstall',
-    label: '作者微信（点击复制）',
-    note: '加我微信请[[red:备注来意]]，否则不通过。我可以[[green:免费发所有安装包]]：电脑端 Clash Verge / ChatGPT（Codex）/ CC Switch，手机端 Clash Meta / Clash Mi / DSH GO 等，[[green:无需🪜]]。',
-    reminder: '电脑端改完 CC Switch 要[[red:重启 GPT]] 才生效；国外软件需[[blue:开启系统代理（挂🪜）]]；[[green:手机版 DSH GO 本身无需🪜]]。'
+  "title": "分步安装引导",
+  "subtitle": "电脑装 ChatGPT（Codex），还是手机装 DSH GO？选一条路线，跟着小步逐个打勾。",
+  "backgroundImage": "assets/bg-dsh.jpg",
+  "contact": {
+    "wechat": "_gptinstall",
+    "label": "作者微信（点击复制）",
+    "note": "加我微信请[[red:备注来意]]，否则不通过。我可以[[green:免费发所有安装包]]：电脑端 Clash Verge / ChatGPT（Codex）/ CC Switch，手机端 Clash Meta / Clash Mi / DSH GO 等，[[green:无需🪜]]。",
+    "reminder": "电脑端改完 CC Switch 要[[red:重启 GPT]] 才生效；国外软件需[[blue:开启系统代理（挂🪜）]]；[[green:手机版 DSH GO 本身无需🪜]]。"
   },
-  downloadTip: {
-    title: '下载慢 / 打不开怎么办（电脑手机通用）',
-    text: 'GitHub / F-Droid 直链慢，多半是[[orange:还没开代理（🪜）]]。两个办法：① 把下载链接发给任意一个 AI，让它[[blue:换源]]生成国内加速直链，快很多；② [[blue:电脑手机互传]]——电脑下载好用微信 / QQ 传到手机，或手机下载好传回电脑。本页所有 GitHub / F-Droid 直链都适用。'
+  "downloadTip": {
+    "title": "下载慢 / 打不开怎么办（电脑手机通用）",
+    "text": "GitHub / F-Droid 直链慢，多半是[[orange:还没开代理（🪜）]]。两个办法：① 把下载链接发给任意一个 AI，让它[[blue:换源]]生成国内加速直链，快很多；② [[blue:电脑手机互传]]——电脑下载好用微信 / QQ 传到手机，或手机下载好传回电脑。本页所有 GitHub / F-Droid 直链都适用。"
   },
-
-  tracks: [
+  "tracks": [
     {
-      id: 'pc-codex',
-      name: '电脑 ChatGPT（Codex）安装教程',
-      icon: 'desktop',
-      desc: '先装 Clash Verge 打通代理，再注册自己的机场（1 元试用），最后安装 ChatGPT（Codex）并用 CC Switch 配好 API 登录。',
-      notice: {
-        title: '使用前必读（很重要）',
-        items: [
-          '禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。',
-          '只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。',
-          '需要代理时请改用手机热点等非校园网网络，风险与责任自负。'
+      "id": "pc-codex",
+      "name": "电脑 ChatGPT（Codex）安装教程",
+      "icon": "desktop",
+      "desc": "先装 Clash Verge 打通代理，再注册自己的机场（1 元试用），最后安装 ChatGPT（Codex）并用 CC Switch 配好 API 登录。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。"
         ]
       },
-      steps: [
+      "steps": [
         {
-          id: 's1',
-          title: '下载 Clash Verge 安装包',
-          time: '约 5 分钟',
-          goal: '拿到 Windows 版安装包 Clash.Verge_2.6.0_x64-setup.exe。三个渠道任选一个能用的即可。',
-          gate: {
-            title: '开始前请先阅读使用须知',
-            intro: '本页面只是操作说明。继续之前，请确认你能遵守下面几条：',
-            items: [
-              '文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。',
-              { text: '严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。', level: 'danger' },
-              '如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。',
-              '页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。',
-              '本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。'
+          "id": "s1",
+          "title": "下载 Clash Verge 安装包",
+          "time": "约 5 分钟",
+          "goal": "拿到 Windows 版安装包 Clash.Verge_2.6.0_x64-setup.exe（下面三种下载方式任选一种）。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
-            countdown: 5,
-            note: '同意后才会显示下面的下载地址；不同意会回到路线选择页。',
-            agreeText: '我已阅读并同意',
-            declineText: '不同意，返回'
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
           },
-          substeps: [
-            { id: 'a', text: '已阅读并同意上面的使用须知（同意后下载链接才会出现）。' },
-            { id: 'b', text: '先试官方 Releases；国内直连很慢或打不开，就改用下面的换源直链。' },
-            { id: 'c', text: '换源也失效时，用百度网盘链接下载（提取码 r4db）。' },
-            { id: 'd', text: '下载 Windows x64 安装包 Clash.Verge_2.6.0_x64-setup.exe，并确认文件已下载完整。' }
-          ],
-          links: [
+          "substeps": [
             {
-              name: '官方 Releases（GitHub）',
-              url: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
-              purpose: '官方发布页，版本最全。国内没有代理时下载会很慢；没有 GitHub 账号也可能不方便，这时用下面的换源。'
+              "id": "a",
+              "text": "已下载 Windows x64 安装包 Clash.Verge_2.6.0_x64-setup.exe，文件完整、能正常打开。"
             },
             {
-              name: '换源直链 ①（gh.dpik.top）',
-              url: 'https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe',
-              purpose: '国内加速直链，点开直接下载 2.6.0 的 x64 安装包。镜像随时可能失效，失效就换下一个。'
-            },
-            {
-              name: '换源直链 ②（gh-proxy.com）',
-              url: 'https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe',
-              purpose: '备用加速直链，同样直接下载 2.6.0 x64 安装包。镜像随时可能失效。'
-            },
-            {
-              name: '百度网盘（提取码 r4db）',
-              url: 'https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db',
-              purpose: '前两种都下不动时的兜底下载。打开后输入提取码 r4db 保存或下载。'
+              "id": "b",
+              "text": "已确认电脑是 Windows 64 位系统（设置 → 系统 → 关于 → 系统类型）。"
             }
           ],
-          images: [],
-          hideImages: true,
-          warning: '[[red:禁止在校园网下使用代理，会被学校通报]]；请文明用网，只用于查资料和 AI。',
-          tip: '国内直连 GitHub 很慢；两个换源链接随时可能失效，一个不行就换另一个，再不行走百度网盘。',
-          verify: '本地已经拿到 Clash.Verge_2.6.0_x64-setup.exe（或官网上更新版本的 Windows x64 安装包）。'
-        },
-        {
-          id: 's2',
-          title: '安装并导入订阅链接',
-          time: '约 3 分钟',
-          goal: '装好 Clash Verge，把订阅链接导入进去，订阅页面出现机场卡片。',
-          substeps: [
-            { id: 'a', text: '双击安装包完成安装，然后打开 Clash Verge。' },
-            { id: 'b', text: '点左侧菜单的「订阅」（见下图标注 ①）。' },
-            { id: 'c', text: '点下面链接卡片的「复制链接」，把订阅链接粘贴到顶部输入框（标注 ②）。' },
-            { id: 'd', text: '点输入框右边的「导入」按钮（标注 ③）。' },
-            { id: 'e', text: '订阅列表里出现新的机场卡片，能看到流量和更新时间。' }
-          ],
-          links: [
-            {
-              name: '订阅链接（临时免费，随时失效）',
-              url: 'https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678',
-              purpose: '导入 Clash Verge 用的订阅地址。点「复制链接」后粘贴到软件顶部输入框，再点「导入」。'
-            }
-          ],
-          images: [
-            {
-              src: 'assets/clash-subscribe.png',
-              caption: 'Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。',
-              width: 1181,
-              height: 907,
-              annotations: [
-                { box: [0.0152, 0.2944, 0.2049, 0.3605], text: '左侧菜单点「订阅」，进入订阅页面。' },
-                { box: [0.2269, 0.1345, 0.8340, 0.1797], text: '把复制好的订阅链接粘贴到这个顶部输入框里。' },
-                { box: [0.8433, 0.1367, 0.9111, 0.1786], text: '点输入框右边的「导入」按钮完成导入（旁边的「新建」不是这一步要点的）。' }
-              ]
-            }
-          ],
-          warning: '这个机场是我临时免费共享的，[[red:随时可能失效或限速]]。下一步开启代理后，跟着「注册自己的机场」去弄一个 1 元试用（教程在后面），也可以再多导入一个备用机场。',
-          tip: '粘贴时注意别带上多余空格或换行；导入后没出现卡片，就重新复制一次完整链接再导入。',
-          verify: '「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。'
-        },
-        {
-          id: 's3',
-          title: '开启系统代理并测试节点',
-          time: '约 2 分钟',
-          goal: '刷新节点延迟，打开系统代理开关，确认代理已经生效。',
-          hideLinks: true,
-          substeps: [
-            { id: 'a', text: '回到「首页」，在「当前节点」卡片点右上的延迟测试图标刷新一次（标注 ①）。' },
-            { id: 'b', text: '确认「网络设置」里选中的是「系统代理」模式（标注 ②）。' },
-            { id: 'c', text: '把左下的「系统代理」开关打开，开关变蓝、提示「系统代理已启用」（标注 ③）。' },
-            { id: 'd', text: '记住：这个开关打开就是开代理，关掉就是关代理，不用时随手关掉。' }
-          ],
-          links: [],
-          images: [
-            {
-              src: 'assets/clash-home-proxy.png',
-              caption: 'Clash Verge「首页」：右上延迟测试＝刷新节点；左下系统代理开关＝开 / 关代理。',
-              width: 916,
-              height: 902,
-              annotations: [
-                { box: [0.7460, 0.1420, 0.8120, 0.2040], text: '「当前节点」卡片右上的这个图标就是延迟测试（鼠标悬停会显示「延迟测试」），点一下＝刷新节点延迟。' },
-                { box: [0.0338, 0.6840, 0.2434, 0.7439], text: '「网络设置」里保持选中「系统代理」模式（蓝色高亮＝已选中）。' },
-                { box: [0.3680, 0.8200, 0.4400, 0.8690], text: '左下「系统代理」开关：蓝色＝已开启代理，灰色＝已关闭。' }
-              ]
-            }
-          ],
-          warning: '再次提醒：[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。临时订阅随时失效，记得去下一步注册自己的机场 / 备用机场。',
-          tip: '文明上网：只用来查资料和用 AI。延迟测试后如果节点全是超时，先换个节点或更新一次订阅。',
-          verify: '「系统代理」开关是打开状态（蓝色），并且延迟测试能看到节点延迟数值。'
-        },
-        {
-          id: 's4',
-          title: '注册自己的机场（1 元试用 / 备用机场）',
-          time: '约 10 分钟',
-          goal: '挂好代理后，用自己的专属链接注册机场，选 1 元试用套餐，拿到自己的订阅链接并导入 Clash Verge；多备一个备用机场更稳。',
-          sticker: {
-            src: 'assets/beg-sticker.png',
-            alt: '拜托拜托表情包',
-            title: '拜托拜托啦～',
-            text: '注册时请用下面的[[pink:专属链接]]，我能拿到一点点绵薄拉新奖励，对你的价格和使用没有影响，感谢支持！'
-          },
-          substeps: [
-            { id: 'a', text: '确认 Clash Verge 已经打开「[[blue:系统代理]]」（第 3 步的开关，蓝色＝已开启），再点下面「忍者云（专属链接）」打开机场网站；打不开就换「备用机场」，步骤完全一样。' },
-            { id: 'b', text: '先点左侧「[[blue:购买套餐]]」→ 选择「[[green:1 元试用]]」完成选购（图 1 标注 ①）。' },
-            { id: 'c', text: '再点左侧「[[blue:用户中心]]」（图 1 标注 ②），在页面中间下方找到「[[blue:订阅]]」并点开（图 1 标注 ③）。' },
-            { id: 'd', text: '弹出「订阅」窗口后，点「[[blue:复制链接]]」或「[[blue:导入 Clash]]」（图 1 标注 ④）：复制后回 Clash Verge 粘贴导入，或者直接用「导入 Clash」一键导入。' },
-            { id: 'e', text: '备用机场也是同样的步骤：登录后在「[[blue:用户中心]]」里找到订阅链接，复制或导入 Clash 即可。' },
-            { id: 'f', text: '如果忘了 Clash Verge 怎么导入订阅，照着本步第二张图（第 2 步的过程图）再做一次即可。' }
-          ],
-          links: [
-            {
-              name: '忍者云（专属链接 · 优先用这个）',
-              url: 'https://app5.ninjacloud.online/register?code=KQFasPbo',
-              purpose: '专属注册链接，用它能给我一点绵薄奖励，对你的价格和使用没有影响。打开前先确认 Clash Verge 的「系统代理」已经开启。'
-            },
-            {
-              name: '备用机场（主链接打不开时用）',
-              url: 'https://url.didiaolink.top/#/desxa4?code=DDeGk4nR',
-              purpose: '备用注册链接；步骤和主链接完全一样，登录后在「用户中心」里找订阅链接即可。'
-            }
-          ],
-          images: [
-            {
-              src: 'assets/ninjacloud-plan-popup.png',
-              caption: '图 1：机场网站示例——左侧「购买套餐」选 1 元试用 → 左侧「用户中心」→ 中间下方「订阅」→ 弹窗里点「复制链接 / 导入 Clash」。',
-              width: 1263,
-              height: 917,
-              annotations: [
-                { box: [0.012, 0.312, 0.195, 0.365], text: '先点左侧「购买套餐」，选择「1 元试用」。' },
-                { box: [0.012, 0.138, 0.195, 0.192], text: '再点左侧「用户中心」。' },
-                { box: [0.325, 0.612, 0.475, 0.678], text: '在页面中间下方找到「订阅」快捷入口并点开，右边就会弹出订阅窗口。' },
-                { box: [0.62, 0.395, 0.905, 0.645], text: '弹窗里点「复制链接」或「导入 Clash」：复制后回 Clash Verge 粘贴导入，或直接一键导入。' }
-              ]
-            },
-            {
-              src: 'assets/clash-subscribe.png',
-              caption: '忘记 Clash Verge 怎么导入？把第 2 步的过程图再放一次：左侧「订阅」→ 粘贴订阅链接 → 点「导入」。',
-              width: 1181,
-              height: 907,
-              annotations: [
-                { box: [0.0152, 0.2944, 0.2049, 0.3605], text: '左侧菜单点「订阅」。' },
-                { box: [0.2269, 0.1345, 0.8340, 0.1797], text: '把刚刚复制的订阅链接粘贴到顶部输入框。' },
-                { box: [0.8433, 0.1367, 0.9111, 0.1786], text: '点右侧「导入」按钮。' }
-              ]
-            }
-          ],
-          warning: '再次提醒：文明上网，只用于查资料和用 AI；[[red:严禁在校园网下挂梯子，会被学校通报]]。需要代理时请用手机热点。',
-          tip: '弹窗没出现就点「用户中心」里的「订阅」重新打开；用我的专属链接注册对我有一点绵薄奖励，谢谢啦～ 机场与订阅以页面实际显示为准。',
-          verify: '已经拿到自己的订阅链接（复制或一键导入 Clash），并且 Clash Verge 的「订阅」页出现自己的机场卡片。'
-        },
-        {
-          id: 's5',
-          title: '下载安装 ChatGPT（Codex）并登录',
-          time: '约 10 分钟',
-          goal: '代理通了以后，从官网下载并安装 ChatGPT（Codex），再从下面三条登录路线里选一条完成登录。',
-          substeps: [
-            { id: 'a', text: '确认 Clash Verge 的「[[blue:系统代理]]」已开启，然后点下面「ChatGPT 官方下载」打开下载官网。' },
-            { id: 'b', text: '下载 Windows 版并完成安装，打开 ChatGPT / Codex。' },
-            { id: 'c', text: '在下面「三条登录路线」里[[red:任选一条]]完成登录：前两条登录成功就等于配置好了；选第 3 条 API 登录的，准备好 API Key，下一步继续配置 CC Switch。' },
-            { id: 'd', text: '[[green:API 登录具体怎么登]]：在登录页点「[[blue:使用其他方式登录]]」（Codex 里叫「换一种方式登录」）→ 选「[[blue:API 密钥登录]]」→ 粘贴[[blue:任意一家中转站]]创建的 [[blue:OpenAI 分组]]密钥，就能登进去（见下方登录图）。' },
-            { id: 'e', text: '登录后换中文：设置 →「[[blue:常规设置 / General]]」→「[[blue:语言 / App language]]」→ 选「[[green:简体中文 / 中文（中国）]]」（见下方语言图）。' }
-          ],
-          links: [
-            {
-              name: 'ChatGPT 官方下载',
-              url: 'https://chatgpt.com/zh-Hans-CN/download/',
-              purpose: '挂好代理后打开，下载 Windows 版 ChatGPT（Codex）安装包。'
-            }
-          ],
-          paths: {
-            title: '安装完成后：三条登录路线（选一条）',
-            note: '前两条登录成功，电脑端 ChatGPT 就已经配置好了；选第 3 条 API 登录的，下一步去配置 CC Switch。',
-            items: [
+          "links": [],
+          "images": [],
+          "hideImages": true,
+          "warning": "",
+          "tip": "国内直连 GitHub 很慢；两个换源链接随时可能失效，一个不行就换另一个，再不行走百度网盘。",
+          "verify": "本地已经拿到 Clash.Verge_2.6.0_x64-setup.exe（或官网上更新版本的 Windows x64 安装包）。",
+          "methods": {
+            "title": "下载方式（任选一种）",
+            "note": "三个渠道任选一个能用的即可；每个方法卡片下面直接附了对应链接。",
+            "items": [
               {
-                badge: '路线 1',
-                tone: 'sky',
-                title: '海外手机号 + 自己的账号登录',
-                desc: '适合自己有海外手机号，或者朋友有海外手机号可以帮忙验证的情况。',
-                bullets: [
-                  '用海外手机号验证登录自己的 ChatGPT 账号；登录后仍然需要[[orange:海外卡充值]]，不过登进去之后用起来就很方便。',
-                  '下面这个网站可以对比代充价格（菲区卡充、美区 iOS、官方直充），按需选择。'
+                "badge": "推荐 · 国内加速",
+                "tone": "green",
+                "title": "换源直链（优先试）",
+                "desc": "点开下面任意一条直链，会直接下载 2.6.0 的 Windows x64 安装包。",
+                "bullets": [
+                  "镜像随时可能失效；一条下不动就换另一条。",
+                  "下载前确认文件名是 Clash.Verge_2.6.0_x64-setup.exe。"
                 ],
-                links: [
+                "links": [
                   {
-                    name: 'PriceAI：ChatGPT Plus 代充价格对比',
-                    url: 'https://priceai.cc/products/chatgpt-plus-recharge',
-                    purpose: '对比菲区卡充、美区 iOS 和官方直充的价格；第三方代充与本教程无关，不归我管。'
-                  }
-                ],
-                disclaimer: '免责声明：第三方代充平台与本教程无关，不归我管；充值前请自行判断风险。'
-              },
-              {
-                badge: '路线 2',
-                tone: 'pink',
-                title: 'Telegram（纸飞机）买成品 Plus 账号',
-                desc: '去 Telegram（纸飞机）直接搜索「gpt 成品 plus」等会员号，自己辨别真假后购买。',
-                bullets: [
-                  '打开 Telegram，搜索「[[pink:gpt成品plus]]」等关键词。',
-                  '自己辨别卖家和账号真假，谨慎交易。'
-                ],
-                links: [],
-                disclaimer: '免责声明：第三方账号交易与本教程无关，不归我管；注意防骗并自行承担风险。'
-              },
-              {
-                badge: '路线 3 · 推荐',
-                tone: 'green',
-                title: 'API 登录（推荐）：在下面三家中转站里选一家',
-                desc: '三家都是「先充值 → 去令牌 / API 密钥添加密钥」，操作基本一样，[[green:多备几家互为备用]]最好；下面三家不是三选一，是都列出来给你备用。',
-                bullets: [
-                  '[[blue:① LLMRouter（对新手友好）]]：可以充值任意金额；缺点是有时候会慢。充值后点右侧「API 密钥」→ 右上角「创建密钥」；选择 [[blue:OpenAI]] 分组，推荐 [[green:GPT-5xPro【首选】]]（倍率越大越贵、速度越快，其他分组自行摸索）。选 Anthropic 分组可以用 Claude，Claude Code 同理，这里主要讲 GPT。',
-                  '[[pink:② Layso]]：可以小额充值，对 DeepSeek 好像也适用，GPT 速度也还行；有时候会搞充值活动（充三十免费使用指定模型），这里不多介绍。',
-                  '[[orange:③ PackyAPI（我主要在用）]]：最低一次充 50，速度真的很快，DeepSeek 也快，就是贵；上游节点故障时多选几家备用最好。',
-                  '一定要选对[[red:分组和模型]]。每家都有类似图 4 的「模型广场」，里面有价格和对应模型。记住：[[blue:OpenAI 就是 GPT 的公司]]。',
-                  '[[green:拿到 Key 后怎么登进去]]：回到 ChatGPT / Codex 登录页，点「[[blue:使用其他方式登录 / 换一种方式登录]]」→「[[blue:API 密钥登录]]」，粘贴任意一家中转站创建的 OpenAI 分组密钥即可登录。'
-                ],
-                links: [
-                  {
-                    name: '中转站 ①：LLMRouter',
-                    url: 'https://console.llmrouter.pro/register?aff=59U69XSGWTEX',
-                    purpose: '可以充值任意金额，对新手非常友好，有时会慢。充值后点右侧「API 密钥」→ 右上角「创建密钥」→ 选 OpenAI 分组（推荐 GPT-5xPro【首选】）。'
+                    "name": "换源直链 ①（gh.dpik.top）",
+                    "url": "https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe",
+                    "purpose": "国内加速直链，点开直接下载 2.6.0 的 x64 安装包。镜像随时可能失效，失效就换下一个。"
                   },
                   {
-                    name: '中转站 ②：Layso',
-                    url: 'https://layso.ai/?aff=oEGS',
-                    purpose: '可以小额充值，对 DeepSeek 好像也适用，GPT 速度也还行；有时有充值活动（充三十免费使用指定模型）。'
-                  },
+                    "name": "换源直链 ②（gh-proxy.com）",
+                    "url": "https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe",
+                    "purpose": "备用加速直链，同样直接下载 2.6.0 x64 安装包。镜像随时可能失效。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "百度网盘（提取码 r4db）",
+                "desc": "前两种都下不动时用网盘兜底；打开后输入提取码保存或下载。",
+                "links": [
                   {
-                    name: '中转站 ③：PackyAPI',
-                    url: 'https://www.packyapi.ai/register?aff=U9Nk',
-                    purpose: '我主要在用的一家：最低一次充 50，速度很快，DeepSeek 也快，就是贵；建议多备几家。'
+                    "name": "百度网盘（提取码 r4db）",
+                    "url": "https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db",
+                    "purpose": "前两种都下不动时的兜底下载。打开后输入提取码 r4db 保存或下载。"
+                  }
+                ]
+              },
+              {
+                "badge": "官方",
+                "tone": "sky",
+                "title": "GitHub 官方 Releases（可能很慢）",
+                "desc": "官方发布页，版本最全；国内没开代理直连会很慢，没有 GitHub 账号也可能不方便。",
+                "links": [
+                  {
+                    "name": "官方 Releases（GitHub）",
+                    "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+                    "purpose": "官方发布页，版本最全。国内没有代理时下载会很慢；没有 GitHub 账号也可能不方便，这时用下面的换源。"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "title": "安装并导入订阅链接",
+          "time": "约 3 分钟",
+          "goal": "装好 Clash Verge，把订阅链接导入进去，订阅页面出现机场卡片。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已安装并打开 Clash Verge。"
+            },
+            {
+              "id": "b",
+              "text": "已点左侧「订阅」→ 粘贴订阅链接 → 点「导入」。"
+            },
+            {
+              "id": "c",
+              "text": "订阅列表出现机场卡片，能看到剩余流量和更新时间。"
+            }
+          ],
+          "links": [
+            {
+              "name": "订阅链接（临时免费，随时失效）",
+              "url": "https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678",
+              "purpose": "导入 Clash Verge 用的订阅地址（临时免费，随时可能失效）。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/clash-subscribe.png",
+              "caption": "Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。",
+              "width": 1181,
+              "height": 907,
+              "annotations": [
+                {
+                  "box": [
+                    0.0152,
+                    0.2944,
+                    0.2049,
+                    0.3605
+                  ],
+                  "text": "左侧菜单点「订阅」，进入订阅页面。"
+                },
+                {
+                  "box": [
+                    0.2269,
+                    0.1345,
+                    0.834,
+                    0.1797
+                  ],
+                  "text": "把复制好的订阅链接粘贴到这个顶部输入框里。"
+                },
+                {
+                  "box": [
+                    0.8433,
+                    0.1367,
+                    0.9111,
+                    0.1786
+                  ],
+                  "text": "点输入框右边的「导入」按钮完成导入（旁边的「新建」不是这一步要点的）。"
+                }
+              ]
+            }
+          ],
+          "warning": "临时订阅是我免费共享的，[[red:随时可能失效或限速]]；下一步去注册自己的机场（1 元试用），也可以多导入一个备用机场。",
+          "tip": "粘贴时注意别带上多余空格或换行；导入后没出现卡片，就重新复制一次完整链接再导入。",
+          "verify": "「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。",
+          "instructions": [
+            "双击下载好的安装包，按提示完成安装并打开 Clash Verge。",
+            "点左侧菜单的「订阅」（图 1 标注 ①）。",
+            "点下面链接卡片右侧「复制链接」，把订阅链接粘贴到顶部输入框（标注 ②）。",
+            "点输入框右边的「导入」按钮（标注 ③）。"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "开启系统代理并测试节点",
+          "time": "约 2 分钟",
+          "goal": "刷新节点延迟，打开系统代理开关，确认代理已经生效。",
+          "hideLinks": true,
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已刷新节点延迟，能看到延迟数值（不是全部超时）。"
+            },
+            {
+              "id": "b",
+              "text": "「网络设置」是「系统代理」模式，且左下「系统代理」开关已打开（蓝色）。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/clash-home-proxy.png",
+              "caption": "Clash Verge「首页」：右上延迟测试＝刷新节点；左下系统代理开关＝开 / 关代理。",
+              "width": 916,
+              "height": 902,
+              "annotations": [
+                {
+                  "box": [
+                    0.746,
+                    0.142,
+                    0.812,
+                    0.204
+                  ],
+                  "text": "「当前节点」卡片右上的这个图标就是延迟测试（鼠标悬停会显示「延迟测试」），点一下＝刷新节点延迟。"
+                },
+                {
+                  "box": [
+                    0.0338,
+                    0.684,
+                    0.2434,
+                    0.7439
+                  ],
+                  "text": "「网络设置」里保持选中「系统代理」模式（蓝色高亮＝已选中）。"
+                },
+                {
+                  "box": [
+                    0.368,
+                    0.82,
+                    0.44,
+                    0.869
+                  ],
+                  "text": "左下「系统代理」开关：蓝色＝已开启代理，灰色＝已关闭。"
+                }
+              ]
+            }
+          ],
+          "warning": "再次提醒：[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。临时订阅随时失效，下一步去注册自己的机场。",
+          "tip": "延迟测试后如果节点全是超时，先换个节点或更新一次订阅；不用代理时记得随手关掉系统代理开关。",
+          "verify": "「系统代理」开关是打开状态（蓝色），并且延迟测试能看到节点延迟数值。",
+          "instructions": [
+            "回到「首页」，在「当前节点」卡片点右上角延迟测试图标刷新一次（图 1 标注 ①）。",
+            "确认「网络设置」里选中的是「系统代理」模式（标注 ②）。",
+            "打开左下「系统代理」开关，开关变蓝、提示「系统代理已启用」（标注 ③）；不用时随手关掉。"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "注册自己的机场（1 元试用 / 备用机场）",
+          "time": "约 10 分钟",
+          "goal": "挂好代理后，通过专属链接注册机场并选 1 元试用，拿到自己的订阅链接导入 Clash Verge；主链接打不开就用备用机场。",
+          "sticker": {
+            "src": "assets/beg-sticker.png",
+            "alt": "拜托拜托表情包",
+            "title": "拜托拜托啦～",
+            "text": "注册时请用下面的[[pink:专属链接]]，我能拿到一点点绵薄拉新奖励，对你的价格和使用没有影响，感谢支持！"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已注册机场并完成 1 元试用购买。"
+            },
+            {
+              "id": "b",
+              "text": "已在「用户中心」拿到自己的订阅链接，并复制或一键导入 Clash。"
+            },
+            {
+              "id": "c",
+              "text": "Clash Verge 的「订阅」页出现自己的机场卡片。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/ninjacloud-plan-popup.png",
+              "caption": "图 1：机场网站示例——左侧「购买套餐」选 1 元试用 → 左侧「用户中心」→ 中间下方「订阅」→ 弹窗里点「复制链接 / 导入 Clash」。",
+              "width": 1263,
+              "height": 917,
+              "annotations": [
+                {
+                  "box": [
+                    0.012,
+                    0.312,
+                    0.195,
+                    0.365
+                  ],
+                  "text": "先点左侧「购买套餐」，选择「1 元试用」。"
+                },
+                {
+                  "box": [
+                    0.012,
+                    0.138,
+                    0.195,
+                    0.192
+                  ],
+                  "text": "再点左侧「用户中心」。"
+                },
+                {
+                  "box": [
+                    0.325,
+                    0.612,
+                    0.475,
+                    0.678
+                  ],
+                  "text": "在页面中间下方找到「订阅」快捷入口并点开，右边就会弹出订阅窗口。"
+                },
+                {
+                  "box": [
+                    0.62,
+                    0.395,
+                    0.905,
+                    0.645
+                  ],
+                  "text": "弹窗里点「复制链接」或「导入 Clash」：复制后回 Clash Verge 粘贴导入，或直接一键导入。"
+                }
+              ]
+            },
+            {
+              "src": "assets/clash-subscribe.png",
+              "caption": "忘记 Clash Verge 怎么导入？把第 2 步的过程图再放一次：左侧「订阅」→ 粘贴订阅链接 → 点「导入」。",
+              "width": 1181,
+              "height": 907,
+              "annotations": [
+                {
+                  "box": [
+                    0.0152,
+                    0.2944,
+                    0.2049,
+                    0.3605
+                  ],
+                  "text": "左侧菜单点「订阅」。"
+                },
+                {
+                  "box": [
+                    0.2269,
+                    0.1345,
+                    0.834,
+                    0.1797
+                  ],
+                  "text": "把刚刚复制的订阅链接粘贴到顶部输入框。"
+                },
+                {
+                  "box": [
+                    0.8433,
+                    0.1367,
+                    0.9111,
+                    0.1786
+                  ],
+                  "text": "点右侧「导入」按钮。"
+                }
+              ]
+            }
+          ],
+          "warning": "",
+          "tip": "弹窗没出现就点「用户中心」里的「订阅」重新打开；用我的专属链接注册对我有一点绵薄奖励，谢谢啦～ 机场与订阅以页面实际显示为准。",
+          "verify": "已经拿到自己的订阅链接，并且 Clash Verge 的「订阅」页出现自己的机场卡片。",
+          "instructions": [
+            "确认 Clash Verge 已打开「系统代理」（第 3 步的开关，蓝色＝已开启），再点下面任意一个机场链接（优先专属链接）；打不开就用备用机场，步骤完全一样。",
+            "在机场网站点左侧「购买套餐」→ 选择「1 元试用」完成选购（图 1 标注 ①）。",
+            "点左侧「用户中心」→ 在页面中间下方找到并点开「订阅」（标注 ②③）。",
+            "在弹窗里点「复制链接」或「导入 Clash」（标注 ④）：复制后回 Clash Verge「订阅」页粘贴并点「导入」，或直接一键导入。"
+          ],
+          "methods": {
+            "title": "注册方式（任选一种）",
+            "note": "优先用专属链接；打不开或失效再用备用机场，步骤完全一样。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云（专属链接）",
+                "desc": "用专属链接注册能给我一点拉新奖励，对你的价格和使用没有影响。打开前先确认 Clash Verge 的「系统代理」已开启。",
+                "links": [
+                  {
+                    "name": "忍者云（专属链接 · 优先用这个）",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "专属注册链接，用它能给我一点绵薄奖励，对你的价格和使用没有影响。打开前先确认 Clash Verge 的「系统代理」已经开启。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场（主链接打不开时用）",
+                "desc": "步骤和主链接完全一样，登录后在「用户中心」里找订阅链接即可。",
+                "links": [
+                  {
+                    "name": "备用机场（主链接打不开时用）",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "备用注册链接；步骤和主链接完全一样，登录后在「用户中心」里找订阅链接即可。"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "title": "下载安装 ChatGPT（Codex）并登录",
+          "time": "约 10 分钟",
+          "goal": "代理通了以后，从官网下载并安装 ChatGPT（Codex），再从下面三条登录路线里选一条完成登录。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已开启 Clash Verge 系统代理，并从官网下载安装 ChatGPT（Codex）。"
+            },
+            {
+              "id": "b",
+              "text": "已从三种登录方式里选一种完成登录；API 登录的，API Key 已保存好。"
+            }
+          ],
+          "links": [
+            {
+              "name": "ChatGPT 官方下载",
+              "url": "https://chatgpt.com/zh-Hans-CN/download/",
+              "purpose": "挂好代理后打开，下载 Windows 版 ChatGPT（Codex）安装包。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/llmrouter-keys.png",
+              "caption": "图 2：LLMRouter「API 密钥」页：充值后点左侧「API 密钥」，再点右上角绿色「创建密钥」。",
+              "width": 1871,
+              "height": 747,
+              "annotations": [
+                {
+                  "box": [
+                    0.008,
+                    0.205,
+                    0.162,
+                    0.285
+                  ],
+                  "text": "充值完之后，先点左侧「API 密钥」。"
+                },
+                {
+                  "box": [
+                    0.905,
+                    0.165,
+                    0.992,
+                    0.255
+                  ],
+                  "text": "再点右上角绿色「创建密钥」。"
+                }
+              ]
+            },
+            {
+              "src": "assets/llmrouter-create-key.png",
+              "caption": "图 3：创建密钥弹窗：选 OpenAI 分组，推荐「GPT-5xPro【首选】」，选好后点右下角「创建」。",
+              "width": 677,
+              "height": 851,
+              "annotations": [
+                {
+                  "box": [
+                    0.09,
+                    0.09,
+                    0.94,
+                    0.475
+                  ],
+                  "text": "先选「OpenAI」分组，下方会列出 GPT 系列分组。"
+                },
+                {
+                  "box": [
+                    0.095,
+                    0.238,
+                    0.93,
+                    0.302
+                  ],
+                  "text": "推荐「GPT-5xPro【首选】」；倍率越大越贵、速度越快（图中倍率只是示例，以实际显示为准）。"
+                },
+                {
+                  "box": [
+                    0.82,
+                    0.9,
+                    0.965,
+                    0.968
+                  ],
+                  "text": "点右下角「创建」生成密钥；有的 Key 只有创建时能复制一次，记得保存好。"
+                }
+              ]
+            },
+            {
+              "src": "assets/packycode-models.png",
+              "caption": "图 4：每家都有类似的「模型广场」：可以看模型、令牌分组倍率和价格。",
+              "width": 1910,
+              "height": 915,
+              "annotations": [
+                {
+                  "box": [
+                    0.115,
+                    0.385,
+                    0.21,
+                    0.435
+                  ],
+                  "text": "左侧供应商可以筛选「OpenAI」（OpenAI 就是 GPT 的公司）。"
+                },
+                {
+                  "box": [
+                    0.01,
+                    0.705,
+                    0.205,
+                    0.89
+                  ],
+                  "text": "左侧「可用令牌分组」：创建令牌 / 密钥时要选对分组，不同分组倍率不同。"
+                },
+                {
+                  "box": [
+                    0.765,
+                    0.335,
+                    0.975,
+                    0.64
+                  ],
+                  "text": "模型卡片会列出价格（输入、输出、缓存等）和计费方式，充值前先看清楚。"
+                }
+              ]
+            },
+            {
+              "src": "assets/chatgpt-login-api.png",
+              "caption": "登录图：API 登录点「使用其他方式登录」（Codex 叫「换一种方式登录」）→「API 密钥登录」；路线 1 / 2 才点黑色「继续登录」用账密登录。",
+              "width": 1152,
+              "height": 647,
+              "annotations": [
+                {
+                  "box": [
+                    0.2,
+                    0.668,
+                    0.8,
+                    0.817
+                  ],
+                  "text": "API 登录点这个「使用其他方式登录 / 换一种方式登录」，下一步选「API 密钥登录」，粘贴中转站的 OpenAI 分组密钥。"
+                },
+                {
+                  "box": [
+                    0.199,
+                    0.444,
+                    0.801,
+                    0.578
+                  ],
+                  "text": "路线 1 / 2（海外手机号 / 成品号）才点黑色「继续登录」，用 ChatGPT 账密登录。"
+                }
+              ]
+            },
+            {
+              "src": "assets/chatgpt-language-zh.png",
+              "caption": "语言图：登录后换中文：设置 → 常规设置（General）→ 语言（App language）→ 选「简体中文 / 中文（中国）」。",
+              "width": 1598,
+              "height": 1032,
+              "annotations": [
+                {
+                  "box": [
+                    0.008,
+                    0.19,
+                    0.192,
+                    0.228
+                  ],
+                  "text": "先在左侧点「常规设置 / General」。"
+                },
+                {
+                  "box": [
+                    0.836,
+                    0.602,
+                    0.908,
+                    0.645
+                  ],
+                  "text": "找到「语言 / App language」，点右侧下拉框（当前是 English）。"
+                },
+                {
+                  "box": [
+                    0.722,
+                    0.412,
+                    0.902,
+                    0.45
+                  ],
+                  "text": "在展开的列表里选「简体中文」（Codex 里叫「中文（中国）」）。"
+                }
+              ]
+            }
+          ],
+          "tip": "前两条登录成功后电脑端就已经能用了。选 API 登录的，保存好 API Key（以 [[red:sk-]] 开头），下一步要用，[[red:千万不要发给别人]]。换中文是可选项：设置 → 常规设置 → 语言 → 简体中文（见语言图）。",
+          "verify": "ChatGPT / Codex 已能登录使用；或已拿到中转站 API Key，准备进入下一步配置 CC Switch。",
+          "instructions": [
+            "点上面「ChatGPT 官方下载」打开官网，下载 Windows 版并完成安装。",
+            "打开 ChatGPT / Codex，在下面三种登录方式里选一种完成登录（步骤见对应方法卡片）。",
+            "选 API 登录的：在登录页点「使用其他方式登录」（Codex 叫「换一种方式登录」）→「API 密钥登录」→ 粘贴中转站的 OpenAI 分组密钥。",
+            "登录后可在 设置 →「常规设置 / General」→「语言 / App language」选「简体中文 / 中文（中国）」。"
+          ],
+          "methods": {
+            "title": "登录方式（任选一种）",
+            "note": "前两条登录成功，电脑端 ChatGPT 就已经能用；选第 3 条 API 登录的，保存好 API Key，下一步继续配置 CC Switch。",
+            "items": [
+              {
+                "badge": "路线 1",
+                "tone": "sky",
+                "title": "海外手机号 + 自己的账号登录",
+                "desc": "适合自己有海外手机号，或者朋友有海外手机号可以帮忙验证的情况。",
+                "bullets": [
+                  "用海外手机号验证登录自己的 ChatGPT 账号；登录后仍然需要[[orange:海外卡充值]]，不过登进去之后用起来就很方便。",
+                  "下面这个网站可以对比代充价格（菲区卡充、美区 iOS、官方直充），按需选择。"
+                ],
+                "links": [
+                  {
+                    "name": "PriceAI：ChatGPT Plus 代充价格对比",
+                    "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+                    "purpose": "对比菲区卡充、美区 iOS 和官方直充的价格；第三方代充与本教程无关，不归我管。"
                   }
                 ],
-                disclaimer: '以上三家不是三选一，是都列出来给你备用；请按预算和速度需求选择。'
+                "disclaimer": "免责声明：第三方代充平台与本教程无关，不归我管；充值前请自行判断风险。"
+              },
+              {
+                "badge": "路线 2",
+                "tone": "pink",
+                "title": "Telegram（纸飞机）买成品 Plus 账号",
+                "desc": "去 Telegram（纸飞机）直接搜索「gpt 成品 plus」等会员号，自己辨别真假后购买。",
+                "bullets": [
+                  "打开 Telegram，搜索「[[pink:gpt成品plus]]」等关键词。",
+                  "自己辨别卖家和账号真假，谨慎交易。"
+                ],
+                "links": [],
+                "disclaimer": "免责声明：第三方账号交易与本教程无关，不归我管；注意防骗并自行承担风险。"
+              },
+              {
+                "badge": "路线 3 · 推荐",
+                "tone": "green",
+                "title": "API 登录（推荐）：三家中转站选一家，其余备用",
+                "desc": "三家都是「先充值 → 去令牌 / API 密钥添加密钥」，操作基本一样，[[green:多备几家互为备用]]最好；下面三家不是三选一，是都列出来给你备用。",
+                "bullets": [
+                  "[[blue:① LLMRouter（对新手友好）]]：可充值任意金额，有时会慢。充值后点右侧「API 密钥」→ 右上角「创建密钥」→ 选 [[blue:OpenAI]] 分组，推荐 [[green:GPT-5xPro【首选】]]（倍率越大越贵、速度越快）。",
+                  "[[pink:② Layso]]：可小额充值，GPT 速度还行，有时有充值活动。",
+                  "[[orange:③ PackyAPI（我主要在用）]]：最低一次充 50，速度很快，就是贵。",
+                  "创建密钥时一定选对[[red:分组和模型]]；每家都有「模型广场」可看价格和模型。[[blue:OpenAI 就是 GPT 的公司]]，三家都留着备用最好。",
+                  "[[green:拿到 Key 后怎么登进去]]：回到 ChatGPT / Codex 登录页，点「[[blue:使用其他方式登录 / 换一种方式登录]]」→「[[blue:API 密钥登录]]」，粘贴任意一家 OpenAI 分组密钥即可。"
+                ],
+                "links": [
+                  {
+                    "name": "中转站 ①：LLMRouter",
+                    "url": "https://console.llmrouter.pro/register?aff=59U69XSGWTEX",
+                    "purpose": "可以充值任意金额，对新手非常友好，有时会慢。充值后点右侧「API 密钥」→ 右上角「创建密钥」→ 选 OpenAI 分组（推荐 GPT-5xPro【首选】）。"
+                  },
+                  {
+                    "name": "中转站 ②：Layso",
+                    "url": "https://layso.ai/?aff=oEGS",
+                    "purpose": "可以小额充值，对 DeepSeek 好像也适用，GPT 速度也还行；有时有充值活动（充三十免费使用指定模型）。"
+                  },
+                  {
+                    "name": "中转站 ③：PackyAPI",
+                    "url": "https://www.packyapi.ai/register?aff=U9Nk",
+                    "purpose": "我主要在用的一家：最低一次充 50，速度很快，DeepSeek 也快，就是贵；建议多备几家。"
+                  }
+                ],
+                "disclaimer": "以上三家不是三选一，是都列出来给你备用；请按预算和速度需求选择。"
               }
             ]
           },
-          images: [
-            {
-              src: 'assets/llmrouter-keys.png',
-              caption: '图 2：LLMRouter「API 密钥」页：充值后点左侧「API 密钥」，再点右上角绿色「创建密钥」。',
-              width: 1871,
-              height: 747,
-              annotations: [
-                { box: [0.008, 0.205, 0.162, 0.285], text: '充值完之后，先点左侧「API 密钥」。' },
-                { box: [0.905, 0.165, 0.992, 0.255], text: '再点右上角绿色「创建密钥」。' }
-              ]
-            },
-            {
-              src: 'assets/llmrouter-create-key.png',
-              caption: '图 3：创建密钥弹窗：选 OpenAI 分组，推荐「GPT-5xPro【首选】」，选好后点右下角「创建」。',
-              width: 677,
-              height: 851,
-              annotations: [
-                { box: [0.09, 0.09, 0.94, 0.475], text: '先选「OpenAI」分组，下方会列出 GPT 系列分组。' },
-                { box: [0.095, 0.238, 0.93, 0.302], text: '推荐「GPT-5xPro【首选】」；倍率越大越贵、速度越快（图中倍率只是示例，以实际显示为准）。' },
-                { box: [0.82, 0.90, 0.965, 0.968], text: '点右下角「创建」生成密钥；有的 Key 只有创建时能复制一次，记得保存好。' }
-              ]
-            },
-            {
-              src: 'assets/packycode-models.png',
-              caption: '图 4：每家都有类似的「模型广场」：可以看模型、令牌分组倍率和价格。',
-              width: 1910,
-              height: 915,
-              annotations: [
-                { box: [0.115, 0.385, 0.21, 0.435], text: '左侧供应商可以筛选「OpenAI」（OpenAI 就是 GPT 的公司）。' },
-                { box: [0.01, 0.705, 0.205, 0.89], text: '左侧「可用令牌分组」：创建令牌 / 密钥时要选对分组，不同分组倍率不同。' },
-                { box: [0.765, 0.335, 0.975, 0.64], text: '模型卡片会列出价格（输入、输出、缓存等）和计费方式，充值前先看清楚。' }
-              ]
-            },
-            {
-              src: 'assets/chatgpt-login-api.png',
-              caption: '登录图：API 登录点「使用其他方式登录」（Codex 叫「换一种方式登录」）→「API 密钥登录」；路线 1 / 2 才点黑色「继续登录」用账密登录。',
-              width: 1152,
-              height: 647,
-              annotations: [
-                { box: [0.200, 0.668, 0.800, 0.817], text: 'API 登录点这个「使用其他方式登录 / 换一种方式登录」，下一步选「API 密钥登录」，粘贴中转站的 OpenAI 分组密钥。' },
-                { box: [0.199, 0.444, 0.801, 0.578], text: '路线 1 / 2（海外手机号 / 成品号）才点黑色「继续登录」，用 ChatGPT 账密登录。' }
-              ]
-            },
-            {
-              src: 'assets/chatgpt-language-zh.png',
-              caption: '语言图：登录后换中文：设置 → 常规设置（General）→ 语言（App language）→ 选「简体中文 / 中文（中国）」。',
-              width: 1598,
-              height: 1032,
-              annotations: [
-                { box: [0.008, 0.190, 0.192, 0.228], text: '先在左侧点「常规设置 / General」。' },
-                { box: [0.836, 0.602, 0.908, 0.645], text: '找到「语言 / App language」，点右侧下拉框（当前是 English）。' },
-                { box: [0.722, 0.412, 0.902, 0.450], text: '在展开的列表里选「简体中文」（Codex 里叫「中文（中国）」）。' }
-              ]
-            }
-          ],
-          tip: '三条登录路线任选一条；前两条登录成功后电脑端就已经能用了。选 API 登录的，记得把创建好的 API Key 保存好（以 [[red:sk-]] 开头），下一步要用；[[red:千万不要把 Key 发给别人]]。登录后可按语言图把界面换成中文。',
-          verify: 'ChatGPT / Codex 已经能登录使用（API 登录用「API 密钥登录」+ 中转站 OpenAI 分组密钥）；或者已经拿到中转站的 API Key，准备进入下一步配置 CC Switch。'
+          "warning": ""
         },
         {
-          id: 's6',
-          title: '配置 CC Switch（仅 API 登录需要）',
-          time: '约 8 分钟',
-          goal: '用 CC Switch 把中转站拿到的 API Key 接进 Codex。如果你用了路线 1 或 2 登录，直接跳过这一步即可。',
-          optional: {
-            buttonLabel: '我用了路线 1 / 2，跳过这一步',
-            note: '用海外手机号或成品号登录成功后，电脑端 ChatGPT 已经配置好，不需要再配 CC Switch。',
-            confirmTitle: '跳过 CC Switch 配置？',
-            confirmDesc: '将把这一步标记为已跳过，并直接完成本路线。如果之后想回来配置，可以在完成页重置本路线再走一遍。',
-            confirmButton: '确认跳过'
+          "id": "s6",
+          "title": "配置 CC Switch（仅 API 登录需要）",
+          "time": "约 8 分钟",
+          "goal": "用 CC Switch 把中转站拿到的 API Key 接进 Codex。如果你用了路线 1 或 2 登录，直接跳过这一步即可。",
+          "optional": {
+            "buttonLabel": "我用了路线 1 / 2，跳过这一步",
+            "note": "用海外手机号或成品号登录成功后，电脑端 ChatGPT 已经配置好，不需要再配 CC Switch。",
+            "confirmTitle": "跳过 CC Switch 配置？",
+            "confirmDesc": "将把这一步标记为已跳过，并直接完成本路线。如果之后想回来配置，可以在完成页重置本路线再走一遍。",
+            "confirmButton": "确认跳过"
           },
-          substeps: [
-            { id: 'a', text: '打开 CC Switch 官网下载并安装 / 解压；图 7 教你放到桌面：右键 [[blue:cc-switch.exe]] →「发送到」→「桌面快捷方式」。' },
-            { id: 'b', text: '打开 CC Switch，左侧选中「[[blue:Codex]]」，点右上角橙色「[[orange:添加供应商]]」（图 5 标注 ①）。' },
-            { id: 'c', text: '在添加供应商页确认顶部是「[[blue:自定义配置]]」；如果不是，点右上角「更换」切成自定义（图 6 标注 ①）。' },
-            { id: 'd', text: '按图 6 填写：名称、备注、官网链接随便填；[[red:API Key]] 填中转站创建的 Key（[[red:sk-]] 开头的一串字母）；[[red:API 请求地址]] 填对应中转站地址，[[red:末尾一定加上 /v1]]（见下方三个地址和图 8）。' },
-            { id: 'e', text: '其余项按默认或随意填写，确认后点右下角橙色「[[orange:添加]]」（图 6 标注 ⑤）。回到 Codex 页面能看到刚添加的供应商并显示「使用中」就完成了。' },
-            { id: 'f', text: '[[red:每次写入 / 修改 CC Switch 配置后，都要完全退出并重新打开 ChatGPT / Codex]]，配置才会生效；重启后就能正常使用了。' }
-          ],
-          links: [
+          "substeps": [
             {
-              name: 'CC Switch 官方网站',
-              url: 'https://ccswitch.io/zh/',
-              purpose: '下载 CC Switch（AI 编程工具统一管理平台），用来把中转站的 API 接进 Codex。'
+              "id": "a",
+              "text": "已安装并打开 CC Switch（能创建桌面快捷方式更好）。"
             },
             {
-              name: 'API 请求地址 ① · LLMRouter',
-              url: 'https://api.llmrouter.pro/v1',
-              purpose: 'API Key 是 LLMRouter 的，CC Switch 的「API 请求地址」就填这个（已带 /v1，可直接复制）。'
+              "id": "b",
+              "text": "已在 CC Switch 的 Codex 页添加供应商：API Key 和对应中转站的 API 地址（带 /v1）都填对了。"
             },
             {
-              name: 'API 请求地址 ② · Layso',
-              url: 'https://api.layso.ai/v1',
-              purpose: 'Layso 中转站对应的 API 请求地址（已带 /v1，可直接复制）。'
-            },
-            {
-              name: 'API 请求地址 ③ · PackyAPI',
-              url: 'https://www.packyapi.ai/v1',
-              purpose: 'PackyAPI 中转站对应的 API 请求地址（已带 /v1，可直接复制）。'
+              "id": "c",
+              "text": "供应商显示「使用中」，且已完全退出并重启 ChatGPT / Codex 确认能正常使用。"
             }
           ],
-          images: [
+          "links": [
             {
-              src: 'assets/ccswitch-desktop-shortcut.png',
-              caption: '图 7：把 CC Switch 放到桌面：右键 cc-switch.exe →「发送到」→「桌面快捷方式」。',
-              width: 1376,
-              height: 877,
-              annotations: [
-                { box: [0.008, 0.226, 0.494, 0.282], text: '找到并右键「cc-switch.exe」（先把 CC Switch 解压 / 安装好）。' },
-                { box: [0.498, 0.812, 0.745, 0.862], text: '在右键菜单里选「发送到(N)」。' },
-                { box: [0.748, 0.936, 0.976, 0.994], text: '再点「桌面快捷方式」，以后就能从桌面直接打开 CC Switch。' }
+              "name": "CC Switch 官方网站",
+              "url": "https://ccswitch.io/zh/",
+              "purpose": "下载 CC Switch（AI 编程工具统一管理平台），用来把中转站的 API 接进 Codex。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/ccswitch-desktop-shortcut.png",
+              "caption": "图 7：把 CC Switch 放到桌面：右键 cc-switch.exe →「发送到」→「桌面快捷方式」。",
+              "width": 1376,
+              "height": 877,
+              "annotations": [
+                {
+                  "box": [
+                    0.008,
+                    0.226,
+                    0.494,
+                    0.282
+                  ],
+                  "text": "找到并右键「cc-switch.exe」（先把 CC Switch 解压 / 安装好）。"
+                },
+                {
+                  "box": [
+                    0.498,
+                    0.812,
+                    0.745,
+                    0.862
+                  ],
+                  "text": "在右键菜单里选「发送到(N)」。"
+                },
+                {
+                  "box": [
+                    0.748,
+                    0.936,
+                    0.976,
+                    0.994
+                  ],
+                  "text": "再点「桌面快捷方式」，以后就能从桌面直接打开 CC Switch。"
+                }
               ]
             },
             {
-              src: 'assets/ccswitch-codex.png',
-              caption: '图 5：CC Switch 的 Codex 页面：左侧选中 Codex，点右上角「添加供应商」；添加成功后这里会显示供应商和「使用中」。',
-              width: 1365,
-              height: 807,
-              annotations: [
-                { box: [0.008, 0.145, 0.178, 0.205], text: '先在左侧选中「Codex」。' },
-                { box: [0.742, 0.008, 0.858, 0.070], text: '点右上角橙色「添加供应商」。' },
-                { box: [0.800, 0.292, 0.880, 0.352], text: '添加成功后，这里会显示「使用中」。' }
+              "src": "assets/ccswitch-codex.png",
+              "caption": "图 5：CC Switch 的 Codex 页面：左侧选中 Codex，点右上角「添加供应商」；添加成功后这里会显示供应商和「使用中」。",
+              "width": 1365,
+              "height": 807,
+              "annotations": [
+                {
+                  "box": [
+                    0.008,
+                    0.145,
+                    0.178,
+                    0.205
+                  ],
+                  "text": "先在左侧选中「Codex」。"
+                },
+                {
+                  "box": [
+                    0.742,
+                    0.008,
+                    0.858,
+                    0.07
+                  ],
+                  "text": "点右上角橙色「添加供应商」。"
+                },
+                {
+                  "box": [
+                    0.8,
+                    0.292,
+                    0.88,
+                    0.352
+                  ],
+                  "text": "添加成功后，这里会显示「使用中」。"
+                }
               ]
             },
             {
-              src: 'assets/ccswitch-add-provider.png',
-              caption: '图 6：添加供应商（自定义配置）：除了 API Key 和 API 请求地址，其他随意填；API Key 以 sk- 开头，请求地址末尾加 /v1。',
-              width: 1106,
-              height: 796,
-              annotations: [
-                { box: [0.865, 0.11, 0.985, 0.185], text: '顶部确认是「自定义配置·手动填写所有字段」；如果不是，点这里的「更换」切成自定义。' },
-                { box: [0.018, 0.262, 0.492, 0.33], text: '名称、备注、官网链接随便填（这里框出的是「名称」输入框）。' },
-                { box: [0.018, 0.525, 0.978, 0.592], text: 'API Key：填中转站创建的密钥，以 sk- 开头的一串字母；忘了可以回中转站重新创建，千万别泄露。' },
-                { box: [0.018, 0.665, 0.978, 0.728], text: 'API 请求地址：填对应中转站地址，末尾一定加上 /v1（见上方链接卡或下方图 8）。' },
-                { box: [0.902, 0.935, 0.98, 0.995], text: '确认无误后点右下角「添加」。' }
+              "src": "assets/ccswitch-add-provider.png",
+              "caption": "图 6：添加供应商（自定义配置）：除了 API Key 和 API 请求地址，其他随意填；API Key 以 sk- 开头，请求地址末尾加 /v1。",
+              "width": 1106,
+              "height": 796,
+              "annotations": [
+                {
+                  "box": [
+                    0.865,
+                    0.11,
+                    0.985,
+                    0.185
+                  ],
+                  "text": "顶部确认是「自定义配置·手动填写所有字段」；如果不是，点这里的「更换」切成自定义。"
+                },
+                {
+                  "box": [
+                    0.018,
+                    0.262,
+                    0.492,
+                    0.33
+                  ],
+                  "text": "名称、备注、官网链接随便填（这里框出的是「名称」输入框）。"
+                },
+                {
+                  "box": [
+                    0.018,
+                    0.525,
+                    0.978,
+                    0.592
+                  ],
+                  "text": "API Key：填中转站创建的密钥，以 sk- 开头的一串字母；忘了可以回中转站重新创建，千万别泄露。"
+                },
+                {
+                  "box": [
+                    0.018,
+                    0.665,
+                    0.978,
+                    0.728
+                  ],
+                  "text": "API 请求地址：填对应中转站地址，末尾一定加上 /v1（见上方链接卡或下方图 8）。"
+                },
+                {
+                  "box": [
+                    0.902,
+                    0.935,
+                    0.98,
+                    0.995
+                  ],
+                  "text": "确认无误后点右下角「添加」。"
+                }
               ]
             },
             {
-              src: 'assets/llmrouter-endpoints.png',
-              caption: '图 8：以 LLMRouter「API 密钥」页为例，顶部有三个 API 端点；复制任一节点后，在末尾加上 /v1 再填进 CC Switch。',
-              width: 1896,
-              height: 807,
-              annotations: [
-                { box: [0.185, 0.322, 0.405, 0.378], text: 'API 端点（默认）：复制地址后，在末尾加上 /v1。' },
-                { box: [0.407, 0.322, 0.623, 0.378], text: 'Api2 备用端口：同样在末尾加上 /v1。' },
-                { box: [0.626, 0.322, 0.842, 0.378], text: 'Api3 备用端口：同样在末尾加上 /v1。' }
+              "src": "assets/llmrouter-endpoints.png",
+              "caption": "图 8：以 LLMRouter「API 密钥」页为例，顶部有三个 API 端点；复制任一节点后，在末尾加上 /v1 再填进 CC Switch。",
+              "width": 1896,
+              "height": 807,
+              "annotations": [
+                {
+                  "box": [
+                    0.185,
+                    0.322,
+                    0.405,
+                    0.378
+                  ],
+                  "text": "API 端点（默认）：复制地址后，在末尾加上 /v1。"
+                },
+                {
+                  "box": [
+                    0.407,
+                    0.322,
+                    0.623,
+                    0.378
+                  ],
+                  "text": "Api2 备用端口：同样在末尾加上 /v1。"
+                },
+                {
+                  "box": [
+                    0.626,
+                    0.322,
+                    0.842,
+                    0.378
+                  ],
+                  "text": "Api3 备用端口：同样在末尾加上 /v1。"
+                }
               ]
             }
           ],
-          warning: '[[red:API Key 千万不要泄露给别人]]。有的 Key 只有创建时能复制一次，忘了可以回中转站重新创建一个；建议记在自己电脑上。',
-          tip: '图 6 里除了 API Key 和 API 请求地址要填对，其他字段都可以随意。请求地址末尾一定要加 /v1；注意有的端点就是不给 /v1，如果加了 /v1 不通，就按端点原始地址试试。[[red:每次改完配置都要重启 GPT 才生效]]；这些国外软件都需要[[blue:开启系统代理（挂🪜）]]才能联网。',
-          verify: 'CC Switch 的 Codex 页面能看到刚添加的供应商并显示「使用中」，[[red:重启 GPT]] 后能正常使用；或者你用了路线 1 / 2 已完成并跳过本步。'
+          "warning": "[[red:API Key 千万不要泄露给别人]]。有的 Key 只有创建时能复制一次，忘了可以回中转站重新创建一个；建议记在自己电脑上。",
+          "tip": "图 6 里除了 API Key 和 API 请求地址要填对，其他字段都可以随意。请求地址末尾一定要加 /v1；注意有的端点就是不给 /v1，如果加了 /v1 不通，就按端点原始地址试试。[[red:每次改完配置都要重启 GPT 才生效]]；这些国外软件都需要[[blue:开启系统代理（挂🪜）]]才能联网。",
+          "verify": "CC Switch 的 Codex 页面能看到刚添加的供应商并显示「使用中」，[[red:重启 GPT]] 后能正常使用；或者你用了路线 1 / 2 已完成并跳过本步。",
+          "instructions": [
+            "点上面「CC Switch 官方网站」下载并安装 / 解压；图 7：右键 cc-switch.exe →「发送到」→「桌面快捷方式」。",
+            "打开 CC Switch，左侧选中「Codex」，点右上角橙色「添加供应商」（图 5 标注 ①）。",
+            "确认顶部是「自定义配置」；不是就点右上角「更换」切成自定义（图 6 标注 ①）。",
+            "填写：名称 / 备注 / 官网链接随意；填 API Key（sk- 开头）；API 请求地址填下面对应中转站的地址，末尾一定带 /v1。",
+            "其余项默认或随意，点右下角「添加」。回到 Codex 页面看到供应商显示「使用中」即可；[[red:每次改完配置都要完全退出并重启 ChatGPT / Codex]] 才生效。"
+          ],
+          "methods": {
+            "title": "API 请求地址（按你用的中转站选一个）",
+            "note": "你的 API Key 是哪家中转站的，就复制对应卡片的地址填进 CC Switch；三个地址都已带 /v1。",
+            "items": [
+              {
+                "badge": "LLMRouter",
+                "tone": "sky",
+                "title": "API 请求地址 ①",
+                "desc": "API Key 是 LLMRouter 的，就填下面这个地址。",
+                "links": [
+                  {
+                    "name": "API 请求地址 ① · LLMRouter",
+                    "url": "https://api.llmrouter.pro/v1",
+                    "purpose": "API Key 是 LLMRouter 的，CC Switch 的「API 请求地址」就填这个（已带 /v1，可直接复制）。"
+                  }
+                ]
+              },
+              {
+                "badge": "Layso",
+                "tone": "pink",
+                "title": "API 请求地址 ②",
+                "desc": "API Key 是 Layso 的，就填下面这个地址。",
+                "links": [
+                  {
+                    "name": "API 请求地址 ② · Layso",
+                    "url": "https://api.layso.ai/v1",
+                    "purpose": "Layso 中转站对应的 API 请求地址（已带 /v1，可直接复制）。"
+                  }
+                ]
+              },
+              {
+                "badge": "PackyAPI",
+                "tone": "orange",
+                "title": "API 请求地址 ③",
+                "desc": "API Key 是 PackyAPI 的，就填下面这个地址。",
+                "links": [
+                  {
+                    "name": "API 请求地址 ③ · PackyAPI",
+                    "url": "https://www.packyapi.ai/v1",
+                    "purpose": "PackyAPI 中转站对应的 API 请求地址（已带 /v1，可直接复制）。"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
     {
-      id: 'phone-dshgo',
-      name: '手机 DSH GO 安装教程',
-      icon: 'phone',
-      desc: '安卓装 Clash Meta、苹果装 Clash Mi，导入订阅并开启代理，再装国产 DSH GO。与电脑路线进度互不影响，随时可以切换。',
-      notice: {
-        title: '使用前必读（很重要）',
-        items: [
-          '禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。',
-          '只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。',
-          '需要代理时请改用手机热点等非校园网网络，风险与责任自负。'
+      "id": "phone-dshgo",
+      "name": "手机 DSH GO 安装教程",
+      "icon": "phone",
+      "desc": "安卓装 Clash Meta、苹果装 Clash Mi，导入订阅并开启代理，再装国产 DSH GO。与电脑路线进度互不影响，随时可以切换。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。"
         ]
       },
-      steps: [
+      "steps": [
         {
-          id: 'b1',
-          title: '安装 Clash Meta（安卓）/ Clash Mi（iOS）',
-          time: '约 6 分钟',
-          goal: '安卓拿到 Clash Meta（cmfa）apk 并安装；苹果在 App Store 安装 Clash Mi。先同意使用须知，下载链接才会出现。',
-          gate: {
-            title: '开始前请先阅读使用须知',
-            intro: '本页面只是操作说明。继续之前，请确认你能遵守下面几条：',
-            items: [
-              '文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。',
-              { text: '严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。', level: 'danger' },
-              '如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。',
-              '页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。',
-              '本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。'
+          "id": "b1",
+          "title": "安装 Clash Meta（安卓）/ Clash Mi（iOS）",
+          "time": "约 6 分钟",
+          "goal": "安卓拿到 Clash Meta（cmfa）apk 并安装；苹果在 App Store 安装 Clash Mi。先同意使用须知，下载链接才会出现。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
-            countdown: 5,
-            note: '同意后才会显示下面的下载地址；不同意会回到路线选择页。',
-            agreeText: '我已阅读并同意',
-            declineText: '不同意，返回'
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
           },
-          substeps: [
-            { id: 'a', text: '已阅读并同意上面的使用须知（同意后下载链接才会出现）。' },
-            { id: 'b', text: '安卓：先试「安卓官方直链（F-Droid）」；没有🪜很慢或打不开，就[[blue:换源]]或改用「安卓备用直链」/「网盘下载」。' },
-            { id: 'c', text: '安卓：下载 apk 后允许「安装未知来源应用」，完成 Clash Meta（cmfa）安装。' },
-            { id: 'd', text: '苹果：点「苹果 Clash Mi · App Store」跳转安装；部分地区 App Store 搜不到 / 不显示，需自行换区（换区教程自查，见配图说明）。' }
-          ],
-          links: [
+          "substeps": [
             {
-              name: '安卓官方直链（F-Droid）',
-              url: 'https://f-droid.org/repo/com.github.metacubex.clash.meta_211036.apk',
-              purpose: 'Clash Meta 官方仓库直链 apk。没有代理时可能很慢；可换源或改用下面的备用直链 / 网盘。'
+              "id": "a",
+              "text": "已装好对应软件：安卓 Clash Meta（cmfa）或苹果 Clash Mi。"
             },
             {
-              name: '安卓备用直链（universal 通用版）',
-              url: 'https://bucket.universalnetwork.online/clients/cmfa-2.11.30-universal.apk',
-              purpose: '通用版 apk 备用直链；官网慢或打不开时用这个。'
-            },
-            {
-              name: '网盘下载（与电脑端同一网盘）',
-              url: 'https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db',
-              purpose: '提取码 r4db。也可以电脑下载好用微信 / QQ 传手机，或手机下载好传回电脑。'
-            },
-            {
-              name: '苹果 Clash Mi · App Store',
-              url: 'https://apps.apple.com/us/app/clash-mi/id6744321968',
-              purpose: 'Clash Mi 的 App Store 链接（见图 1）。部分地区不显示该应用，需自行换区；换区教程自查。'
+              "id": "b",
+              "text": "已能打开软件；安卓已允许「安装未知来源应用」。"
             }
           ],
-          images: [
+          "links": [],
+          "images": [
             {
-              src: 'assets/clash-mi-ios.png',
-              caption: '图 1（iOS）：Apple 用户通过 App Store 下载 Clash Mi；下方蓝链即 App Store 地址，已在链接卡里可一键复制。',
-              width: 793,
-              height: 372,
-              annotations: [
-                { box: [0.010, 0.925, 0.610, 0.995], text: 'Clash Mi 的 App Store 链接；点下方链接卡「打开」跳转，或「复制链接」。' },
-                { box: [0.010, 0.260, 0.965, 0.640], text: '部分地区 App Store 可能不显示该应用；需要换区的用户自行查阅视频教程，并确认订阅 / 余额 / 付款方式不受影响。' }
+              "src": "assets/clash-mi-ios.png",
+              "caption": "图 1（iOS）：Apple 用户通过 App Store 下载 Clash Mi；下方蓝链即 App Store 地址，已在链接卡里可一键复制。",
+              "width": 793,
+              "height": 372,
+              "annotations": [
+                {
+                  "box": [
+                    0.01,
+                    0.925,
+                    0.61,
+                    0.995
+                  ],
+                  "text": "Clash Mi 的 App Store 链接；点下方链接卡「打开」跳转，或「复制链接」。"
+                },
+                {
+                  "box": [
+                    0.01,
+                    0.26,
+                    0.965,
+                    0.64
+                  ],
+                  "text": "部分地区 App Store 可能不显示该应用；需要换区的用户自行查阅视频教程，并确认订阅 / 余额 / 付款方式不受影响。"
+                }
               ]
             }
           ],
-          tip: '没有🪜时 GitHub / F-Droid 直链会很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机（见顶部「下载慢 / 打不开怎么办」）。',
-          verify: '安卓已安装 Clash Meta（cmfa）；或苹果已安装 Clash Mi。'
-        },
-        {
-          id: 'b2',
-          title: '导入免费临时订阅并开启代理',
-          time: '约 3 分钟',
-          goal: '把临时免费订阅导入手机 Clash 并连接成功，先免费用起来；尽快自备机场。',
-          substeps: [
-            { id: 'a', text: '复制下面「临时免费订阅（先用这个）」链接。' },
-            { id: 'b', text: '安卓 Clash Meta：打开「配置 / Profile」→ 新建 / 导入 → 粘贴 URL 保存；苹果 Clash Mi：在「配置 / 订阅」里添加订阅 URL。' },
-            { id: 'c', text: '选中刚导入的配置，回首页点「启动 / 连接」，并[[blue:允许 VPN 权限]]。' },
-            { id: 'd', text: '刷新 / 测延迟：节点出现绿色延迟数值即代理通了；全超时换节点或更新订阅。' }
+          "tip": "没有🪜时 GitHub / F-Droid 直链会很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机（见顶部「下载慢 / 打不开怎么办」）。",
+          "verify": "对应手机系统的代理软件已经装好并能打开（安卓 Clash Meta / 苹果 Clash Mi）。",
+          "instructions": [
+            "安卓：点下面「安卓」方法卡片里的链接下载 Clash Meta（cmfa）apk，允许「安装未知来源应用」后安装。",
+            "苹果：点下面「苹果 iOS」方法卡片里的 App Store 链接安装 Clash Mi；搜不到就自行换区（B 站自查教程）。"
           ],
-          links: [
-            {
-              name: '临时免费订阅（先用这个）',
-              url: 'https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678',
-              purpose: '免费共享订阅，先导入用起来；随时可能失效 / 限速，尽早换自己的机场（下一步）。'
-            }
-          ],
-          images: [
-            {
-              src: 'assets/clash-meta-create-config.jpg',
-              caption: '图 1（安卓 Clash Meta）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。',
-              width: 1272,
-              height: 2772,
-              annotations: [
-                { box: [0.16, 0.245, 0.52, 0.315], text: '点「URL · 从 URL 导入」，不要选文件和二维码。' }
-              ]
-            },
-            {
-              src: 'assets/clash-meta-url.jpg',
-              caption: '图 2（安卓 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。',
-              width: 1272,
-              height: 2772,
-              annotations: [
-                { box: [0.13, 0.455, 0.87, 0.56], text: '把复制好的订阅链接粘贴到「配置 URL」输入框（红框处）。' },
-                { box: [0.735, 0.588, 0.905, 0.635], text: '粘贴完成后点「确认」保存。' }
-              ]
-            }
-          ],
-          warning: '再次提醒：[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。',
-          tip: '手机界面与电脑不同，但思路一样：导入订阅 URL → 选中配置 → 启动并允许 VPN。跟着配图里的红框点就行；苹果 Clash Mi 在「配置 / 订阅」里添加订阅链接即可。',
-          verify: '手机 Clash 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。'
-        },
-        {
-          id: 'b3',
-          title: '注册自己的机场（1 元试用 / 备用机场）',
-          time: '约 8 分钟',
-          goal: '用专属链接注册机场、选 1 元试用，拿到自己的订阅链接替换临时订阅；多备一个备用机场更稳。',
-          sticker: {
-            src: 'assets/beg-sticker.png',
-            alt: '拜托拜托表情包',
-            title: '拜托拜托啦～',
-            text: '注册时请用下面的[[pink:专属链接]]，我能拿到一点点绵薄拉新奖励，对你的价格和使用没有影响，感谢支持！'
+          "methods": {
+            "title": "按手机系统选一种",
+            "note": "安卓用 Clash Meta（cmfa），苹果用 Clash Mi；点对应卡片下面的链接下载。",
+            "items": [
+              {
+                "badge": "安卓",
+                "tone": "green",
+                "title": "Clash Meta（cmfa）安卓 apk",
+                "desc": "优先用 F-Droid 官方直链；慢或打不开就用备用直链或百度网盘。下载 apk 后允许「安装未知来源应用」再安装。",
+                "links": [
+                  {
+                    "name": "安卓官方直链（F-Droid）",
+                    "url": "https://f-droid.org/repo/com.github.metacubex.clash.meta_211036.apk",
+                    "purpose": "Clash Meta 官方仓库直链 apk。没有代理时可能很慢；可换源或改用下面的备用直链 / 网盘。"
+                  },
+                  {
+                    "name": "安卓备用直链（universal 通用版）",
+                    "url": "https://bucket.universalnetwork.online/clients/cmfa-2.11.30-universal.apk",
+                    "purpose": "通用版 apk 备用直链；官网慢或打不开时用这个。"
+                  },
+                  {
+                    "name": "网盘下载（与电脑端同一网盘）",
+                    "url": "https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db",
+                    "purpose": "提取码 r4db。也可以电脑下载好用微信 / QQ 传手机，或手机下载好传回电脑。"
+                  }
+                ]
+              },
+              {
+                "badge": "苹果 iOS",
+                "tone": "sky",
+                "title": "Clash Mi（App Store）",
+                "desc": "点下面 App Store 链接跳转安装。部分地区搜不到 / 不显示，需要自行换区（B 站自查教程）。",
+                "links": [
+                  {
+                    "name": "苹果 Clash Mi · App Store",
+                    "url": "https://apps.apple.com/us/app/clash-mi/id6744321968",
+                    "purpose": "Clash Mi 的 App Store 链接（见图 1）。部分地区不显示该应用，需自行换区；换区教程自查。"
+                  }
+                ]
+              }
+            ]
           },
-          substeps: [
-            { id: 'a', text: '确认手机 Clash 已连接（上一步），再点「忍者云（专属链接）」打开机场网站；打不开换「备用机场」，步骤一样。' },
-            { id: 'b', text: '先点左侧「[[blue:购买套餐]]」→ 选「[[green:1 元试用]]」完成选购（图 1 标注 ①）。' },
-            { id: 'c', text: '再点左侧「[[blue:用户中心]]」（标注 ②），在页面中间下方找到「[[blue:订阅]]」点开（标注 ③）。' },
-            { id: 'd', text: '弹窗里点「[[blue:复制链接]]」或「[[blue:导入 Clash]]」（标注 ④），按上一步方法导入手机 Clash，替换临时订阅。' },
-            { id: 'e', text: '备用机场同样步骤：登录后在「[[blue:用户中心]]」里找到订阅链接，复制或导入即可。' }
-          ],
-          links: [
-            {
-              name: '忍者云（专属链接 · 优先用这个）',
-              url: 'https://app5.ninjacloud.online/register?code=KQFasPbo',
-              purpose: '专属注册链接，用它能给我一点绵薄奖励，对你的价格和使用没有影响。'
-            },
-            {
-              name: '备用机场（注册链接二）',
-              url: 'https://url.didiaolink.top/#/desxa4?code=DDeGk4nR',
-              purpose: '备用机场；步骤与忍者云一样，在用户中心找订阅链接。'
-            }
-          ],
-          images: [
-            {
-              src: 'assets/ninjacloud-plan-popup.png',
-              caption: '图 1：机场网站（手机浏览器同样适用）：购买套餐 → 用户中心 → 订阅 → 弹窗复制 / 导入。',
-              width: 1263,
-              height: 917,
-              annotations: [
-                { box: [0.012, 0.312, 0.195, 0.365], text: '先点左侧「购买套餐」，选「1 元试用」。' },
-                { box: [0.012, 0.138, 0.195, 0.192], text: '再点左侧「用户中心」。' },
-                { box: [0.325, 0.612, 0.475, 0.678], text: '页面中间下方找到「订阅」并点开。' },
-                { box: [0.62, 0.395, 0.905, 0.645], text: '弹窗里「复制链接」或「一键导入 Clash」。' }
-              ]
-            }
-          ],
-          warning: '[[red:禁止在校园网下挂🪜，会被学校通报]]；需要时用手机热点。本提醒无需读秒。',
-          tip: '备用链接二一样的步骤：找到用户中心里的订阅链接即可。',
-          verify: '已用自己的机场订阅替换临时订阅，并连接成功。'
+          "warning": ""
         },
         {
-          id: 'b4',
-          title: '下载并安装 DSH GO',
-          time: '约 5 分钟',
-          goal: '按系统拿到 DSH GO 安装包并安装；安卓更推荐官网。安装后合理授权再使用。',
-          substeps: [
-            { id: 'a', text: '安卓：优先「DSH GO 官网下载」（一般不用🪜）；或 GitHub arm64 apk（慢就[[blue:换源]]或开 Clash 再下）。' },
-            { id: 'b', text: '苹果：GitHub 的 ios-unsigned.ipa；鸿蒙：ohos-unsigned.hap。两者[[red:未签名]]，安装 / 签名问题自己去 B 站找教程。' },
-            { id: 'c', text: '安装后打开 DSH GO。[[green:手机版 DSH GO 是国产软件，使用本身不需要🪜]]。' },
-            { id: 'd', text: '[[red:合理授权]]：只给必要权限；别把支付、短信、无障碍等敏感权限随便交给 AI，防止被乱扣费、乱花手机里的钱。' }
-          ],
-          links: [
+          "id": "b2",
+          "title": "导入免费临时订阅并开启代理",
+          "time": "约 3 分钟",
+          "goal": "把临时免费订阅导入手机 Clash 并连接成功，先免费用起来；尽快自备机场。",
+          "substeps": [
             {
-              name: 'DSH GO 官网下载（安卓推荐）',
-              url: 'https://go.chimneys.ai/download',
-              purpose: '官网下载页，应该只有安卓、一般不用挂🪜；安卓用户更推荐这个。'
+              "id": "a",
+              "text": "已把临时订阅链接导入手机 Clash（安卓 Clash Meta / 苹果 Clash Mi）。"
             },
             {
-              name: '安卓 GitHub 直链（arm64 apk）',
-              url: 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk',
-              purpose: '安卓 arm64 安装包；慢就换源或开 Clash 再下载。'
+              "id": "b",
+              "text": "已在首页启动连接，并允许 VPN 权限。"
             },
             {
-              name: '苹果 GitHub 直链（ios 未签名 ipa）',
-              url: 'https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa',
-              purpose: 'iOS 未签名 ipa；签名 / 安装问题自己去 B 站找教程。'
-            },
-            {
-              name: '鸿蒙 GitHub 直链（ohos 未签名 hap）',
-              url: 'https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ohos-unsigned.hap',
-              purpose: '鸿蒙未签名 hap；签名 / 安装问题自己去 B 站找教程。'
+              "id": "c",
+              "text": "已刷新 / 测延迟，节点出现绿色延迟数值。"
             }
           ],
-          images: [
+          "links": [
             {
-              src: 'assets/dshgo-home.jpg',
-              caption: '图 1（安卓 DSH GO）：装好打开后进入主界面，顶部能看到 DSH 和模型名称，在底部输入框「给 DSH 发消息…」就能开始对话。',
-              width: 1272,
-              height: 2772,
-              annotations: [
-                { box: [0.06, 0.412, 0.64, 0.455], text: '看到「DSH」和模型名（图里是 V4.1 Flash），说明已经进入 DSH 主界面，使用不需要🪜。' },
-                { box: [0.03, 0.925, 0.975, 0.982], text: '在底部输入框「给 DSH 发消息…」输入问题即可开始使用。' }
+              "name": "临时免费订阅（先用这个）",
+              "url": "https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678",
+              "purpose": "免费共享订阅，先导入用起来；随时可能失效 / 限速，尽早换自己的机场（下一步）。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/clash-meta-create-config.jpg",
+              "caption": "图 1（安卓 Clash Meta）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。",
+              "width": 1272,
+              "height": 2772,
+              "annotations": [
+                {
+                  "box": [
+                    0.16,
+                    0.245,
+                    0.52,
+                    0.315
+                  ],
+                  "text": "点「URL · 从 URL 导入」，不要选文件和二维码。"
+                }
+              ]
+            },
+            {
+              "src": "assets/clash-meta-url.jpg",
+              "caption": "图 2（安卓 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
+              "width": 1272,
+              "height": 2772,
+              "annotations": [
+                {
+                  "box": [
+                    0.13,
+                    0.455,
+                    0.87,
+                    0.56
+                  ],
+                  "text": "把复制好的订阅链接粘贴到「配置 URL」输入框（红框处）。"
+                },
+                {
+                  "box": [
+                    0.735,
+                    0.588,
+                    0.905,
+                    0.635
+                  ],
+                  "text": "粘贴完成后点「确认」保存。"
+                }
               ]
             }
           ],
-          tip: '苹果 / 鸿蒙的签名问题自查 B 站教程；安卓更推荐官网。DSH GO 使用本身不需要🪜。',
-          verify: 'DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。'
+          "warning": "再次提醒：[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。",
+          "tip": "手机界面与电脑不同，但思路一样：导入订阅 URL → 选中配置 → 启动并允许 VPN。跟着配图里的红框点就行；苹果 Clash Mi 在「配置 / 订阅」里添加订阅链接即可。",
+          "verify": "手机 Clash 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
+          "instructions": [
+            "点下面链接卡片右侧「复制链接」，打开手机上的 Clash Meta / Clash Mi。",
+            "按图 1 / 图 2 新建配置：选「URL / 从 URL 导入」，把订阅链接粘贴进去（以安卓 Clash Meta 为例）。",
+            "回到首页启动连接并允许 VPN 权限；再刷新 / 测延迟，看到绿色延迟数值即可。"
+          ]
+        },
+        {
+          "id": "b3",
+          "title": "注册自己的机场（1 元试用 / 备用机场）",
+          "time": "约 8 分钟",
+          "goal": "挂好代理后，通过专属链接注册机场并选 1 元试用，把自己的订阅链接导入手机 Clash 替换临时订阅；主链接打不开就用备用机场。",
+          "sticker": {
+            "src": "assets/beg-sticker.png",
+            "alt": "拜托拜托表情包",
+            "title": "拜托拜托啦～",
+            "text": "注册时请用下面的[[pink:专属链接]]，我能拿到一点点绵薄拉新奖励，对你的价格和使用没有影响，感谢支持！"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已注册机场并完成 1 元试用。"
+            },
+            {
+              "id": "b",
+              "text": "已复制自己的订阅链接，或点了「导入 Clash」。"
+            },
+            {
+              "id": "c",
+              "text": "手机 Clash 已成功换成自己的订阅并连接成功。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/ninjacloud-plan-popup.png",
+              "caption": "图 1：机场网站（手机浏览器同样适用）：购买套餐 → 用户中心 → 订阅 → 弹窗复制 / 导入。",
+              "width": 1263,
+              "height": 917,
+              "annotations": [
+                {
+                  "box": [
+                    0.012,
+                    0.312,
+                    0.195,
+                    0.365
+                  ],
+                  "text": "先点左侧「购买套餐」，选「1 元试用」。"
+                },
+                {
+                  "box": [
+                    0.012,
+                    0.138,
+                    0.195,
+                    0.192
+                  ],
+                  "text": "再点左侧「用户中心」。"
+                },
+                {
+                  "box": [
+                    0.325,
+                    0.612,
+                    0.475,
+                    0.678
+                  ],
+                  "text": "页面中间下方找到「订阅」并点开。"
+                },
+                {
+                  "box": [
+                    0.62,
+                    0.395,
+                    0.905,
+                    0.645
+                  ],
+                  "text": "弹窗里「复制链接」或「一键导入 Clash」。"
+                }
+              ]
+            }
+          ],
+          "warning": "",
+          "tip": "备用链接二一样的步骤：找到用户中心里的订阅链接即可。",
+          "verify": "手机 Clash 已成功导入自己的订阅链接并能连接成功（显示延迟数值）。",
+          "instructions": [
+            "确认手机 Clash 已启动连接，再点下面任意一个机场链接（优先专属链接）；打不开就换备用机场，步骤一样。",
+            "在机场网站点左侧「购买套餐」→ 选「1 元试用」完成选购。",
+            "点左侧「用户中心」→ 找到并点开「订阅」→ 点「复制链接」或「导入 Clash」。",
+            "回到手机 Clash 替换临时订阅：复制链接就新建 / 编辑配置粘贴 URL；点「导入 Clash」按提示直接导入。然后回首页重新连接并测延迟。"
+          ],
+          "methods": {
+            "title": "注册方式（任选一种）",
+            "note": "优先用专属链接；打不开或失效再用备用机场，步骤完全一样。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云（专属链接）",
+                "desc": "用专属链接注册能给我一点拉新奖励，对你的价格和使用没有影响。",
+                "links": [
+                  {
+                    "name": "忍者云（专属链接 · 优先用这个）",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "专属注册链接，用它能给我一点绵薄奖励，对你的价格和使用没有影响。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场（主链接打不开时用）",
+                "desc": "步骤和主链接完全一样，登录后在「用户中心」里找订阅链接即可。",
+                "links": [
+                  {
+                    "name": "备用机场（注册链接二）",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "备用机场；步骤与忍者云一样，在用户中心找订阅链接。"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b4",
+          "title": "下载并安装 DSH GO",
+          "time": "约 5 分钟",
+          "goal": "按系统拿到 DSH GO 安装包并安装；安卓更推荐官网。安装后合理授权再使用。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已按手机系统下载并安装 DSH GO，能打开到主界面。"
+            },
+            {
+              "id": "b",
+              "text": "已只授予必要权限，没有把支付、短信、无障碍等敏感权限交给它。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/dshgo-home.jpg",
+              "caption": "图 1（安卓 DSH GO）：装好打开后进入主界面，顶部能看到 DSH 和模型名称，在底部输入框「给 DSH 发消息…」就能开始对话。",
+              "width": 1272,
+              "height": 2772,
+              "annotations": [
+                {
+                  "box": [
+                    0.06,
+                    0.412,
+                    0.64,
+                    0.455
+                  ],
+                  "text": "看到「DSH」和模型名（图里是 V4.1 Flash），说明已经进入 DSH 主界面，使用不需要🪜。"
+                },
+                {
+                  "box": [
+                    0.03,
+                    0.925,
+                    0.975,
+                    0.982
+                  ],
+                  "text": "在底部输入框「给 DSH 发消息…」输入问题即可开始使用。"
+                }
+              ]
+            }
+          ],
+          "tip": "苹果 / 鸿蒙的签名问题自查 B 站教程；安卓更推荐官网。DSH GO 使用本身不需要🪜。",
+          "verify": "DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。",
+          "instructions": [
+            "按手机系统点下面对应方法卡片里的链接，下载 DSH GO 并安装。",
+            "安装后打开 DSH GO；图 1 是装好后的主界面。"
+          ],
+          "methods": {
+            "title": "按手机系统下载（选一种）",
+            "note": "安卓优先用官网（一般不用🪜）；苹果 / 鸿蒙是未签名包，需要自己签名，B 站自查教程。",
+            "items": [
+              {
+                "badge": "安卓",
+                "tone": "green",
+                "title": "安卓：DSH GO（官网推荐）",
+                "desc": "优先点官网下载（一般不用挂🪜）；GitHub 直链慢就换源或开 Clash 再下载。",
+                "links": [
+                  {
+                    "name": "DSH GO 官网下载（安卓推荐）",
+                    "url": "https://go.chimneys.ai/download",
+                    "purpose": "官网下载页，应该只有安卓、一般不用挂🪜；安卓用户更推荐这个。"
+                  },
+                  {
+                    "name": "安卓 GitHub 直链（arm64 apk）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk",
+                    "purpose": "安卓 arm64 安装包；慢就换源或开 Clash 再下载。"
+                  }
+                ]
+              },
+              {
+                "badge": "苹果 iOS",
+                "tone": "sky",
+                "title": "苹果：DSH GO（未签名 ipa）",
+                "desc": "未签名 ipa，需要自己签名 / 用自签工具安装，签名教程 B 站自查。",
+                "links": [
+                  {
+                    "name": "苹果 GitHub 直链（ios 未签名 ipa）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa",
+                    "purpose": "iOS 未签名 ipa；签名 / 安装问题自己去 B 站找教程。"
+                  }
+                ]
+              },
+              {
+                "badge": "鸿蒙",
+                "tone": "orange",
+                "title": "鸿蒙 HarmonyOS：DSH GO（未签名 hap）",
+                "desc": "未签名 hap，需要自己签名后安装，签名教程 B 站自查。",
+                "links": [
+                  {
+                    "name": "鸿蒙 GitHub 直链（ohos 未签名 hap）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ohos-unsigned.hap",
+                    "purpose": "鸿蒙未签名 hap；签名 / 安装问题自己去 B 站找教程。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": ""
         }
       ]
     }
@@ -2979,9 +3894,16 @@ const SITE_CONFIG = {
       const subs = getSubsteps(step);
       if (!subs.length || subs.some(function (sub) { return isPending(sub.text); })) return true;
       const links = Array.isArray(step.links) ? step.links : [];
-      if (step.hideLinks !== true) {
-        if (!links.length || links.some(function (link) { return !link || isPending(link.name) || isPending(link.purpose) || !validUrl(link.url); })) return true;
-      }
+      const methodItems = getPathItems(step);
+      const methodLinks = [];
+      methodItems.forEach(function (m) {
+        if (isPending(m.title) || isPending(m.desc)) return;
+        (Array.isArray(m.links) ? m.links : []).forEach(function (l) { methodLinks.push(l); });
+      });
+      const allLinks = links.concat(methodLinks);
+      if (allLinks.some(function (link) { return !link || isPending(link.name) || isPending(link.purpose) || !validUrl(link.url); })) return true;
+      if (!methodItems.length && step.hideLinks !== true && !links.length) return true;
+      if (methodItems.some(function (m) { return isPending(m.title); })) return true;
       const images = Array.isArray(step.images) ? step.images : [];
       if (step.hideImages !== true && (!images.length || images.some(function (img) { return !img || !validImageSrc(img.src) || isPending(img.caption); }))) return true;
       return false;
@@ -3006,6 +3928,7 @@ const SITE_CONFIG = {
     verify: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8 5.4-6"/>',
     link: '<path d="M10 14a4.5 4.5 0 006.4 0l2.2-2.2a4.5 4.5 0 00-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-2.2 2.2a4.5 4.5 0 006.4 6.4l1.2-1.2"/>',
     arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     reset: '<path d="M4.5 12a7.5 7.5 0 101.9-5"/><path d="M4.5 4.5V9H9"/>',
     info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5h.01"/>',
     zoom: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/>',
@@ -3059,9 +3982,11 @@ const SITE_CONFIG = {
   /* 步骤级醒目警告 */
   function renderWarningHtml(text) {
     if (isPending(text)) return '';
-    return '<div class="alert-box alert-danger" role="note">' +
-      '<span class="alert-icon" aria-hidden="true">' + svgIcon('alert') + '</span>' +
-      '<div class="alert-copy"><h3>请特别注意</h3><p>' + multiline(text, '') + '</p></div>' +
+    const trimmed = String(text == null ? '' : text).trim();
+    if (!trimmed) return '';
+    return '<div class="alert-strip" role="note">' +
+      '<span class="alert-strip-icon" aria-hidden="true">' + svgIcon('alert') + '</span>' +
+      '<div class="alert-strip-copy">' + fmtInline(trimmed) + '</div>' +
     '</div>';
   }
   /* 图片标注：box 为 0~1 的比例坐标 [左, 上, 右, 下] */
@@ -3100,12 +4025,16 @@ const SITE_CONFIG = {
   /* ============================================================
    * 2.6 登录路线（paths）、资源速查、可选跳过
    * ============================================================ */
-  function getPathItems(step) {
-    const paths = step && step.paths;
-    if (!paths || typeof paths !== 'object') return [];
-    return Array.isArray(paths.items) ? paths.items.filter(function (item) { return item && typeof item === 'object'; }) : [];
+  function getMethodConfig(step) {
+    if (!step || typeof step !== 'object') return null;
+    const cfg = step.methods || step.paths;
+    return cfg && typeof cfg === 'object' ? cfg : null;
   }
-  /* 收集一步里的全部有效链接：普通 links + 分组 paths 里的 links */
+  function getPathItems(step) {
+    const cfg = getMethodConfig(step);
+    return cfg && Array.isArray(cfg.items) ? cfg.items.filter(function (item) { return item && typeof item === 'object'; }) : [];
+  }
+  /* 收集一步里的全部有效链接：普通 links + 分组 methods（兼容旧 paths）里的 links */
   function getStepAllLinks(step) {
     const list = [];
     if (step && Array.isArray(step.links)) list.push.apply(list, step.links);
@@ -3379,7 +4308,7 @@ const SITE_CONFIG = {
           '<h1 class="hero-title" id="viewHeading" tabindex="-1">' + richText(SITE_CONFIG.title, '这里填写页面标题') + '</h1>' +
           '<p class="hero-sub">' + multiline(SITE_CONFIG.subtitle, '这里填写一句说明：选一条路线，按步骤完成。') + '</p>' +
           '<div class="hero-trust">' +
-            '<span class="trust-chip">' + svgIcon('verify') + '<span>小步全部打勾才能继续</span></span>' +
+            '<span class="trust-chip">' + svgIcon('verify') + '<span>逐项确认才能进入下一步</span></span>' +
             '<span class="trust-chip">' + svgIcon('shield') + '<span>进度只存在本机</span></span>' +
           '</div>' +
         '</div>' +
@@ -3437,7 +4366,7 @@ const SITE_CONFIG = {
     if (!steps.length) ctaLabel = '步骤待补充';
 
     const subText = stats.totalSub > 0
-      ? '已完成 ' + stats.doneSub + ' / ' + stats.totalSub + ' 小步'
+      ? '已确认 ' + stats.doneSub + ' / ' + stats.totalSub + ' 项'
       : '已完成 ' + stats.completedSteps + ' / ' + stats.totalSteps + ' 步';
 
     return '<article class="route-card card route-card--' + (index % 2) + '" aria-labelledby="routeTitle' + index + '">' +
@@ -3466,28 +4395,32 @@ const SITE_CONFIG = {
 
   function renderRouteHeadHtml(track, index, steps, stats) {
     const pending = trackHasPending(track);
-    return '<section class="route-head card" aria-labelledby="trackHeading">' +
-      '<div class="route-head-top">' +
+    const noticeHtml = renderNoticeHtml(track.notice);
+    const tipHtml = renderDownloadTipHtml();
+    const moreHtml = (noticeHtml || tipHtml)
+      ? '<details class="route-more">' +
+          '<summary>' + svgIcon('alert') + '<span>使用须知与下载提示（禁止校园网等）</span><span class="route-more-meta" aria-hidden="true"></span></summary>' +
+          '<div class="route-more-body">' + noticeHtml + tipHtml + '</div>' +
+        '</details>'
+      : '';
+    return '<section class="route-head route-head--compact card" aria-labelledby="trackHeading">' +
+      '<div class="route-head-row">' +
         '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>路线 ' + trackLetter(index) + '</span></span>' +
-        '<button type="button" class="text-btn danger" data-action="open-reset">' + svgIcon('reset') + '<span>重置本路线</span></button>' +
-      '</div>' +
-      '<div class="route-head-main">' +
-        '<h1 id="trackHeading">' + richText(track.name, '路线 ' + trackLetter(index)) + '</h1>' +
+        '<h1 id="trackHeading" class="route-mini-title">' + richText(track.name, '路线 ' + trackLetter(index)) + '</h1>' +
         (pending ? pendingBadge() : '') +
+        '<button type="button" class="route-reset-btn" data-action="open-reset" aria-label="重置本路线" title="重置本路线">' + svgIcon('reset') + '</button>' +
       '</div>' +
-      '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
-      renderNoticeHtml(track.notice) +
-      renderDownloadTipHtml() +
       '<div class="route-progress">' +
         '<div class="progress-meta">' +
-          '<span>已完成 <strong>' + stats.doneSub + '</strong> / ' + stats.totalSub + ' 小步</span>' +
           '<span>' + stats.completedSteps + ' / ' + steps.length + ' 步</span>' +
+          '<span>已确认 ' + stats.doneSub + ' / ' + stats.totalSub + ' 项</span>' +
           '<span class="progress-percent">' + stats.percent + '%</span>' +
         '</div>' +
         '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + stats.percent + '" aria-label="当前路线完成进度">' +
           '<span class="progress-fill" style="width:' + stats.percent + '%"></span>' +
         '</div>' +
       '</div>' +
+      moreHtml +
     '</section>';
   }
 
@@ -3564,27 +4497,27 @@ const SITE_CONFIG = {
     }).join('') + '</div>';
   }
 
-  /* 登录路线 / 多选一方案卡片（从 SITE_CONFIG 的 step.paths 渲染） */
-  function renderPathsHtml(step) {
-    const paths = step && step.paths;
+  /* 多种方法卡片：每种方法下面直接给出对应链接（SITE_CONFIG 的 step.methods，兼容旧 paths） */
+  function renderMethodsHtml(step) {
+    const cfg = getMethodConfig(step);
     const items = getPathItems(step);
-    if (!paths || typeof paths !== 'object' || !items.length) return '';
-    const title = plainText(paths.title, '可选路线');
-    const note = isPending(paths.note) ? '' : '<p class="paths-note">' + multiline(paths.note, '') + '</p>';
-    return '<section class="step-section" aria-labelledby="pathTitle">' +
-      '<div class="section-row"><h3 class="section-title" id="pathTitle">' + svgIcon('sparkle') + '<span>' + esc(title) + '</span></h3></div>' +
-      '<div class="paths-wrap">' + note + items.map(function (path, index) {
+    if (!cfg || !items.length) return '';
+    const title = plainText(cfg.title, '可选方法');
+    const note = isPending(cfg.note) ? '' : '<p class="method-note">' + multiline(cfg.note, '') + '</p>';
+    return '<section class="step-section" aria-labelledby="methodTitle">' +
+      '<div class="section-row"><h3 class="section-title" id="methodTitle">' + svgIcon('sparkle') + '<span>' + esc(title) + '</span></h3></div>' +
+      '<div class="methods-wrap">' + note + items.map(function (path, index) {
         const tone = ['pink', 'green', 'orange', 'sky'].indexOf(path.tone) !== -1 ? path.tone : 'blue';
         const bullets = Array.isArray(path.bullets) ? path.bullets.filter(Boolean) : [];
         const links = Array.isArray(path.links) ? path.links.filter(function (l) { return l && typeof l === 'object'; }) : [];
-        return '<article class="path-card tone-' + tone + '">' +
-          '<div class="path-head">' +
-            (isPending(path.badge) ? '' : '<span class="path-badge">' + fmtInline(path.badge) + '</span>') +
-            '<h4 class="path-title">' + richText(path.title, '路线 ' + (index + 1)) + '</h4>' +
+        return '<article class="method-card tone-' + tone + '">' +
+          '<div class="method-head">' +
+            (isPending(path.badge) ? '' : '<span class="method-badge">' + fmtInline(path.badge) + '</span>') +
+            '<h4 class="method-title">' + richText(path.title, '方法 ' + (index + 1)) + '</h4>' +
           '</div>' +
-          (isPending(path.desc) ? '' : '<p class="path-desc">' + multiline(path.desc, '') + '</p>') +
-          (bullets.length ? '<ul class="path-bullets">' + bullets.map(function (b) { return '<li>' + fmtInline(b) + '</li>'; }).join('') + '</ul>' : '') +
-          (links.length ? '<div class="link-list path-links">' + links.map(function (l) { return renderLinkCardHtml(l); }).join('') + '</div>' : '') +
+          (isPending(path.desc) ? '' : '<p class="method-desc">' + fmtInline(path.desc) + '</p>') +
+          (bullets.length ? '<ul class="method-bullets">' + bullets.map(function (b) { return '<li>' + fmtInline(b) + '</li>'; }).join('') + '</ul>' : '') +
+          (links.length ? '<div class="link-list method-links">' + links.map(function (l) { return renderLinkCardHtml(l); }).join('') + '</div>' : '') +
           (isPending(path.disclaimer) ? '' : '<p class="path-disclaimer">' + fmtInline(path.disclaimer) + '</p>') +
         '</article>';
       }).join('') + '</div>' +
@@ -3687,17 +4620,61 @@ const SITE_CONFIG = {
         '<div class="action-buttons"><button type="button" class="btn btn-primary btn-next" data-action="go-done"><span>返回完成页</span>' + svgIcon('arrowRight') + '</button></div>';
     } else if (stepIndex < p.activeStep) {
       actionsHtml = '<div class="action-status"><span>' + svgIcon('info') + '<span>正在回看第 ' + (stepIndex + 1) + ' 步，不会影响后面的进度。</span></span></div>' +
-        '<div class="action-buttons"><button type="button" class="btn btn-primary btn-next" data-action="back-current"><span>返回当前步骤（第 ' + (p.activeStep + 1) + ' 步）</span>' + svgIcon('arrowRight') + '</button></div>';
+        '<div class="action-buttons">' +
+          (stepIndex > 0 ? '<button type="button" class="btn btn-secondary btn-prev" data-action="prev-step">' + svgIcon('arrowLeft') + '<span>上一步</span></button>' : '') +
+          '<button type="button" class="btn btn-primary btn-next" data-action="back-current"><span>返回当前步骤（第 ' + (p.activeStep + 1) + ' 步）</span>' + svgIcon('arrowRight') + '</button>' +
+        '</div>';
     } else {
       const statusHtml = gateLocked
         ? '<span class="status-warn">' + svgIcon('lock') + '<span>请先阅读并同意使用须知，才能继续这一步</span></span>'
         : remain > 0
-          ? '<span class="status-warn">' + svgIcon('info') + '<span>还有 <strong>' + remain + '</strong> 小步未完成</span></span>'
-          : '<span class="status-ok">' + svgIcon('verify') + '<span>全部小步已勾选，可以' + (isLast ? '完成本路线' : '进入下一步') + '了</span></span>';
+          ? '<span class="status-warn">' + svgIcon('info') + '<span>还有 <strong>' + remain + '</strong> 项未确认，全部确认后才能进入下一步</span></span>'
+          : '<span class="status-ok">' + svgIcon('verify') + '<span>已全部确认，可以' + (isLast ? '完成本路线' : '进入下一步') + '了</span></span>';
       const nextLabel = isLast ? '完成并查看结果' : '下一步';
+      const prevBtn = stepIndex > 0
+        ? '<button type="button" class="btn btn-secondary btn-prev" data-action="prev-step">' + svgIcon('arrowLeft') + '<span>上一步</span></button>'
+        : '';
       actionsHtml = '<div class="action-status" aria-live="polite">' + statusHtml + '</div>' +
-        '<div class="action-buttons"><button type="button" class="btn btn-primary btn-next" data-action="next-step"' + (allChecked ? '' : ' disabled') + '><span>' + nextLabel + '</span>' + svgIcon('arrowRight') + '</button></div>';
+        '<div class="action-buttons">' + prevBtn +
+          '<button type="button" class="btn btn-primary btn-next" data-action="next-step"' + (allChecked ? '' : ' disabled') + '><span>' + nextLabel + '</span>' + svgIcon('arrowRight') + '</button>' +
+        '</div>';
     }
+
+    const directLinks = Array.isArray(step.links) ? step.links : [];
+    const methodItems = getPathItems(step);
+    const linkSectionHtml = (directLinks.length || (!methodItems.length && step.hideLinks !== true))
+      ? '<section class="step-section" aria-labelledby="linkTitle">' +
+          '<div class="section-row"><h3 class="section-title" id="linkTitle">' + svgIcon('link') + '<span>需要打开的链接</span></h3></div>' +
+          renderLinksHtml(step, gateLocked) +
+        '</section>'
+      : '';
+
+    const instr = Array.isArray(step.instructions) ? step.instructions.filter(Boolean) : [];
+    const instructionHtml = instr.length
+      ? '<section class="step-section howto-section" aria-labelledby="howtoTitle">' +
+          '<div class="section-row"><h3 class="section-title" id="howtoTitle">' + svgIcon('list') + '<span>操作步骤</span></h3></div>' +
+          '<ol class="howto-list">' + instr.map(function (t, i) {
+            return '<li><span class="howto-num" aria-hidden="true">' + (i + 1) + '</span><div class="howto-text">' + fmtInline(t) + '</div></li>';
+          }).join('') + '</ol>' +
+        '</section>'
+      : '';
+
+    const imgs = Array.isArray(step.images) ? step.images : [];
+    const imagesFoldHtml = (step.hideImages === true && !imgs.length)
+      ? ''
+      : '<details class="fold-box images-fold">' +
+          '<summary>' + svgIcon('image') + '<span class="fold-title">图文参考' + (imgs.length ? '（' + imgs.length + ' 张）' : '') + '</span><span class="fold-meta" aria-hidden="true"></span></summary>' +
+          '<div class="fold-body">' + renderImagesHtml(step, stepIndex) + '</div>' +
+        '</details>';
+
+    const checkSectionHtml = '<section class="step-section check-section" aria-labelledby="subTitle">' +
+      '<div class="section-row">' +
+        '<h3 class="section-title" id="subTitle">' + svgIcon('verify') + '<span>进入下一步前，逐项确认</span></h3>' +
+        '<span class="sub-count' + (allChecked ? ' is-done' : '') + '">已确认 ' + checkedCount + ' / ' + subs.length + '</span>' +
+      '</div>' +
+      '<p class="check-hint">' + svgIcon('alert') + '<span>必须全部确认才能进入下一步；软件没装好或没配置好就继续，后面容易出错。</span></p>' +
+      renderSubstepsHtml(track, step, stepIndex, subs, checks, reviewing || gateLocked) +
+    '</section>';
 
     return '<article class="step-card card" aria-labelledby="viewHeading">' +
       '<div class="step-topline">' +
@@ -3706,40 +4683,18 @@ const SITE_CONFIG = {
       '</div>' +
       '<h2 class="step-title" id="viewHeading" tabindex="-1">' + richText(step.title, '步骤 ' + (stepIndex + 1) + ' 标题') + '</h2>' +
       reviewHtml +
+      '<div class="goal-line">' +
+        '<span class="goal-tag">目标</span>' +
+        '<p>' + multiline(step.goal, '用一两句话写清这一步要达成什么目标。') + '</p>' +
+      '</div>' +
       renderWarningHtml(step.warning) +
-      '<div class="goal-box">' +
-        '<span class="goal-icon" aria-hidden="true">' + svgIcon('target') + '</span>' +
-        '<div class="goal-copy"><span class="box-label">这一步的目标</span><p>' + multiline(step.goal, '用一两句话写清这一步要达成什么目标。') + '</p></div>' +
-      '</div>' +
       renderStickerHtml(step.sticker) +
-      '<section class="step-section" aria-labelledby="subTitle">' +
-        '<div class="section-row">' +
-          '<h3 class="section-title" id="subTitle">' + svgIcon('list') + '<span>跟着做</span></h3>' +
-          '<span class="sub-count' + (allChecked ? ' is-done' : '') + '">已勾选 ' + checkedCount + ' / ' + subs.length + '</span>' +
-        '</div>' +
-        renderSubstepsHtml(track, step, stepIndex, subs, checks, reviewing || gateLocked) +
-      '</section>' +
-      '<section class="step-section" aria-labelledby="linkTitle">' +
-        '<div class="section-row"><h3 class="section-title" id="linkTitle">' + svgIcon('link') + '<span>需要打开的链接</span></h3></div>' +
-        renderLinksHtml(step, gateLocked) +
-      '</section>' +
-      renderPathsHtml(step) +
-      (step.hideImages === true && !(Array.isArray(step.images) && step.images.length)
-        ? ''
-        : '<section class="step-section" aria-labelledby="imageTitle">' +
-            '<div class="section-row"><h3 class="section-title" id="imageTitle">' + svgIcon('image') + '<span>图文参考</span></h3></div>' +
-            renderImagesHtml(step, stepIndex) +
-          '</section>') +
-      '<div class="info-panels">' +
-        '<div class="info-box tip-box">' +
-          '<span class="info-icon" aria-hidden="true">' + svgIcon('bulb') + '</span>' +
-          '<div class="info-copy"><h3>注意 / 提示</h3><p>' + multiline(step.tip, '操作前值得注意的提示写在这里。') + '</p></div>' +
-        '</div>' +
-        '<div class="info-box verify-box">' +
-          '<span class="info-icon" aria-hidden="true">' + svgIcon('verify') + '</span>' +
-          '<div class="info-copy"><h3>怎样算完成这一步</h3><p>' + multiline(step.verify, '出现什么结果就算这一步成功。') + '</p></div>' +
-        '</div>' +
-      '</div>' +
+      linkSectionHtml +
+      renderMethodsHtml(step) +
+      instructionHtml +
+      imagesFoldHtml +
+      checkSectionHtml +
+      (isPending(step.tip) ? '' : '<div class="tip-line"><span class="tip-line-icon" aria-hidden="true">' + svgIcon('bulb') + '</span><p>' + multiline(step.tip, '') + '</p></div>') +
       (stepIndex === p.activeStep && !finished ? renderSkipBoxHtml(step) : '') +
       '<div class="step-actions">' + actionsHtml + '</div>' +
     '</article>';
@@ -4139,7 +5094,7 @@ const SITE_CONFIG = {
     if (!p || p.finished || stepIndex !== p.activeStep) return;
     const step = steps[stepIndex];
     if (!step || !allSubstepsChecked(track, step, stepIndex, p)) {
-      showToast('请先勾选完当前步骤的所有小步');
+      showToast('请先勾选确认当前步骤的全部必做项');
       renderView({});
       return;
     }
@@ -4162,6 +5117,13 @@ const SITE_CONFIG = {
     progressState.lastTrackId = track.id;
     saveProgress();
     go({ screen: 'step', trackId: track.id, stepId: getStepKey(track, steps[p.activeStep], p.activeStep) });
+  }
+
+  function handlePrevStep() {
+    const track = currentTrack();
+    if (!track || currentView.screen !== 'track') return;
+    const stepIndex = currentView.stepIndex;
+    if (stepIndex > 0) handleGotoStep(stepIndex - 1);
   }
 
   function handleBackToCurrent() {
@@ -4615,6 +5577,8 @@ const SITE_CONFIG = {
         handleSelectTrack(Number(actionEl.dataset.trackIndex));
       } else if (action === 'goto-step') {
         handleGotoStep(Number(actionEl.dataset.stepIndex));
+      } else if (action === 'prev-step') {
+        handlePrevStep();
       } else if (action === 'next-step') {
         handleNextStep();
       } else if (action === 'back-current') {

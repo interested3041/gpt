@@ -490,6 +490,6 @@ images: [
 - [ ] **首页文案**：`title` 目前是「分步安装引导」，`subtitle` 是一句通用说明，可按需要改写。
 - [ ] **临时订阅链接更新**：临时订阅失效后，改 `tracks[0].steps[1].links[0].url` 即可，页面其他地方和资源速查会自动同步。
 - [ ] **推广 / 专属链接更换**：以后换机场或中转站专属链接，直接改对应 `links[].url` 或 `paths.items[].links[].url`，首页资源区与弹窗会自动更新。
-- [x] **发布上线**：已发布到 GitHub Pages（仓库 `interested3041/gpt-install-guide`，公网地址 `https://interested3041.github.io/gpt-install-guide/`），电脑关机后也能访问。
+- [x] **发布上线**：已发布到 GitHub Pages（仓库 `interested3041/gpt`，公网地址 `https://interested3041.github.io/gpt/`），电脑关机后也能访问。
 
 后续改完页面内容后，把 `index.html` 和 `assets/` 提交并推送到 GitHub 仓库的 `main` 分支，等待 1–2 分钟 Pages 自动更新即可。
