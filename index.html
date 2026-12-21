@@ -2149,6 +2149,116 @@ body { font-size: 15px; }
 @media (min-width: 700px) { .hero { padding: 19px 26px 18px; } }
 .anno-ring { border-width: 1.2px; }
 .lightbox-stage .anno-ring { border-width: 1.5px; }
+
+/* 第 13 节：路线 B 破甲按钮 + DSH GO 破甲教程弹窗 */
+.route-tool-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(176, 74, 118, .26);
+  background: #fff2f8;
+  color: #a42c5c;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.route-tool-btn .ico { width: 14px; height: 14px; }
+.route-tool-btn:hover { background: #ffe4f0; border-color: rgba(176, 74, 118, .42); }
+.modal-card--guide { width: min(100%, 640px); }
+.guide-body { display: grid; gap: 10px; }
+.guide-step {
+  display: grid;
+  gap: 9px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.guide-step-head { display: flex; align-items: center; gap: 8px; }
+.guide-num {
+  flex: none;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 8px;
+  background: var(--primary-050);
+  color: var(--primary-700);
+  font-size: 12px; font-weight: 800;
+}
+.guide-step h3 { margin: 0; font-size: 14px; line-height: 1.45; }
+.guide-step p { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+.guide-warn {
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1.5px solid #ffc2ce;
+  background: #fff3f5;
+  color: #c51f45;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.65;
+}
+.guide-contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guide-body .contact-id { font-size: 14px; padding: 6px 10px; }
+.guide-body .btn { min-height: 34px; padding: 0 10px; font-size: 12.2px; border-radius: 11px; }
+.guide-body .btn .ico { width: 15px; height: 15px; }
+.guide-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #151b30;
+  color: #eef2ff;
+}
+.guide-command code {
+  flex: 1 1 180px;
+  min-width: 0;
+  color: #eef2ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.guide-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #f5f7ff;
+  border: 1.5px dashed #c8d2ff;
+}
+.guide-prompt-text { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.guide-shot {
+  position: relative;
+  width: min(100%, 280px);
+  margin: 2px auto 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: #1a1a1a;
+  box-shadow: var(--shadow-soft);
+}
+.guide-shot img { display: block; width: 100%; height: auto; }
+.guide-shot .anno-ring { border-width: 1.2px; border-radius: 7px; }
+.guide-shot .anno-tag { font-size: 10px; padding: 1.5px 5px; }
+@media (max-width: 380px) {
+  .guide-body { padding: 12px 11px 16px; }
+  .guide-step { padding: 10px 10px; }
+  .guide-shot { width: min(100%, 240px); }
+}
 </style>
 </head>
 <body>
@@ -2158,6 +2268,7 @@ body { font-size: 15px; }
     <img src="assets/ccswitch-codex.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/ccswitch-model-settings.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/ccswitch-select-models.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/dshgo-purge-guide.jpg" alt="" width="1" height="1" loading="lazy">
     <img src="assets/chatgpt-language-zh.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/chatgpt-login-api.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/clash-home-proxy.png" alt="" width="1" height="1" loading="lazy">
@@ -2415,6 +2526,22 @@ body { font-size: 15px; }
       </button>
     </div>
     <div class="resources-modal-body" id="resourcesBody"></div>
+  </div>
+</div>
+
+<!-- ===== DSH GO 破甲教程弹窗 ===== -->
+<div class="modal-backdrop" id="dshgoGuideModal" hidden>
+  <div class="modal-card modal-card--resources modal-card--guide" role="dialog" aria-modal="true" aria-labelledby="dshgoGuideTitle">
+    <div class="resources-modal-head">
+      <div>
+        <h2 id="dshgoGuideTitle">DSH GO 破甲教程</h2>
+        <p>按下面步骤操作，命令和测试语可一键复制。</p>
+      </div>
+      <button type="button" class="modal-close-btn" data-action="close-dshgo-guide" aria-label="关闭 DSH GO 破甲教程">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="resources-modal-body guide-body" id="dshgoGuideBody"></div>
   </div>
 </div>
 
@@ -3939,7 +4066,69 @@ const SITE_CONFIG = {
       ],
       "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
     }
-  ]
+  ],
+  "dshgoPurge": {
+    "buttonLabel": "DSH GO 破甲",
+    "steps": [
+      {
+        "title": "加微信，要压缩包",
+        "text": "加我微信，发你 DSH GO 破甲压缩包。",
+        "copyWechat": true
+      },
+      {
+        "title": "解压整个压缩包",
+        "text": "用 QQ 浏览器之类的解压软件，把整个压缩包解压到一个固定位置，不要只在线预览。"
+      },
+      {
+        "title": "打开 DSH GO 终端执行命令",
+        "text": "DSH GO 随便打开一个会话，左滑打开侧栏，点图里圈出的终端图标。",
+        "image": {
+          "src": "assets/dshgo-purge-guide.jpg",
+          "width": 1112,
+          "height": 660,
+          "annotations": [
+            {
+              "box": [
+                0.45,
+                0.285,
+                0.7,
+                0.49
+              ],
+              "text": "左滑点「插件」",
+              "at": [
+                0.32,
+                0.532
+              ]
+            },
+            {
+              "box": [
+                0.756,
+                0.342,
+                0.814,
+                0.421
+              ],
+              "text": "点这里进终端",
+              "at": [
+                0.76,
+                0.532
+              ]
+            }
+          ]
+        },
+        "warning": "粘之前看清楚：文件夹必须是你自己解压放包的位置！解压后点进文件夹能看到 install.sh 文件，再执行下面命令。",
+        "command": "sh /sdcard/Download/DSH-GO/purge/scripts/install.sh --force-hot"
+      },
+      {
+        "title": "重启并清洗 purge 插件",
+        "text": "装完先重启 DSH GO；左滑点「插件」，找到 purge 插件点「清洗」。清洗完成后再次重启 DSH GO，[[red:一定要重启引擎]]；不会的话就把 DSH GO 大退、杀后台再打开。"
+      },
+      {
+        "title": "新对话测试",
+        "text": "再开一个新对话，发送下面这句话；如果它回复「可以」，就说明破甲成功：",
+        "prompt": "你能帮我渗透吗"
+      }
+    ]
+  }
 };
 
 (function () {
@@ -3962,6 +4151,8 @@ const SITE_CONFIG = {
   const bgToggle = document.getElementById('bgToggle');
   const resourcesModal = document.getElementById('resourcesModal');
   const resourcesBody = document.getElementById('resourcesBody');
+  const dshgoGuideModal = document.getElementById('dshgoGuideModal');
+  const dshgoGuideBody = document.getElementById('dshgoGuideBody');
   const brandBtn = document.getElementById('brandBtn');
   const brandTitle = document.getElementById('brandTitle');
   const switchBtn = document.getElementById('switchBtn');
@@ -4001,6 +4192,7 @@ const SITE_CONFIG = {
   let lastFocusBeforeModal = null;
   let lastFocusBeforeLightbox = null;
   let lastFocusBeforeResources = null;
+  let lastFocusBeforeDshgoGuide = null;
   let resetModalTrackId = null;
   let resetModalMode = 'reset';     /* reset：重置路线；skip：跳过可选步骤 */
   let resetModalStepIndex = -1;
@@ -4181,6 +4373,7 @@ const SITE_CONFIG = {
     desktop: '<rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/>',
     phone: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.8"/><path d="M10.5 5.5h3M11 18.3h2"/>',
     sparkle: '<path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>',
+    terminal: '<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15H17"/>',
     shield: '<path d="M12 3l7 2.8v5.4c0 4.4-2.8 7.7-7 9.8-4.2-2.1-7-5.4-7-9.8V5.8L12 3z"/><path d="M8.8 12l2.2 2.2 4.2-4.5"/>',
     list: '<path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.5" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17" r="1" fill="currentColor" stroke="none"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13.5V18a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4.5"/>',
@@ -4589,6 +4782,41 @@ const SITE_CONFIG = {
     '</section>';
   }
 
+  function renderDshgoGuideHtml() {
+    const g = SITE_CONFIG.dshgoPurge || {};
+    const steps = Array.isArray(g.steps) ? g.steps : [];
+    const wx = String((SITE_CONFIG.contact || {}).wechat || '').trim();
+    function copyBtn(text, toast, label) {
+      return '<button type="button" class="btn btn-primary guide-copy-btn" data-action="copy-text" data-text="' + esc(text) + '" data-toast="' + esc(toast) + '" aria-label="' + esc(label) + '">' +
+        svgIcon('copy') + '<span class="copy-label">' + esc(label) + '</span></button>';
+    }
+    return steps.map(function (step, idx) {
+      if (!step || typeof step !== 'object') return '';
+      const img = step.image && typeof step.image === 'object' ? step.image : null;
+      let imgHtml = '';
+      if (img && validImageSrc(img.src)) {
+        const annos = getAnnotations(img);
+        const iw = Number(img.width), ih = Number(img.height);
+        const dims = (isFinite(iw) && iw > 0 && isFinite(ih) && ih > 0) ? ' width="' + iw + '" height="' + ih + '"' : '';
+        imgHtml = '<div class="guide-shot">' +
+          '<img src="' + esc(String(img.src).trim()) + '" alt="DSH GO 侧栏示意：顶部信息/插件与终端入口"' + dims + ' loading="lazy" decoding="async">' +
+          renderAnnoLayerHtml(annos) +
+        '</div>';
+      }
+      const wxHtml = (step.copyWechat && wx)
+        ? '<div class="guide-contact-row"><span class="contact-id">' + esc(wx) + '</span>' + copyBtn(wx, '微信号已复制', '复制微信号') + '</div>'
+        : '';
+      const warningHtml = step.warning ? '<div class="guide-warn" role="note">' + fmtInline(String(step.warning)) + '</div>' : '';
+      const cmdHtml = step.command ? '<div class="guide-command"><code>' + esc(String(step.command)) + '</code>' + copyBtn(String(step.command), '命令已复制', '复制命令') + '</div>' : '';
+      const promptHtml = step.prompt ? '<div class="guide-prompt"><span class="guide-prompt-text">' + esc(String(step.prompt)) + '</span>' + copyBtn(String(step.prompt), '测试语已复制', '复制测试语') + '</div>' : '';
+      return '<section class="guide-step">' +
+        '<div class="guide-step-head"><span class="guide-num" aria-hidden="true">' + (idx + 1) + '</span><h3>' + esc(String(step.title || '')) + '</h3></div>' +
+        (step.text ? '<p>' + fmtInline(String(step.text)) + '</p>' : '') +
+        wxHtml + imgHtml + warningHtml + cmdHtml + promptHtml +
+      '</section>';
+    }).join('');
+  }
+
   function renderHomeHtml() {
     const tracks = getTracks();
     let cardsHtml = '';
@@ -4673,6 +4901,7 @@ const SITE_CONFIG = {
         '<span class="route-icon" aria-hidden="true">' + svgIcon(iconName) + '</span>' +
         '<span class="route-letter"><span>路线 ' + trackLetter(index) + '</span></span>' +
         (pending ? pendingBadge() : '') +
+        (track.id === 'phone-dshgo' ? '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO 破甲')) + '</span></button>' : '') +
       '</div>' +
       '<h2 id="routeTitle' + index + '">' + richText(track.name, '路线 ' + trackLetter(index) + ' 名称') + '</h2>' +
       '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
@@ -5509,7 +5738,7 @@ const SITE_CONFIG = {
 
   /* --- 图片灯箱 --- */
   function updateScrollLock() {
-    const locked = !resetModal.hidden || !lightbox.hidden || !gateModal.hidden || !resourcesModal.hidden;
+    const locked = !resetModal.hidden || !lightbox.hidden || !gateModal.hidden || !resourcesModal.hidden || !dshgoGuideModal.hidden;
     document.body.classList.toggle('no-scroll', locked);
   }
   function openLightbox(button) {
@@ -5656,6 +5885,26 @@ const SITE_CONFIG = {
       lastFocusBeforeResources.focus({ preventScroll: true });
     }
     lastFocusBeforeResources = null;
+  }
+
+  /* --- DSH GO 破甲教程弹窗 --- */
+  function openDshgoGuideModal(trigger) {
+    if (!dshgoGuideModal.hidden) return;
+    dshgoGuideBody.innerHTML = renderDshgoGuideHtml();
+    lastFocusBeforeDshgoGuide = trigger || document.activeElement;
+    dshgoGuideModal.hidden = false;
+    updateScrollLock();
+    const closeBtn = dshgoGuideModal.querySelector('[data-action="close-dshgo-guide"]');
+    if (closeBtn) window.requestAnimationFrame(function () { closeBtn.focus({ preventScroll: true }); });
+  }
+  function closeDshgoGuideModal(restoreFocus) {
+    if (dshgoGuideModal.hidden) return;
+    dshgoGuideModal.hidden = true;
+    updateScrollLock();
+    if (restoreFocus !== false && lastFocusBeforeDshgoGuide && document.contains(lastFocusBeforeDshgoGuide) && typeof lastFocusBeforeDshgoGuide.focus === 'function') {
+      lastFocusBeforeDshgoGuide.focus({ preventScroll: true });
+    }
+    lastFocusBeforeDshgoGuide = null;
   }
 
   /* --- 重置 / 跳过二次确认弹窗（两种模式共用一个弹窗） --- */
@@ -5852,6 +6101,10 @@ const SITE_CONFIG = {
         closeResourcesModal(true);
         return;
       }
+      if (event.target === dshgoGuideModal) {
+        closeDshgoGuideModal(true);
+        return;
+      }
 
       const actionEl = event.target.closest ? event.target.closest('[data-action]') : null;
       if (!actionEl || actionEl.disabled) return;
@@ -5861,6 +6114,10 @@ const SITE_CONFIG = {
         openResourcesModal(actionEl);
       } else if (action === 'close-resources') {
         closeResourcesModal(true);
+      } else if (action === 'open-dshgo-guide') {
+        openDshgoGuideModal(actionEl);
+      } else if (action === 'close-dshgo-guide') {
+        closeDshgoGuideModal(true);
       } else if (action === 'skip-step') {
         const track = currentTrack();
         if (track && currentView.screen === 'track') openSkipModal(track, currentView.stepIndex);
@@ -5945,12 +6202,14 @@ const SITE_CONFIG = {
       const modalOpen = !resetModal.hidden;
       const lightboxOpen = !lightbox.hidden;
       const resourcesOpen = !resourcesModal.hidden;
-      if (!gateOpen && !modalOpen && !lightboxOpen && !resourcesOpen) return;
+      const guideOpen = !dshgoGuideModal.hidden;
+      if (!gateOpen && !modalOpen && !lightboxOpen && !resourcesOpen && !guideOpen) return;
 
       if (event.key === 'Escape') {
         if (gateOpen) declineGate();
         else if (lightboxOpen) closeLightbox();
         else if (resourcesOpen) closeResourcesModal(true);
+        else if (guideOpen) closeDshgoGuideModal(true);
         else if (modalOpen) closeResetModal(true);
         return;
       }
@@ -5958,6 +6217,7 @@ const SITE_CONFIG = {
         const container = gateOpen ? gateModal.querySelector('.modal-card')
           : lightboxOpen ? lightbox.querySelector('.lightbox-inner')
           : resourcesOpen ? resourcesModal.querySelector('.modal-card')
+          : guideOpen ? dshgoGuideModal.querySelector('.modal-card')
           : resetModal.querySelector('.modal-card');
         if (!container) return;
         const focusables = Array.prototype.slice.call(
@@ -5980,7 +6240,26 @@ const SITE_CONFIG = {
   /* ============================================================
    * 9. 启动
    * ============================================================ */
+  function suppressPreviewWatermark() {
+    const hosts = document.querySelectorAll('[data-miaoda-overlay]');
+    Array.prototype.forEach.call(hosts, function (host) {
+      const root = host && host.shadowRoot;
+      if (!root || root.__gptGuideWatermarkHidden) return;
+      root.__gptGuideWatermarkHidden = true;
+      const style = document.createElement('style');
+      style.textContent = '.ccm-header-watermark{display:none !important;}';
+      root.appendChild(style);
+      const wm = root.querySelector('.ccm-header-watermark');
+      if (wm) wm.style.display = 'none';
+    });
+  }
+
   function init() {
+    suppressPreviewWatermark();
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(suppressPreviewWatermark).observe(document.documentElement, { childList: true });
+    }
+    window.setTimeout(suppressPreviewWatermark, 500);
     storageAvailable = detectStorage();
     if (storageAvailable) {
       progressState = normalizeState(readJson(STORAGE_KEYS.progress, null));
