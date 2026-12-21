@@ -2172,6 +2172,8 @@ body { font-size: 15px; }
 }
 .route-tool-btn .ico { width: 14px; height: 14px; }
 .route-tool-btn:hover { background: #ffe4f0; border-color: rgba(176, 74, 118, .42); }
+.route-tool-btn--blue { border-color: rgba(79, 95, 240, .26); background: #eef2ff; color: #3948c8; }
+.route-tool-btn--blue:hover { background: #e2e8ff; border-color: rgba(79, 95, 240, .44); }
 .modal-card--guide { width: min(100%, 640px); }
 .guide-body { display: grid; gap: 10px; }
 .guide-step {
@@ -4065,6 +4067,502 @@ const SITE_CONFIG = {
         }
       ],
       "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
+    },
+    {
+      "id": "pc-codex-x86",
+      "name": "电脑 Windows 32 位安装教程",
+      "icon": "desktop",
+      "desc": "专给 32 位 Windows：代理用 Clash Verge 2.1.2 x86；ChatGPT 桌面版和 CC Switch 官方仅 64 位，本路线改用 ChatGPT 网页版并跳过 CC Switch。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。",
+          "32 位说明：ChatGPT 桌面版和 CC Switch 官方只提供 64 位，本路线改用 ChatGPT 网页版；代理 Clash Verge 使用官方最后支持 32 位的 2.1.2 x86 安装包。"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "title": "下载 Clash Verge x86 安装包（32 位）",
+          "time": "约 5 分钟",
+          "goal": "拿到 Windows 32 位安装包 Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe（v2.1.2 是官方最后支持 32 位的版本，下面三种下载方式任选一种）。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
+            ],
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已下载 Windows 32 位安装包 Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe，文件完整、能正常打开。"
+            },
+            {
+              "id": "b",
+              "text": "已确认电脑是 Windows 32 位系统（设置 → 系统 → 关于 → 系统类型显示「32 位操作系统」）。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "hideImages": true,
+          "warning": "",
+          "tip": "国内直连 GitHub 慢；换源失效就换另一条；32 位系统只能装 x86 版本。",
+          "verify": "本地已经拿到 Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe（或官方 v2.1.2 的 x86 安装包）。",
+          "methods": {
+            "title": "下载方式",
+            "note": "任选一个能用的渠道下载；32 位系统必须用 x86 安装包，不要下 x64。",
+            "items": [
+              {
+                "badge": "推荐 · 国内加速",
+                "tone": "green",
+                "title": "换源直链（优先试）",
+                "desc": "点下面任意一条直链，直接下载 2.1.2 Windows 32 位（x86）安装包。",
+                "bullets": [
+                  "镜像失效就换下一条；确认文件名是 Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe。",
+                  "这个安装包内置 WebView2，32 位系统不用另装运行库。"
+                ],
+                "links": [
+                  {
+                    "name": "换源直链 ①（gh.dpik.top）",
+                    "url": "https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.1.2/Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe",
+                    "purpose": "国内加速直链；失效就换下一条。"
+                  },
+                  {
+                    "name": "换源直链 ②（gh-proxy.com）",
+                    "url": "https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.1.2/Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe",
+                    "purpose": "备用加速直链。"
+                  }
+                ]
+              },
+              {
+                "badge": "官方",
+                "tone": "sky",
+                "title": "GitHub 官方 Releases（v2.1.2）",
+                "desc": "官方发布页，找名字带 x86 的安装包；没开代理会很慢。",
+                "links": [
+                  {
+                    "name": "官方 Releases（v2.1.2）",
+                    "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.1.2",
+                    "purpose": "找到 Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe 下载。"
+                  },
+                  {
+                    "name": "官方直链（x86 安装包）",
+                    "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.1.2/Clash.Verge_2.1.2_x86_fixed_webview2-setup.exe",
+                    "purpose": "官方下载直链；国内没代理可能很慢。"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "title": "安装并导入订阅链接",
+          "time": "约 3 分钟",
+          "goal": "装好 Clash Verge，把临时免费订阅导入进去。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已安装并打开 Clash Verge。"
+            },
+            {
+              "id": "b",
+              "text": "已在「订阅」页粘贴订阅链接并点「导入」。"
+            },
+            {
+              "id": "c",
+              "text": "订阅页出现机场卡片，能看到流量和更新时间。"
+            }
+          ],
+          "links": [
+            {
+              "name": "临时免费订阅链接",
+              "url": "https://sub.universalnetwork.online/s/48a2ad2eaf02916e528e16438ed50678",
+              "purpose": "复制后粘贴到 Clash Verge「订阅」页导入。",
+              "copyOnly": true,
+              "copyLabel": "复制订阅链接"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/clash-subscribe.png",
+              "caption": "Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。",
+              "width": 1181,
+              "height": 907,
+              "annotations": [
+                {
+                  "box": [
+                    0.0152,
+                    0.2944,
+                    0.2049,
+                    0.3605
+                  ],
+                  "text": "① 点「订阅」",
+                  "at": [
+                    0.17,
+                    0.42
+                  ]
+                },
+                {
+                  "box": [
+                    0.2269,
+                    0.1345,
+                    0.834,
+                    0.1797
+                  ],
+                  "text": "② 粘贴订阅链接",
+                  "at": [
+                    0.42,
+                    0.225
+                  ]
+                },
+                {
+                  "box": [
+                    0.8433,
+                    0.1367,
+                    0.9111,
+                    0.1786
+                  ],
+                  "text": "③ 点「导入」",
+                  "at": [
+                    0.82,
+                    0.235
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "临时订阅是免费共享的，[[red:随时可能失效或限速]]；想更稳定可在第 4 步注册自己的机场（可选）。",
+          "tip": "粘贴时不要带空格或换行；没出现卡片就重新复制完整链接再导入。",
+          "verify": "「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。",
+          "instructions": [],
+          "linksTitle": "订阅链接（只复制，不打开）"
+        },
+        {
+          "id": "s3",
+          "title": "开启系统代理并测试节点",
+          "time": "约 2 分钟",
+          "goal": "刷新节点延迟、开启系统代理，并确认代理真的生效。",
+          "hideLinks": false,
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已刷新节点延迟，能看到延迟数值（不是全部超时）。"
+            },
+            {
+              "id": "b",
+              "text": "「网络设置」是「系统代理」，左下「系统代理」开关已变蓝。"
+            },
+            {
+              "id": "c",
+              "text": "已打开 ChatGPT 网页版，页面能正常加载（说明代理已生效）。"
+            }
+          ],
+          "links": [
+            {
+              "name": "ChatGPT 网页版（测试代理）",
+              "url": "https://chatgpt.com/",
+              "purpose": "点「打开」能进入 ChatGPT 页面，就说明🪜已挂上。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/clash-home-proxy.png",
+              "caption": "Clash Verge「首页」：右上延迟测试＝刷新节点；左下系统代理开关＝开 / 关代理。",
+              "width": 916,
+              "height": 902,
+              "annotations": [
+                {
+                  "box": [
+                    0.746,
+                    0.142,
+                    0.812,
+                    0.204
+                  ],
+                  "text": "点这里测延迟",
+                  "at": [
+                    0.63,
+                    0.085
+                  ]
+                },
+                {
+                  "box": [
+                    0.0338,
+                    0.684,
+                    0.2434,
+                    0.7439
+                  ],
+                  "text": "选「系统代理」",
+                  "at": [
+                    0.27,
+                    0.635
+                  ]
+                },
+                {
+                  "box": [
+                    0.368,
+                    0.82,
+                    0.44,
+                    0.869
+                  ],
+                  "text": "打开开关",
+                  "at": [
+                    0.53,
+                    0.925
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。",
+          "tip": "延迟全超时就换节点或更新订阅；不用代理时记得关掉「系统代理」开关。",
+          "verify": "「系统代理」开关是打开状态（蓝色），并且延迟测试能看到节点延迟数值。",
+          "instructions": [],
+          "linksTitle": "测试代理"
+        },
+        {
+          "id": "s4",
+          "title": "注册自己的机场（可选）",
+          "time": "约 10 分钟（可选）",
+          "goal": "临时免费订阅可以继续用；想更稳定再注册自己的机场（1 元试用是可选，不强迫）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "（可选）已注册机场并选好套餐（1 元试用不强制）。"
+            },
+            {
+              "id": "b",
+              "text": "已把自己的订阅链接导入 Clash Verge；「订阅」页有多个卡片时，点自己的卡片切换即可。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/ninjacloud-plan-popup.png",
+              "caption": "图 1：机场网站示例——左侧「购买套餐」选 1 元试用 → 左侧「用户中心」→ 中间下方「订阅」→ 弹窗里点「复制链接 / 导入 Clash」。",
+              "width": 1263,
+              "height": 917,
+              "annotations": [
+                {
+                  "box": [
+                    0.012,
+                    0.138,
+                    0.195,
+                    0.192
+                  ],
+                  "text": "① 点「用户中心」",
+                  "at": [
+                    0.29,
+                    0.165
+                  ]
+                },
+                {
+                  "box": [
+                    0.012,
+                    0.312,
+                    0.195,
+                    0.365
+                  ],
+                  "text": "② 点「购买套餐」",
+                  "at": [
+                    0.28,
+                    0.338
+                  ]
+                },
+                {
+                  "box": [
+                    0.325,
+                    0.612,
+                    0.475,
+                    0.678
+                  ],
+                  "text": "③ 点「订阅」",
+                  "at": [
+                    0.4,
+                    0.565
+                  ]
+                },
+                {
+                  "box": [
+                    0.62,
+                    0.395,
+                    0.905,
+                    0.645
+                  ],
+                  "text": "复制链接 / 导入",
+                  "at": [
+                    0.72,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "",
+          "tip": "不注册也能继续用临时免费订阅；导入自己的订阅后，在「订阅」页点卡片切换即可。",
+          "verify": "已经拿到自己的订阅链接，并且 Clash Verge 的「订阅」页出现自己的机场卡片。",
+          "instructions": [
+            "想注册再点下面任一机场链接；打不开就换备用机场。",
+            "选套餐（1 元试用可选）→ 用户中心 → 订阅 → 复制链接或导入 Clash。",
+            "回 Clash Verge「订阅」页导入；有多个卡片时点自己的卡片切换。"
+          ],
+          "methods": {
+            "title": "注册方式（可选）",
+            "note": "不注册也可以用临时订阅；想更稳定再任选一家，步骤相同。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云",
+                "desc": "步骤见配图；打不开就用备用机场。",
+                "links": [
+                  {
+                    "name": "忍者云",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "注册链接；打开前先确认系统代理已开启。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场",
+                "desc": "步骤完全相同。",
+                "links": [
+                  {
+                    "name": "备用机场",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "打不开忍者云时用这个。"
+                  }
+                ]
+              }
+            ]
+          },
+          "optional": {
+            "buttonLabel": "先不注册，跳过这一步",
+            "note": "不注册也能继续用临时免费订阅；想更稳定再回来注册。",
+            "confirmTitle": "跳过注册机场？",
+            "confirmDesc": "将把这一步标记为已跳过，直接进入下一步；之后仍可回来查看。",
+            "confirmButton": "确认跳过"
+          }
+        },
+        {
+          "id": "s5",
+          "title": "使用 ChatGPT 网页版并登录（32 位）",
+          "time": "约 8 分钟",
+          "goal": "Windows 32 位没有官方 ChatGPT 桌面安装包，改用浏览器打开 ChatGPT 网页版，登录方式与路线 A 相同（无需安装桌面端）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已用浏览器打开 ChatGPT 网页版，并保持系统代理开启。"
+            },
+            {
+              "id": "b",
+              "text": "已选一种账号登录方式登录成功。"
+            }
+          ],
+          "links": [
+            {
+              "name": "ChatGPT 网页版（官方）",
+              "url": "https://chatgpt.com/",
+              "purpose": "32 位系统直接用浏览器打开，无需安装桌面版。"
+            }
+          ],
+          "images": [],
+          "tip": "32 位系统不要下载 ChatGPT 桌面版（官方只有 x64 / ARM64）；网页版同样登录使用。API 密钥登录和 CC Switch 仅在 64 位路线提供。",
+          "verify": "浏览器已打开 ChatGPT 网页版并能正常登录使用；32 位系统跳过桌面端和 CC Switch。",
+          "instructions": [
+            "点上方「ChatGPT 网页版（官方）」用浏览器打开。",
+            "按路线 1 / 2 任选一种账号方式登录。",
+            "保持系统代理开启即可使用。"
+          ],
+          "methods": {
+            "title": "登录方式",
+            "note": "",
+            "items": [
+              {
+                "badge": "路线 1",
+                "tone": "sky",
+                "title": "海外手机号 + 自己的账号登录",
+                "desc": "有海外手机号可验证自己账号时选这个。",
+                "bullets": [
+                  "登录后仍需要[[orange:海外卡充值]]；下面网站可以对比代充价格。"
+                ],
+                "links": [
+                  {
+                    "name": "PriceAI：ChatGPT Plus 代充价格对比",
+                    "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+                    "purpose": "对比代充价格；第三方平台自辨风险。"
+                  }
+                ],
+                "disclaimer": ""
+              },
+              {
+                "badge": "路线 2",
+                "tone": "pink",
+                "title": "Telegram 买成品 Plus 账号",
+                "desc": "在 Telegram 搜索「[[pink:gpt成品plus]]」，自己辨别真假后购买。",
+                "bullets": [],
+                "links": [],
+                "disclaimer": ""
+              }
+            ]
+          },
+          "warning": "第三方代充、成品号交易和中转站均与本教程无关，请自行判断风险。",
+          "linksTitle": "官方入口",
+          "hideImages": true
+        },
+        {
+          "id": "s6",
+          "title": "配置 CC Switch（32 位系统直接跳过）",
+          "time": "无需操作",
+          "goal": "CC Switch 官方 Windows 版只支持 64 位；32 位系统用 ChatGPT 网页版账号登录即可，不需要配置 CC Switch。",
+          "optional": {
+            "buttonLabel": "32 位系统，直接跳过这一步",
+            "note": "CC Switch 官方只提供 64 位安装包，32 位系统无法安装；网页版账号登录无需配置。",
+            "confirmTitle": "跳过 CC Switch 配置？",
+            "confirmDesc": "将把这一步标记为已跳过，并直接完成本路线。以后换 64 位电脑可在路线 A 配置。",
+            "confirmButton": "确认跳过"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已确认当前是 32 位 Windows（CC Switch 官方只有 64 位安装包）。"
+            },
+            {
+              "id": "b",
+              "text": "已点击「32 位系统，直接跳过这一步」完成本路线。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "warning": "",
+          "tip": "CC Switch 官方 Windows 版仅支持 64 位（Windows 10 x64 及以上）；32 位系统直接跳过本步。",
+          "verify": "已跳过这一步（32 位系统正常情况）。",
+          "instructions": [
+            "32 位系统不用安装 CC Switch。",
+            "点下方「32 位系统，直接跳过这一步」完成本路线。"
+          ],
+          "linksTitle": "",
+          "hideLinks": true,
+          "hideImages": true
+        }
+      ],
+      "hidden": true
     }
   ],
   "dshgoPurge": {
@@ -4819,14 +5317,17 @@ const SITE_CONFIG = {
 
   function renderHomeHtml() {
     const tracks = getTracks();
+    const visibleTracks = tracks.map(function (track, index) {
+      return { track: track, index: index };
+    }).filter(function (item) { return item.track.hidden !== true; });
     let cardsHtml = '';
 
     if (!tracks.length) {
       cardsHtml = '<div class="card empty-card">' + pendingBadge() +
         '<p>还没有配置路线。请在 index.html 的 SITE_CONFIG.tracks 中添加路线与步骤。</p></div>';
     } else {
-      cardsHtml = '<div class="route-grid">' + tracks.map(function (track, index) {
-        return renderRouteCardHtml(track, index);
+      cardsHtml = '<div class="route-grid">' + visibleTracks.map(function (item) {
+        return renderRouteCardHtml(item.track, item.index);
       }).join('') + '</div>';
     }
 
@@ -4902,6 +5403,11 @@ const SITE_CONFIG = {
         '<span class="route-letter"><span>路线 ' + trackLetter(index) + '</span></span>' +
         (pending ? pendingBadge() : '') +
         (track.id === 'phone-dshgo' ? '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO 破甲')) + '</span></button>' : '') +
+        (track.id === 'pc-codex' ? (function () {
+          const x86Index = getTracks().findIndex(function (t) { return t.id === 'pc-codex-x86'; });
+          if (x86Index < 0) return '';
+          return '<button type="button" class="route-tool-btn route-tool-btn--blue" data-action="select-track" data-track-index="' + x86Index + '" data-focus-key="pc-x86-btn">' + svgIcon('desktop') + '<span>Windows 32位</span></button>';
+        })() : '') +
       '</div>' +
       '<h2 id="routeTitle' + index + '">' + richText(track.name, '路线 ' + trackLetter(index) + ' 名称') + '</h2>' +
       '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
