@@ -2139,6 +2139,16 @@ body { font-size: 15px; }
 .resources-modal-head h2 { font-size: 17px; }
 .resource-name { font-size: 13.4px; }
 .resource-purpose { font-size: 12.2px; }
+
+/* 第 12 节：首页 hero 卡片缩小精简 + 批注细圈 */
+.hero { padding: 15px 18px 14px; gap: 12px; margin-bottom: 14px; }
+.hero-title { margin: 0 0 5px; font-size: clamp(1.42rem, 4.1vw, 1.78rem); line-height: 1.24; }
+.hero-sub { margin: 0; font-size: 13px; line-height: 1.62; }
+.hero-art { width: 102px; }
+@media (min-width: 640px) { .hero { padding: 18px 24px 17px; } }
+@media (min-width: 700px) { .hero { padding: 19px 26px 18px; } }
+.anno-ring { border-width: 1.2px; }
+.lightbox-stage .anno-ring { border-width: 1.5px; }
 </style>
 </head>
 <body>
@@ -2146,6 +2156,8 @@ body { font-size: 15px; }
   <template id="assetManifest" aria-hidden="true">
     <img src="assets/ccswitch-add-provider.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/ccswitch-codex.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/ccswitch-model-settings.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/ccswitch-select-models.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/chatgpt-language-zh.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/chatgpt-login-api.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/clash-home-proxy.png" alt="" width="1" height="1" loading="lazy">
@@ -2451,7 +2463,7 @@ body { font-size: 15px; }
  * ============================================================ */
 const SITE_CONFIG = {
   "title": "分步安装引导",
-  "subtitle": "电脑装 ChatGPT（Codex），还是手机装 DSH GO？选一条路线，跟着小步逐个打勾。",
+  "subtitle": "选一条路线，跟着小步逐个打勾。",
   "backgroundImage": "assets/bg-dsh.jpg",
   "contact": {
     "wechat": "_gptinstall",
@@ -3145,7 +3157,7 @@ const SITE_CONFIG = {
           "id": "s6",
           "title": "配置 CC Switch（仅 API 登录需要）",
           "time": "约 8 分钟",
-          "goal": "用 CC Switch 把中转站的 API Key 接进 Codex。路线 1 / 2 登录的直接跳过这一步。",
+          "goal": "用 CC Switch 把中转站的 API Key 接进 Codex，选好模型和思考等级。路线 1 / 2 登录的直接跳过这一步。",
           "optional": {
             "buttonLabel": "我用了路线 1 / 2，跳过这一步",
             "note": "用海外手机号或成品号登录成功后，电脑端 ChatGPT 已经配置好，不需要再配 CC Switch。",
@@ -3160,11 +3172,11 @@ const SITE_CONFIG = {
             },
             {
               "id": "b",
-              "text": "已在 CC Switch 的 Codex 页添加供应商：API Key 和对应 API 请求地址都填对了。"
+              "text": "已在 CC Switch 的 Codex 页添加供应商：API Key、对应地址、模型列表都配好了。"
             },
             {
               "id": "c",
-              "text": "供应商显示「使用中」，已完全退出并重启 ChatGPT / Codex。"
+              "text": "供应商显示「使用中」且已按图开启思考等级；保存后已完全退出并重启 ChatGPT / Codex。"
             }
           ],
           "links": [
@@ -3294,15 +3306,109 @@ const SITE_CONFIG = {
                   ]
                 }
               ]
+            },
+            {
+              "src": "assets/ccswitch-model-settings.png",
+              "caption": "编辑供应商：点「选择模型」获取列表，按需开启思考等级，保存后重启 Codex。",
+              "width": 1372,
+              "height": 808,
+              "annotations": [
+                {
+                  "box": [
+                    0.799,
+                    0.56,
+                    0.884,
+                    0.601
+                  ],
+                  "text": "① 点「选择模型」",
+                  "at": [
+                    0.7,
+                    0.53
+                  ]
+                },
+                {
+                  "box": [
+                    0.746,
+                    0.693,
+                    0.938,
+                    0.807
+                  ],
+                  "text": "② 开思考等级",
+                  "at": [
+                    0.75,
+                    0.667
+                  ]
+                },
+                {
+                  "box": [
+                    0.93,
+                    0.935,
+                    0.982,
+                    0.978
+                  ],
+                  "text": "③ 保存并重启 Codex",
+                  "at": [
+                    0.66,
+                    0.835
+                  ]
+                }
+              ]
+            },
+            {
+              "src": "assets/ccswitch-select-models.png",
+              "caption": "选择模型弹窗：刷新获取模型列表，勾选要用的模型后应用。",
+              "width": 696,
+              "height": 652,
+              "annotations": [
+                {
+                  "box": [
+                    0.915,
+                    0.045,
+                    0.972,
+                    0.105
+                  ],
+                  "text": "刷新获取模型列表",
+                  "at": [
+                    0.74,
+                    0.135
+                  ]
+                },
+                {
+                  "box": [
+                    0.06,
+                    0.305,
+                    0.47,
+                    0.44
+                  ],
+                  "text": "勾选要用的模型",
+                  "at": [
+                    0.32,
+                    0.49
+                  ]
+                },
+                {
+                  "box": [
+                    0.865,
+                    0.905,
+                    0.965,
+                    0.972
+                  ],
+                  "text": "点「应用」",
+                  "at": [
+                    0.8,
+                    0.85
+                  ]
+                }
+              ]
             }
           ],
           "warning": "[[red:API Key 千万不要泄露给别人]]；忘了可以回中转站重新创建。",
-          "tip": "名称等随便填，只有 API Key 和 API 请求地址要填对；[[red:每次改完配置都要完全退出并重启 GPT]] 才生效。",
-          "verify": "CC Switch 的 Codex 页面能看到刚添加的供应商并显示「使用中」，[[red:重启 GPT]] 后能正常使用；或者你用了路线 1 / 2 已完成并跳过本步。",
+          "tip": "[[red:每次换 API 或编辑配置后，都要完全退出并重启 Codex 才生效]]。",
+          "verify": "CC Switch 的 Codex 页面能看到刚添加的供应商并显示「使用中」，模型列表已勾选、思考等级已设置，[[red:重启 GPT]] 后能正常使用；或者你用了路线 1 / 2 已完成并跳过本步。",
           "instructions": [
             "按配图在 CC Switch 左侧选「Codex」→ 右上「添加供应商」。",
             "顶部选「自定义配置」；名称随意，填入 API Key 和对应 API 请求地址。",
-            "点「添加」，看到「使用中」后完全退出并重启 GPT。"
+            "保存后看到「使用中」，完全退出并重启 GPT。"
           ],
           "methods": {
             "title": "API 请求地址（Key 是哪家就复制哪家）",
@@ -4499,13 +4605,8 @@ const SITE_CONFIG = {
     return '<section class="view home-view" aria-labelledby="viewHeading">' +
       '<div class="hero card">' +
         '<div class="hero-copy">' +
-          '<span class="eyebrow">' + svgIcon('sparkle') + '<span>二选一 · 分步引导</span></span>' +
           '<h1 class="hero-title" id="viewHeading" tabindex="-1">' + richText(SITE_CONFIG.title, '这里填写页面标题') + '</h1>' +
           '<p class="hero-sub">' + multiline(SITE_CONFIG.subtitle, '这里填写一句说明：选一条路线，按步骤完成。') + '</p>' +
-          '<div class="hero-trust">' +
-            '<span class="trust-chip">' + svgIcon('verify') + '<span>逐项确认才能进入下一步</span></span>' +
-            '<span class="trust-chip">' + svgIcon('shield') + '<span>进度只存在本机</span></span>' +
-          '</div>' +
         '</div>' +
         '<div class="hero-art" aria-hidden="true">' +
           '<svg viewBox="0 0 220 190" fill="none" focusable="false">' +
