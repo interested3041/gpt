@@ -2172,6 +2172,40 @@ body { font-size: 15px; }
 }
 .route-tool-btn .ico { width: 14px; height: 14px; }
 .route-tool-btn:hover { background: #ffe4f0; border-color: rgba(176, 74, 118, .42); }
+.route-top-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.route-top-actions .route-limit-note { margin-left: 0; }
+.route-platform-btn,
+.route-mac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(79, 95, 240, .28);
+  background: #eef1ff;
+  color: #3f4bd8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.route-platform-btn:hover { background: #e1e6ff; border-color: rgba(79, 95, 240, .46); }
+.route-mac-btn { border-color: rgba(15, 118, 110, .32); background: #ecfdf8; color: #0f766e; }
+.route-mac-btn:hover { background: #d9f8ef; border-color: rgba(15, 118, 110, .5); }
+.route-limit-line { display: flex; margin: -6px 0 14px; }
+.route-limit-line .route-limit-note { margin-left: 0; }
 .route-limit-note {
   margin-left: auto;
   display: inline-flex;
@@ -2282,6 +2316,10 @@ body { font-size: 15px; }
     <img src="assets/ccswitch-codex.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/ccswitch-model-settings.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/ccswitch-select-models.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/mac-ccswitch-add-provider.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/mac-ccswitch-codex.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/mac-ccswitch-model-settings.png" alt="" width="1" height="1" loading="lazy">
+    <img src="assets/mac-ccswitch-select-models.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/dshgo-purge-guide.jpg" alt="" width="1" height="1" loading="lazy">
     <img src="assets/chatgpt-language-zh.png" alt="" width="1" height="1" loading="lazy">
     <img src="assets/chatgpt-login-api.png" alt="" width="1" height="1" loading="lazy">
@@ -2621,7 +2659,7 @@ const SITE_CONFIG = {
       "id": "pc-codex",
       "name": "电脑 ChatGPT（Codex）安装教程",
       "icon": "desktop",
-      "desc": "先装 Clash Verge 打通代理，安装 ChatGPT（Codex），再用 CC Switch 配好 API 登录；机场注册可选。",
+      "desc": "Windows 电脑专用：先装 Clash Verge 打通代理，安装 ChatGPT（Codex），再用 CC Switch 配好 API 登录；机场注册可选。",
       "notice": {
         "title": "使用前必读（很重要）",
         "items": [
@@ -2633,9 +2671,9 @@ const SITE_CONFIG = {
       "steps": [
         {
           "id": "s1",
-          "title": "下载 Clash Verge 安装包",
+          "title": "确认 64 位 Windows 并下载 Clash Verge 安装包",
           "time": "约 5 分钟",
-          "goal": "拿到 Windows 版安装包 Clash.Verge_2.6.0_x64-setup.exe（下面三种下载方式任选一种）。",
+          "goal": "先确认电脑是 64 位 Windows 系统，再拿到 Windows 版安装包 Clash.Verge_2.6.0_x64-setup.exe（下面三种下载方式任选一种）。",
           "gate": {
             "title": "开始前请先阅读使用须知",
             "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
@@ -4079,6 +4117,627 @@ const SITE_CONFIG = {
         }
       ],
       "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
+    },
+    {
+      "id": "mac-codex",
+      "hiddenOnHome": true,
+      "name": "Mac ChatGPT（Codex）安装教程",
+      "icon": "mac",
+      "desc": "macOS 电脑专用：先装 Clash Verge 打通代理，安装 ChatGPT（Codex），再用 CC Switch 配好 API 登录和模型列表；机场注册可选。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。"
+        ]
+      },
+      "steps": [
+        {
+          "id": "m1",
+          "title": "下载 Clash Verge 安装包（macOS）",
+          "time": "约 5 分钟",
+          "goal": "先确认 Mac 芯片类型，再下载对应的 macOS 版 Clash Verge 2.6.0 安装包（.dmg）。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
+            ],
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已确认芯片：点屏幕左上角苹果菜单 →「关于本机」；显示「芯片」为 Apple M 系列就选 aarch64，显示「处理器」为 Intel 就选 x64。"
+            },
+            {
+              "id": "b",
+              "text": "已下载对应芯片的安装包：Apple 芯片是 Clash.Verge_2.6.0_aarch64.dmg，Intel 是 Clash.Verge_2.6.0_x64.dmg。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "hideImages": true,
+          "warning": "",
+          "tip": "国内直连 GitHub 慢；优先点换源直链。Apple 芯片和 Intel 的包别选错，选错了会打不开。",
+          "verify": "本地已经拿到与芯片对应的 Clash.Verge_2.6.0_aarch64.dmg（Apple 芯片）或 Clash.Verge_2.6.0_x64.dmg（Intel Mac）。",
+          "methods": {
+            "title": "下载方式",
+            "note": "按「关于本机」里显示的芯片二选一；任选一个能用的渠道下载。",
+            "items": [
+              {
+                "badge": "推荐 · Apple 芯片",
+                "tone": "green",
+                "title": "Apple Silicon 直链（M 系列芯片）",
+                "desc": "适用于 Apple M 系列芯片的 Mac，点下面任意一条直链下载 aarch64.dmg。",
+                "bullets": [
+                  "失效就换下一条；确认文件名以 aarch64.dmg 结尾。"
+                ],
+                "links": [
+                  {
+                    "name": "换源直链 ①（Apple 芯片）",
+                    "url": "https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg",
+                    "purpose": "国内加速直链；Apple Silicon 专用。"
+                  },
+                  {
+                    "name": "换源直链 ②（Apple 芯片）",
+                    "url": "https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg",
+                    "purpose": "备用加速直链；Apple Silicon 专用。"
+                  }
+                ]
+              },
+              {
+                "badge": "Intel 芯片",
+                "tone": "orange",
+                "title": "Intel Mac 直链",
+                "desc": "适用于 Intel 处理器的 Mac，点下面任意一条直链下载 x64.dmg。",
+                "bullets": [
+                  "确认「关于本机」显示处理器为 Intel；文件名以 x64.dmg 结尾。"
+                ],
+                "links": [
+                  {
+                    "name": "换源直链 ①（Intel）",
+                    "url": "https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg",
+                    "purpose": "国内加速直链；Intel Mac 专用。"
+                  },
+                  {
+                    "name": "换源直链 ②（Intel）",
+                    "url": "https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg",
+                    "purpose": "备用加速直链；Intel Mac 专用。"
+                  }
+                ]
+              },
+              {
+                "badge": "官方",
+                "tone": "sky",
+                "title": "GitHub 官方 Releases（可能很慢）",
+                "desc": "官方发布页，版本最全；没开代理会很慢。",
+                "links": [
+                  {
+                    "name": "官方 Releases（GitHub）",
+                    "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+                    "purpose": "官方版本最全，下载时认准 aarch64.dmg 或 x64.dmg。"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "m2",
+          "title": "安装 Clash Verge 并导入订阅链接",
+          "time": "约 3 分钟",
+          "goal": "把 Clash Verge 拖进「应用程序」，打开后导入临时免费订阅。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已双击 .dmg，把 Clash Verge 拖进「应用程序」并首次打开（若提示无法验证开发者，到 系统设置 → 隐私与安全性 → 仍要打开）。"
+            },
+            {
+              "id": "b",
+              "text": "已在 Clash Verge「订阅」页粘贴订阅链接并点「导入」。"
+            },
+            {
+              "id": "c",
+              "text": "订阅页出现机场卡片，能看到流量和更新时间。"
+            }
+          ],
+          "links": [
+            {
+              "name": "临时免费订阅链接",
+              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
+              "purpose": "复制后粘贴到 Clash Verge「订阅」页导入。",
+              "copyOnly": true,
+              "copyLabel": "复制订阅链接"
+            }
+          ],
+          "images": [],
+          "hideImages": true,
+          "warning": "临时订阅是免费共享的，[[red:随时可能失效或限速]]；想更稳定可在第 4 步注册自己的机场（可选）。",
+          "tip": "粘贴时不要带空格或换行；没出现卡片就重新复制完整链接再导入。官方安装包已签名/公证，不用自己弄证书。",
+          "verify": "「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。",
+          "instructions": [],
+          "linksTitle": "订阅链接（只复制，不打开）"
+        },
+        {
+          "id": "m3",
+          "title": "开启系统代理并测试节点",
+          "time": "约 2 分钟",
+          "goal": "刷新节点延迟，在 Mac 上开启系统代理，并确认代理真的生效。",
+          "hideLinks": false,
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已刷新节点延迟，能看到延迟数值（不是全部超时）。"
+            },
+            {
+              "id": "b",
+              "text": "「网络设置」是「系统代理」，左下「系统代理」开关已变蓝；首次开启若要求输入密码，输入 Mac 登录密码授权即可。"
+            },
+            {
+              "id": "c",
+              "text": "已打开 ChatGPT 网页版，页面能正常加载（说明代理已生效）。"
+            }
+          ],
+          "links": [
+            {
+              "name": "ChatGPT 网页版（测试代理）",
+              "url": "https://chatgpt.com/",
+              "purpose": "点「打开」能进入 ChatGPT 页面，就说明🪜已挂上。"
+            }
+          ],
+          "images": [],
+          "hideImages": true,
+          "warning": "[[red:禁止在校园网下使用，会被学校通报]]；需要时用手机热点。",
+          "tip": "延迟全超时就换节点或更新订阅；不用代理时记得关掉「系统代理」开关。",
+          "verify": "「系统代理」开关是打开状态（蓝色），并且延迟测试能看到节点延迟数值。",
+          "instructions": [],
+          "linksTitle": "测试代理"
+        },
+        {
+          "id": "m4",
+          "title": "注册自己的机场（可选）",
+          "time": "约 10 分钟（可选）",
+          "goal": "临时免费订阅可以继续用；想更稳定再注册自己的机场（1 元试用是可选，不强迫）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "（可选）已注册机场并选好套餐（1 元试用不强制）。"
+            },
+            {
+              "id": "b",
+              "text": "已把自己的订阅链接导入 Mac 上的 Clash Verge；「订阅」页有多个卡片时，点自己的卡片切换即可。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "warning": "",
+          "tip": "不注册也能继续用临时免费订阅；导入自己的订阅后，在「订阅」页点卡片切换即可。",
+          "verify": "已经拿到自己的订阅链接，并且 Mac 上 Clash Verge 的「订阅」页出现自己的机场卡片。",
+          "instructions": [
+            "想注册再点下面任一机场链接；打不开就换备用机场。",
+            "选套餐（1 元试用可选）→ 用户中心 → 订阅 → 复制链接或导入 Clash。",
+            "回 Clash Verge「订阅」页导入；有多个卡片时点自己的卡片切换。"
+          ],
+          "methods": {
+            "title": "注册方式（可选）",
+            "note": "不注册也可以用临时订阅；想更稳定再任选一家，步骤相同。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云",
+                "desc": "步骤见配图；打不开就用备用机场。",
+                "links": [
+                  {
+                    "name": "忍者云",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "注册链接；打开前先确认系统代理已开启。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场",
+                "desc": "步骤完全相同。",
+                "links": [
+                  {
+                    "name": "备用机场",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "打不开忍者云时用这个。"
+                  }
+                ]
+              }
+            ]
+          },
+          "optional": {
+            "buttonLabel": "先不注册，跳过这一步",
+            "note": "不注册也能继续用临时免费订阅；想更稳定再回来注册。",
+            "confirmTitle": "跳过注册机场？",
+            "confirmDesc": "将把这一步标记为已跳过，直接进入下一步；之后仍可回来查看。",
+            "confirmButton": "确认跳过"
+          },
+          "hideImages": true
+        },
+        {
+          "id": "m5",
+          "title": "下载安装 ChatGPT（Codex）并登录",
+          "time": "约 10 分钟",
+          "goal": "代理通了以后，从官网下载 macOS 版 ChatGPT（内置 Codex），三种登录方式选一种完成。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已从官网下载 macOS 版 ChatGPT（内置 Codex），把 App 拖进「应用程序」并保持系统代理开启。"
+            },
+            {
+              "id": "b",
+              "text": "已选一种登录方式登录成功；API 登录的已保存好 Key。"
+            }
+          ],
+          "links": [
+            {
+              "name": "ChatGPT 官方下载（macOS）",
+              "url": "https://chatgpt.com/zh-Hans-CN/download/",
+              "purpose": "官网会自动识别 macOS 并提供 .dmg 下载。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/llmrouter-keys.png",
+              "caption": "图 2：LLMRouter「API 密钥」页：充值后点左侧「API 密钥」，再点右上角绿色「创建密钥」。",
+              "width": 1871,
+              "height": 747,
+              "annotations": [
+                {
+                  "box": [
+                    0.008,
+                    0.205,
+                    0.162,
+                    0.285
+                  ],
+                  "text": "点「API 密钥」",
+                  "at": [
+                    0.2,
+                    0.345
+                  ]
+                },
+                {
+                  "box": [
+                    0.905,
+                    0.165,
+                    0.992,
+                    0.255
+                  ],
+                  "text": "点「创建密钥」",
+                  "at": [
+                    0.8,
+                    0.31
+                  ]
+                }
+              ]
+            },
+            {
+              "src": "assets/llmrouter-create-key.png",
+              "caption": "图 3：创建密钥弹窗：选 OpenAI 分组，推荐「GPT-5xPro【首选】」，选好后点右下角「创建」。",
+              "width": 677,
+              "height": 851,
+              "annotations": [
+                {
+                  "box": [
+                    0.09,
+                    0.09,
+                    0.94,
+                    0.475
+                  ],
+                  "text": "OpenAI → GPT-5xPro",
+                  "at": [
+                    0.5,
+                    0.555
+                  ]
+                },
+                {
+                  "box": [
+                    0.82,
+                    0.9,
+                    0.965,
+                    0.968
+                  ],
+                  "text": "点「创建」",
+                  "at": [
+                    0.76,
+                    0.845
+                  ]
+                }
+              ]
+            },
+            {
+              "src": "assets/packycode-models.png",
+              "caption": "图 4：每家都有类似的「模型广场」：可以看模型、令牌分组倍率和价格。",
+              "width": 1910,
+              "height": 915,
+              "annotations": [
+                {
+                  "box": [
+                    0.115,
+                    0.385,
+                    0.21,
+                    0.435
+                  ],
+                  "text": "筛选 OpenAI",
+                  "at": [
+                    0.23,
+                    0.495
+                  ]
+                },
+                {
+                  "box": [
+                    0.01,
+                    0.705,
+                    0.205,
+                    0.89
+                  ],
+                  "text": "创建 Key 选对分组",
+                  "at": [
+                    0.3,
+                    0.67
+                  ]
+                },
+                {
+                  "box": [
+                    0.765,
+                    0.335,
+                    0.975,
+                    0.64
+                  ],
+                  "text": "先看价格",
+                  "at": [
+                    0.78,
+                    0.7
+                  ]
+                }
+              ]
+            },
+            {
+              "src": "assets/chatgpt-login-api.png",
+              "caption": "登录图：API 登录点「使用其他方式登录」（Codex 叫「换一种方式登录」）→「API 密钥登录」；路线 1 / 2 才点黑色「继续登录」用账密登录。",
+              "width": 1152,
+              "height": 647,
+              "annotations": [
+                {
+                  "box": [
+                    0.2,
+                    0.668,
+                    0.8,
+                    0.817
+                  ],
+                  "text": "点「使用其他方式登录」",
+                  "at": [
+                    0.5,
+                    0.87
+                  ]
+                }
+              ]
+            }
+          ],
+          "tip": "需要 macOS 14 或更高；Intel Mac 目前也能装，但 OpenAI 对 Intel 的官方支持到 2027-01-15。前两条登录成功就能直接用；API 登录的保存好 Key（[[red:sk- 开头，别泄露]]），下一步要填。换中文可选：设置 → 常规设置 → 语言 → 简体中文。",
+          "verify": "ChatGPT / Codex 已能登录使用；或已拿到中转站 API Key，准备进入下一步配置 CC Switch。",
+          "instructions": [
+            "点上方「ChatGPT 官方下载（macOS）」下载 .dmg，打开后把 ChatGPT 拖进「应用程序」。",
+            "三种登录方式选一种；API 登录点「使用其他方式登录」→「API 密钥登录」粘贴 Key。",
+            "需要中文：设置 → 常规设置 → 语言 → 简体中文。"
+          ],
+          "methods": {
+            "title": "登录方式",
+            "note": "",
+            "items": [
+              {
+                "badge": "路线 1",
+                "tone": "sky",
+                "title": "海外手机号 + 自己的账号登录",
+                "desc": "有海外手机号可验证自己账号时选这个。",
+                "bullets": [
+                  "登录后仍需要[[orange:海外卡充值]]；下面网站可以对比代充价格。"
+                ],
+                "links": [
+                  {
+                    "name": "PriceAI：ChatGPT Plus 代充价格对比",
+                    "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+                    "purpose": "对比代充价格；第三方平台自辨风险。"
+                  }
+                ],
+                "disclaimer": ""
+              },
+              {
+                "badge": "路线 2",
+                "tone": "pink",
+                "title": "Telegram 买成品 Plus 账号",
+                "desc": "在 Telegram 搜索「[[pink:gpt成品plus]]」，自己辨别真假后购买。",
+                "bullets": [],
+                "links": [],
+                "disclaimer": ""
+              },
+              {
+                "badge": "推荐",
+                "tone": "green",
+                "title": "API 登录（推荐）",
+                "desc": "下面三家任选一家充值创建 Key；多注册几家可以互为备用。",
+                "bullets": [
+                  "[[blue:① LLMRouter]]：可充任意金额，新手友好。充值后「API 密钥」→「创建密钥」→ 选 OpenAI 分组，推荐 [[green:GPT-5xPro【首选】]]。",
+                  "[[pink:② Layso]]：可小额充值，速度还行，偶尔有活动。",
+                  "[[orange:③ PackyAPI]]：最低充 50，速度快但偏贵。",
+                  "拿到 Key 后：登录页点「使用其他方式登录」→「API 密钥登录」粘贴。"
+                ],
+                "links": [
+                  {
+                    "name": "中转站 ①：LLMRouter",
+                    "url": "https://console.llmrouter.pro/register?aff=59U69XSGWTEX",
+                    "purpose": "充值 → API 密钥 → 创建密钥（选 OpenAI 分组）。"
+                  },
+                  {
+                    "name": "中转站 ②：Layso",
+                    "url": "https://layso.ai/?aff=oEGS",
+                    "purpose": "可小额充值。"
+                  },
+                  {
+                    "name": "中转站 ③：PackyAPI",
+                    "url": "https://www.packyapi.ai/register?aff=U9Nk",
+                    "purpose": "最低充 50，速度快但偏贵。"
+                  }
+                ],
+                "disclaimer": ""
+              }
+            ]
+          },
+          "warning": "第三方代充、成品号交易和中转站均与本教程无关，请自行判断风险。",
+          "linksTitle": "下载链接"
+        },
+        {
+          "id": "m6",
+          "title": "配置 CC Switch（仅 API 登录需要）",
+          "time": "约 8 分钟",
+          "goal": "用 macOS 版 CC Switch 把中转站的 API Key 接进 Codex，选好模型列表和思考等级。路线 1 / 2 登录的直接跳过这一步。",
+          "optional": {
+            "buttonLabel": "我用了路线 1 / 2，跳过这一步",
+            "note": "用海外手机号或成品号登录成功后，电脑端 ChatGPT 已经配置好，不需要再配 CC Switch。",
+            "confirmTitle": "跳过 CC Switch 配置？",
+            "confirmDesc": "将把这一步标记为已跳过，并直接完成本路线。如果之后想回来配置，可以在完成页重置本路线再走一遍。",
+            "confirmButton": "确认跳过"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已安装并打开 macOS 版 CC Switch（首次打开若被拦截，到 系统设置 → 隐私与安全性 → 仍要打开）。"
+            },
+            {
+              "id": "b",
+              "text": "已在 CC Switch 的 Codex 页添加供应商：API Key、对应地址、模型列表都配好了。"
+            },
+            {
+              "id": "c",
+              "text": "供应商显示「使用中」且已按图开启思考等级；保存后已按 Command + Q 完全退出并重启 ChatGPT / Codex。"
+            }
+          ],
+          "links": [
+            {
+              "name": "CC Switch 官网下载（macOS）",
+              "url": "https://ccswitch.io/zh/",
+              "purpose": "打开官网下载 macOS 版 .dmg（通用包，Intel / Apple 芯片都能用）。"
+            },
+            {
+              "name": "CC Switch v4.0.60 macOS 直链（GitHub）",
+              "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.60/CC-Switch-v4.0.60-macOS.dmg",
+              "purpose": "直连 GitHub 下载通用 DMG；macOS 12 或更高可用。"
+            },
+            {
+              "name": "换源直链 ①（gh.dpik.top）",
+              "url": "https://gh.dpik.top/https://github.com/farion1231/cc-switch/releases/download/v4.0.60/CC-Switch-v4.0.60-macOS.dmg",
+              "purpose": "GitHub 慢时用国内加速直链。"
+            },
+            {
+              "name": "换源直链 ②（gh-proxy.com）",
+              "url": "https://gh-proxy.com/https://github.com/farion1231/cc-switch/releases/download/v4.0.60/CC-Switch-v4.0.60-macOS.dmg",
+              "purpose": "备用加速直链。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/mac-ccswitch-codex.png",
+              "caption": "图 5：CC Switch 的 Codex 页面：左侧选中 Codex，点右上角「添加供应商」；添加成功后这里会显示供应商和「使用中」。"
+            },
+            {
+              "src": "assets/mac-ccswitch-add-provider.png",
+              "caption": "图 6：添加供应商（自定义配置）：除了 API Key 和 API 请求地址，其他随意填；API Key 以 sk- 开头，请求地址末尾加 /v1。"
+            },
+            {
+              "src": "assets/mac-ccswitch-model-settings.png",
+              "caption": "编辑供应商：点「选择模型」获取列表，按需开启思考等级，保存后按 Command + Q 重启 Codex。"
+            },
+            {
+              "src": "assets/mac-ccswitch-select-models.png",
+              "caption": "选择模型弹窗：刷新获取模型列表，勾选要用的模型后应用。"
+            }
+          ],
+          "warning": "[[red:API Key 千万不要泄露给别人]]；忘了可以回中转站重新创建。",
+          "tip": "[[red:每次换 API 或编辑配置后，都要按 Command + Q 完全退出并重启 Codex 才生效]]（只点窗口左上角红叉不算退出）。",
+          "verify": "CC Switch 的 Codex 页面能看到刚添加的供应商并显示「使用中」，模型列表已勾选、思考等级已设置，[[red:完全退出并重启 GPT]] 后能正常使用；或者你用了路线 1 / 2 已完成并跳过本步。",
+          "instructions": [
+            "按配图在 CC Switch 左侧选「Codex」→ 右上「添加供应商」。",
+            "顶部选「自定义配置」；名称随意，填入 API Key 和对应 API 请求地址。",
+            "保存后看到「使用中」，按 Command + Q 完全退出 ChatGPT / Codex，再重新打开。"
+          ],
+          "methods": {
+            "title": "API 请求地址（Key 是哪家就复制哪家）",
+            "note": "你的 Key 是哪家的，就把对应地址粘到 CC Switch 的「API 请求地址」。",
+            "items": [
+              {
+                "badge": "LLMRouter",
+                "tone": "sky",
+                "title": "LLMRouter 的 Key → 填这个地址",
+                "desc": "",
+                "links": [
+                  {
+                    "name": "https://api.llmrouter.pro/v1",
+                    "url": "https://api.llmrouter.pro/v1",
+                    "purpose": "",
+                    "copyOnly": true,
+                    "copyLabel": "复制 API 请求地址",
+                    "hideHost": true
+                  }
+                ],
+                "disclaimer": ""
+              },
+              {
+                "badge": "Layso",
+                "tone": "pink",
+                "title": "Layso 的 Key → 填这个地址",
+                "desc": "",
+                "links": [
+                  {
+                    "name": "https://api.layso.ai/v1",
+                    "url": "https://api.layso.ai/v1",
+                    "purpose": "",
+                    "copyOnly": true,
+                    "copyLabel": "复制 API 请求地址",
+                    "hideHost": true
+                  }
+                ],
+                "disclaimer": ""
+              },
+              {
+                "badge": "PackyAPI",
+                "tone": "orange",
+                "title": "PackyAPI 的 Key → 填这个地址",
+                "desc": "",
+                "links": [
+                  {
+                    "name": "https://www.packyapi.ai/v1",
+                    "url": "https://www.packyapi.ai/v1",
+                    "purpose": "",
+                    "copyOnly": true,
+                    "copyLabel": "复制 API 请求地址",
+                    "hideHost": true
+                  }
+                ],
+                "disclaimer": ""
+              }
+            ]
+          },
+          "imagesBeforeMethods": true,
+          "linksTitle": "下载链接"
+        }
+      ]
     }
   ],
   "dshgoPurge": {
@@ -4292,7 +4951,7 @@ const SITE_CONFIG = {
   }
   function getTrackIcon(track) {
     const icon = track && track.icon;
-    return icon === 'desktop' || icon === 'phone' || icon === 'sparkle' ? icon : 'sparkle';
+    return icon === 'desktop' || icon === 'mac' || icon === 'phone' || icon === 'sparkle' ? icon : 'sparkle';
   }
   function trackLetter(index) { return String.fromCharCode(65 + (index % 26)); }
 
@@ -4385,6 +5044,7 @@ const SITE_CONFIG = {
     lock: '<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     desktop: '<rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/>',
+    mac: '<rect x="4" y="4.5" width="16" height="11" rx="2"/><path d="M2.5 18.5h19"/>',
     phone: '<rect x="7" y="2.8" width="10" height="18.4" rx="2.8"/><path d="M10.5 5.5h3M11 18.3h2"/>',
     sparkle: '<path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>',
     terminal: '<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15H17"/>',
@@ -4832,7 +5492,7 @@ const SITE_CONFIG = {
   }
 
   function renderHomeHtml() {
-    const tracks = getTracks();
+    const tracks = getTracks().filter(function (track) { return track.hiddenOnHome !== true; });
     let cardsHtml = '';
 
     if (!tracks.length) {
@@ -4915,11 +5575,18 @@ const SITE_CONFIG = {
         '<span class="route-icon" aria-hidden="true">' + svgIcon(iconName) + '</span>' +
         '<span class="route-letter"><span>路线 ' + trackLetter(index) + '</span></span>' +
         (pending ? pendingBadge() : '') +
-        (track.id === 'pc-codex' ? '<span class="route-limit-note" role="note" title="Clash Verge、ChatGPT 桌面版和 CC Switch 官方都没有 32 位 Windows 安装包">32 位系统不能安装</span>' : '') +
+        (track.id === 'pc-codex' ? (function () {
+          const macIndex = getTracks().findIndex(function (t) { return t.id === 'mac-codex'; });
+          return '<span class="route-top-actions">' +
+            '<button type="button" class="route-platform-btn" data-action="select-track" data-track-index="' + index + '" data-focus-key="win64-route-btn" aria-label="进入 64 位 Windows 安装教程">64 位 Windows</button>' +
+            (macIndex >= 0 ? '<button type="button" class="route-mac-btn" data-action="select-track" data-track-index="' + macIndex + '" data-focus-key="mac-route-btn" aria-label="进入 Mac 版安装教程">Mac 版</button>' : '') +
+          '</span>';
+        })() : '') +
         (track.id === 'phone-dshgo' ? '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO 破甲')) + '</span></button>' : '') +
       '</div>' +
       '<h2 id="routeTitle' + index + '">' + richText(track.name, '路线 ' + trackLetter(index) + ' 名称') + '</h2>' +
       '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
+      (track.id === 'pc-codex' ? '<div class="route-limit-line" role="note" title="Clash Verge、ChatGPT 桌面版和 CC Switch 官方都没有 32 位 Windows 安装包"><span class="route-limit-note">32 位系统不能安装</span></div>' : '') +
       '<div class="route-progress">' +
         '<div class="progress-meta">' +
           '<span>' + esc(subText) + '</span>' +
@@ -4948,7 +5615,7 @@ const SITE_CONFIG = {
       : '';
     return '<section class="route-head route-head--compact card" aria-labelledby="trackHeading">' +
       '<div class="route-head-row">' +
-        '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>路线 ' + trackLetter(index) + '</span></span>' +
+        '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>' + (track.id === 'mac-codex' ? '路线 A · Mac 版' : '路线 ' + trackLetter(index)) + '</span></span>' +
         '<h1 id="trackHeading" class="route-mini-title">' + richText(track.name, '路线 ' + trackLetter(index)) + '</h1>' +
         (pending ? pendingBadge() : '') +
         '<button type="button" class="route-reset-btn" data-action="open-reset" aria-label="重置本路线" title="重置本路线">' + svgIcon('reset') + '</button>' +
@@ -5248,7 +5915,7 @@ const SITE_CONFIG = {
     const stats = getTrackStats(track);
     const trackIndex = Math.max(0, getTracks().indexOf(track));
 
-    return '<section class="view track-view" aria-label="路线：' + esc(plainText(track.name, '路线 ' + trackLetter(trackIndex))) + '">' +
+    return '<section class="view track-view" aria-label="路线：' + esc(plainText(track.name, track.id === 'mac-codex' ? '路线 A · Mac 版' : '路线 ' + trackLetter(trackIndex))) + '">' +
       renderRouteHeadHtml(track, trackIndex, steps, stats) +
       renderStepNavHtml(track, steps, stepIndex, p) +
       renderStepCardHtml(track, stepIndex, p) +
@@ -5280,7 +5947,7 @@ const SITE_CONFIG = {
         '<h1 id="viewHeading" tabindex="-1">全部完成，太棒了！</h1>' +
         '<p class="done-desc">「' + esc(nameText) + '」的 <strong>' + steps.length + '</strong> 个步骤' +
           (totalSub > 0 ? '、<strong>' + totalSub + '</strong> 个小步' : '') + '都已完成。</p>' +
-        '<p class="done-final">' + fmtInline(track.id === 'pc-codex' ? '至此，GPT 桌面版（ChatGPT / Codex）安装[[green:正式完成]]！' : '本路线[[green:正式完成]]！') + '</p>' +
+        '<p class="done-final">' + fmtInline(track.id === 'pc-codex' || track.id === 'mac-codex' ? '至此，GPT 桌面版（ChatGPT / Codex）安装[[green:正式完成]]！' : '本路线[[green:正式完成]]！') + '</p>' +
         '<div class="done-progress">' +
           '<div class="progress-meta"><span>本路线进度</span><span class="progress-percent">100%</span></div>' +
           '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="当前路线完成进度">' +
@@ -5295,7 +5962,7 @@ const SITE_CONFIG = {
         '<div class="done-reset-row">' +
           '<button type="button" class="btn btn-danger-soft" data-action="open-reset">' + svgIcon('reset') + '<span>重置进度</span></button>' +
         '</div>' +
-        '<p class="done-hint">重置只清空当前路线的进度，另一条路线不受影响。</p>' +
+        '<p class="done-hint">重置只清空当前路线的进度，其他路线不受影响。</p>' +
       '</div>' +
       renderContactHtml(track) +
     '</section>';
