@@ -2221,48 +2221,54 @@ body { font-size: 15px; }
   white-space: nowrap;
 }
 .route-top-actions .route-tool-btn { margin-left: 0; }
-.route-platform-btn.route-phone-btn--android { border-color: rgba(15, 118, 110, .32); background: #ecfdf8; color: #0f766e; }
-.route-platform-btn.route-phone-btn--android:hover { background: #d9f8ef; border-color: rgba(15, 118, 110, .5); }
 .route-platform-btn.route-phone-btn--ios { border-color: rgba(23, 106, 158, .30); background: #eaf6ff; color: #176a9e; }
 .route-platform-btn.route-phone-btn--ios:hover { background: #d9efff; border-color: rgba(23, 106, 158, .48); }
 .route-platform-btn.route-phone-btn--harmony { border-color: rgba(180, 83, 9, .32); background: #fff4e2; color: #9a5708; }
 .route-platform-btn.route-phone-btn--harmony:hover { background: #ffead0; border-color: rgba(180, 83, 9, .5); }
-.phone-platform-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-  padding: 9px 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, .86);
-  border: 1px solid var(--line);
+.harmony-picker-view { display: grid; gap: 12px; }
+.harmony-picker-card { padding: 16px 15px 15px; border-radius: 22px; }
+.harmony-picker-eyebrow { margin-bottom: 8px; }
+.harmony-picker-title { margin: 0 0 6px; font-size: 21px; line-height: 1.35; font-weight: 800; color: var(--ink); }
+.harmony-picker-desc { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+.harmony-version-form { padding: 12px; border-radius: 16px; background: #f7f9fe; border: 1px solid var(--line); }
+.harmony-version-label { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12.5px; font-weight: 800; }
+.harmony-version-row { display: flex; align-items: stretch; gap: 8px; }
+.harmony-version-input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 12px;
+  border-radius: 12px; border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink);
+  font-size: 15px; line-height: 1.4;
 }
-.phone-platform-label { flex: none; color: var(--ink-2); font-size: 12px; font-weight: 800; }
-.phone-platform-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
-.phone-platform-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(79, 95, 240, .22);
-  background: #f5f7ff;
-  color: #4a5578;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.4;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background .18s ease, border-color .18s ease, color .18s ease;
-  -webkit-tap-highlight-color: transparent;
+.harmony-version-input::placeholder { color: #98a3bb; }
+.harmony-version-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 95, 240, .14); }
+.harmony-version-submit { flex: none; min-height: 44px; padding: 0 14px; border-radius: 12px; white-space: nowrap; }
+.harmony-version-hint { margin: 7px 0 0; color: var(--ink-3); font-size: 12px; line-height: 1.55; }
+.harmony-version-result { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.65; }
+.harmony-version-result.is-ok { display: block; background: var(--success-bg); border: 1px solid #b7eadb; color: #0b6b55; }
+.harmony-version-result.is-warn { display: block; background: var(--warning-bg); border: 1px solid var(--warning-line); color: var(--warning); }
+.harmony-divider { display: flex; align-items: center; gap: 8px; margin: 14px 0 10px; color: var(--ink-3); font-size: 12px; font-weight: 700; text-align: center; }
+.harmony-divider::before, .harmony-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.harmony-choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 540px) { .harmony-choice-grid { grid-template-columns: 1fr 1fr; } }
+.harmony-choice-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  width: 100%; padding: 12px 13px; border-radius: 14px;
+  border: 1.5px solid var(--line-strong); background: #fff; text-align: left;
+  font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: box-shadow .18s ease, transform .18s ease;
 }
-.phone-platform-btn.is-active { background: #e8ecff; border-color: rgba(79, 95, 240, .55); color: #2f3ab8; box-shadow: 0 2px 7px rgba(79, 95, 240, .16); }
-.phone-platform-btn--android.is-active { background: #e3faf3; border-color: rgba(15, 118, 110, .5); color: #0b6b5f; box-shadow: 0 2px 7px rgba(15, 118, 110, .14); }
-.phone-platform-btn--ios.is-active { background: #e3f2ff; border-color: rgba(23, 106, 158, .5); color: #145f8f; box-shadow: 0 2px 7px rgba(23, 106, 158, .14); }
-.phone-platform-btn--harmony.is-active { background: #ffefd7; border-color: rgba(180, 83, 9, .5); color: #8a4b07; box-shadow: 0 2px 7px rgba(180, 83, 9, .14); }
-@media (max-width: 360px) { .phone-platform-bar { gap: 6px; padding: 8px 10px; } .phone-platform-btn { padding: 5px 10px; } }
+.harmony-choice-btn:hover { box-shadow: 0 6px 18px rgba(58, 76, 140, .12); }
+.harmony-choice-btn:active { transform: translateY(1px); }
+.harmony-choice-btn--compat { border-color: rgba(15, 118, 110, .30); background: #f2fdf9; }
+.harmony-choice-btn--next { border-color: rgba(180, 83, 9, .30); background: #fff8ed; }
+.harmony-choice-badge { display: inline-flex; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.4; }
+.harmony-choice-btn--compat .harmony-choice-badge { background: #dcf8ef; color: #0b6b5f; }
+.harmony-choice-btn--next .harmony-choice-badge { background: #ffead0; color: #8a4b07; }
+.harmony-choice-btn strong { color: var(--ink); font-size: 14px; line-height: 1.4; }
+.harmony-choice-desc { color: var(--ink-2); font-size: 12px; line-height: 1.55; }
+.harmony-choice-go { margin-top: 2px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--primary-700); }
+.harmony-choice-btn--compat .harmony-choice-go { color: #0b6b5f; }
+.harmony-choice-btn--next .harmony-choice-go { color: #8a4b07; }
+@media (max-width: 360px) { .harmony-picker-card { padding: 14px 12px; } .harmony-version-form { padding: 10px; } .harmony-version-submit { padding: 0 11px; font-size: 13px; } }
 .modal-card--guide { width: min(100%, 640px); }
 .guide-body { display: grid; gap: 10px; }
 .guide-step {
@@ -3696,9 +3702,9 @@ const SITE_CONFIG = {
     },
     {
       "id": "phone-dshgo",
-      "name": "手机 DSH GO 安装教程",
+      "name": "手机 DSH GO 安装教程（安卓）",
       "icon": "phone",
-      "desc": "按手机系统分类安装：安卓 / 苹果 iOS / 鸿蒙 HarmonyOS。安卓装 Clash Meta、苹果装 Clash Mi、鸿蒙按系统版本选代理，导入订阅并开启代理，再装 DSH GO。与电脑路线进度互不影响，随时可以切换。",
+      "desc": "安卓手机默认安装路线：先装 Clash Meta、导入订阅并开启代理，再装 DSH GO。Apple / 鸿蒙请点卡片右上角对应按钮进入专属路线。与电脑路线进度互不影响，随时可以切换。",
       "notice": {
         "title": "使用前必读（很重要）",
         "items": [
@@ -3710,9 +3716,9 @@ const SITE_CONFIG = {
       "steps": [
         {
           "id": "b1",
-          "title": "按手机系统安装代理（安卓 / 苹果 / 鸿蒙）",
+          "title": "下载并安装 Clash Meta（安卓）",
           "time": "约 6 分钟",
-          "goal": "先确认手机系统，再装对应代理：安卓 Clash Meta、苹果 Clash Mi、鸿蒙按系统版本选原生代理或用卓易通。",
+          "goal": "安卓手机下载并安装 Clash Meta（cmfa），并允许安装未知来源应用。",
           "gate": {
             "title": "开始前请先阅读使用须知",
             "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
@@ -3734,57 +3740,21 @@ const SITE_CONFIG = {
           "substeps": [
             {
               "id": "a",
-              "text": "已按手机系统装好对应代理：安卓 Clash Meta（cmfa）/ 苹果 Clash Mi / 鸿蒙原生代理（旧版鸿蒙也可用卓易通装 Clash Meta）。"
+              "text": "已下载并安装 Clash Meta（cmfa），能正常打开软件。"
             },
             {
               "id": "b",
-              "text": "能正常打开软件；安卓（含卓易通里安装）已允许「安装未知来源应用」，鸿蒙未签名 HAP 已按教程完成自签。"
+              "text": "安卓已允许「安装未知来源应用」。"
             }
           ],
           "links": [],
-          "images": [
-            {
-              "src": "assets/clash-mi-ios.png",
-              "caption": "图 1（iOS）：Apple 用户通过 App Store 下载 Clash Mi；下方蓝链即 App Store 地址，已在链接卡里可一键复制。",
-              "width": 793,
-              "height": 372,
-              "annotations": [
-                {
-                  "box": [
-                    0.01,
-                    0.925,
-                    0.61,
-                    0.995
-                  ],
-                  "text": "点 App Store 链接",
-                  "at": [
-                    0.36,
-                    0.86
-                  ]
-                },
-                {
-                  "box": [
-                    0.01,
-                    0.26,
-                    0.965,
-                    0.64
-                  ],
-                  "text": "部分地区需换区",
-                  "at": [
-                    0.5,
-                    0.205
-                  ]
-                }
-              ],
-              "platform": "ios"
-            }
-          ],
-          "tip": "没有🪜时 GitHub / F-Droid 直链可能很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机。苹果 / 鸿蒙自签与安装教程可在 B 站自查。",
-          "verify": "已装好并打开当前手机系统对应的代理软件（安卓 Clash Meta / 苹果 Clash Mi / 鸿蒙原生代理）。",
+          "images": [],
+          "tip": "没有🪜时 GitHub / F-Droid 直链可能很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机。",
+          "verify": "已装好 Clash Meta（cmfa）并能正常打开。",
           "instructions": [],
           "methods": {
-            "title": "按手机系统下载",
-            "note": "先看「设置 → 关于本机」确认系统：安卓用 Clash Meta，苹果用 Clash Mi，鸿蒙分纯血鸿蒙 5+ 和旧版鸿蒙。",
+            "title": "下载链接（安卓）",
+            "note": "下面任一方式都能下载 Clash Meta 安卓 apk；下载后允许「安装未知来源应用」再安装。",
             "items": [
               {
                 "badge": "安卓",
@@ -3807,44 +3777,12 @@ const SITE_CONFIG = {
                     "url": "https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db",
                     "purpose": "提取码 r4db。"
                   }
-                ],
-                "platform": "android"
-              },
-              {
-                "badge": "苹果 iOS",
-                "tone": "sky",
-                "title": "Clash Mi（App Store）",
-                "desc": "点 App Store 链接安装；搜不到需自行换区。",
-                "links": [
-                  {
-                    "name": "苹果 Clash Mi · App Store",
-                    "url": "https://apps.apple.com/us/app/clash-mi/id6744321968",
-                    "purpose": "跳转 App Store 安装 Clash Mi。"
-                  }
-                ],
-                "platform": "ios"
-              },
-              {
-                "badge": "鸿蒙",
-                "tone": "orange",
-                "platform": "harmony",
-                "title": "鸿蒙 HarmonyOS：按版本选代理",
-                "desc": "纯血鸿蒙（HarmonyOS NEXT 5.x 及以上）不能直接装安卓 APK，需用原生鸿蒙代理并自签；旧版鸿蒙（4.x 及以下）可先用卓易通装安卓版 Clash Meta，再导入订阅。",
-                "bullets": [
-                  "纯血鸿蒙 5.x+：装原生鸿蒙代理（如 ClashBox 未签名 HAP，需自签 / 开发者签名后再安装），教程可在 B 站自查。",
-                  "旧版鸿蒙 4.x 及以下：用卓易通安装安卓版 Clash Meta，按「安卓」卡片下载导入即可。"
-                ],
-                "links": [
-                  {
-                    "name": "ClashBox 官方发布页（鸿蒙 NEXT 未签名 HAP）",
-                    "url": "https://clashbox.org/clashbox-releases/",
-                    "purpose": "鸿蒙 NEXT 原生代理，下载后需按教程自签安装。"
-                  }
                 ]
               }
             ]
           },
-          "warning": ""
+          "warning": "",
+          "hideImages": true
         },
         {
           "id": "b2",
@@ -3854,7 +3792,7 @@ const SITE_CONFIG = {
           "substeps": [
             {
               "id": "a",
-              "text": "已把临时订阅链接导入手机代理（安卓 Clash Meta / 苹果 Clash Mi / 鸿蒙原生代理）。"
+              "text": "已把临时订阅链接导入 Clash Meta。"
             },
             {
               "id": "b",
@@ -3882,7 +3820,7 @@ const SITE_CONFIG = {
           "images": [
             {
               "src": "assets/clash-meta-create-config.jpg",
-              "caption": "图 1（安卓 Clash Meta 示意）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。",
+              "caption": "图 1（安卓 Clash Meta）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。",
               "width": 1272,
               "height": 2772,
               "annotations": [
@@ -3903,7 +3841,7 @@ const SITE_CONFIG = {
             },
             {
               "src": "assets/clash-meta-url.jpg",
-              "caption": "图 2（安卓 Clash Meta 示意）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
+              "caption": "图 2（安卓 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
               "width": 1272,
               "height": 2772,
               "annotations": [
@@ -3937,8 +3875,8 @@ const SITE_CONFIG = {
             }
           ],
           "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
-          "tip": "苹果 Clash Mi、鸿蒙原生代理都在「配置 / 订阅」里添加订阅 URL，思路和安卓一样；配图为安卓 Clash Meta 示意。",
-          "verify": "手机代理已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
+          "tip": "如果导入失败，先检查链接是否复制完整（不要带空格）；点「配置」页卡片可切换订阅。",
+          "verify": "Clash Meta 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
           "instructions": [],
           "linksTitle": "订阅与测试"
         },
@@ -3954,7 +3892,7 @@ const SITE_CONFIG = {
             },
             {
               "id": "b",
-              "text": "已把订阅链接导入手机 Clash；有多个卡片时点自己的卡片切换即可。"
+              "text": "已把订阅链接导入Clash Meta；有多个卡片时点自己的卡片切换即可。"
             },
             {
               "id": "c",
@@ -4074,13 +4012,13 @@ const SITE_CONFIG = {
         },
         {
           "id": "b4",
-          "title": "按手机系统下载并安装 DSH GO",
+          "title": "下载并安装 DSH GO（安卓）",
           "time": "约 5 分钟",
-          "goal": "按手机系统下载安装 DSH GO：安卓优先官网，苹果 / 鸿蒙是未签名包需要自签。安装后只授权必要权限。",
+          "goal": "安卓优先官网下载 DSH GO，安装后只授权必要权限。",
           "substeps": [
             {
               "id": "a",
-              "text": "已按手机系统下载并安装 DSH GO，能打开到主界面。"
+              "text": "已下载并安装 DSH GO 安卓版，能打开到主界面。"
             },
             {
               "id": "b",
@@ -4121,16 +4059,15 @@ const SITE_CONFIG = {
                     0.87
                   ]
                 }
-              ],
-              "platform": "android"
+              ]
             }
           ],
-          "tip": "DSH GO 使用本身不需要🪜；苹果 / 鸿蒙的签名问题自查 B 站教程。",
+          "tip": "DSH GO 使用本身不需要🪜；GitHub 直链慢就把链接发给任意 AI [[blue:换源]]。",
           "verify": "DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。",
           "instructions": [],
           "methods": {
-            "title": "按手机系统下载",
-            "note": "安卓优先官网；苹果 iOS / 鸿蒙 HarmonyOS 是未签名包，需要自签，教程 B 站自查。",
+            "title": "下载链接（安卓）",
+            "note": "安卓优先官网下载（一般不用🪜）；GitHub 直链慢就换源或先开代理。",
             "items": [
               {
                 "badge": "安卓",
@@ -4148,40 +4085,12 @@ const SITE_CONFIG = {
                     "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk",
                     "purpose": "安卓 arm64 安装包（v2.2.0）。"
                   }
-                ],
-                "platform": "android"
-              },
-              {
-                "badge": "苹果 iOS",
-                "tone": "sky",
-                "title": "苹果：DSH GO（未签名 ipa）",
-                "desc": "未签名 ipa，需要自签，教程 B 站自查。",
-                "links": [
-                  {
-                    "name": "苹果 GitHub 直链（ios 未签名 ipa · v2.2.0）",
-                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
-                    "purpose": "iOS 未签名 ipa（v2.2.0）。"
-                  }
-                ],
-                "platform": "ios"
-              },
-              {
-                "badge": "鸿蒙",
-                "tone": "orange",
-                "title": "鸿蒙 HarmonyOS：DSH GO（未签名 hap）",
-                "desc": "未签名 hap，需要自签，教程 B 站自查。",
-                "links": [
-                  {
-                    "name": "鸿蒙 GitHub 直链（ohos 未签名 hap · v2.2.0）",
-                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ohos-unsigned.hap",
-                    "purpose": "鸿蒙未签名 hap（v2.2.0）。"
-                  }
-                ],
-                "platform": "harmony"
+                ]
               }
             ]
           },
-          "warning": ""
+          "warning": "",
+          "hideImages": false
         }
       ],
       "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
@@ -4806,10 +4715,1096 @@ const SITE_CONFIG = {
           "linksTitle": "下载链接"
         }
       ]
+    },
+    {
+      "id": "iphone-dshgo",
+      "name": "Apple 手机 DSH GO 安装教程",
+      "icon": "phone",
+      "hiddenOnHome": true,
+      "desc": "Apple iPhone 专用路线：用 App Store 安装 Clash Mi、导入订阅并开启代理，再安装 DSH GO iOS 版（需自签）。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。"
+        ]
+      },
+      "steps": [
+        {
+          "id": "i1",
+          "title": "下载并安装 Clash Mi（Apple iOS）",
+          "time": "约 5 分钟",
+          "goal": "在 App Store 安装 Clash Mi；若当前区搜不到，需切换到有上架的 App Store 地区。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
+            ],
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已在 App Store 安装 Clash Mi，能正常打开软件。"
+            },
+            {
+              "id": "b",
+              "text": "首次启动按提示允许添加 VPN 配置。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/clash-mi-ios.png",
+              "caption": "图 1（iOS）：Apple 用户通过 App Store 下载 Clash Mi；下方蓝链即 App Store 地址，已在链接卡里可一键复制。",
+              "width": 793,
+              "height": 372,
+              "annotations": [
+                {
+                  "box": [
+                    0.01,
+                    0.925,
+                    0.61,
+                    0.995
+                  ],
+                  "text": "点 App Store 链接",
+                  "at": [
+                    0.36,
+                    0.86
+                  ]
+                },
+                {
+                  "box": [
+                    0.01,
+                    0.26,
+                    0.965,
+                    0.64
+                  ],
+                  "text": "部分地区需换区",
+                  "at": [
+                    0.5,
+                    0.205
+                  ]
+                }
+              ]
+            }
+          ],
+          "tip": "由于 Apple 只允许通过 App Store 安装应用，无法提供 ipa 安装包链接；App Store 当前地区搜不到时需要自行换区。",
+          "verify": "Clash Mi 已装好并能正常打开。",
+          "instructions": [],
+          "methods": {
+            "title": "下载链接（Apple iOS）",
+            "note": "只能通过 App Store 安装，点下方官方 App Store 链接跳转。",
+            "items": [
+              {
+                "badge": "苹果 iOS",
+                "tone": "sky",
+                "title": "Clash Mi（App Store 官方跳转）",
+                "desc": "点击打开 App Store 安装；若提示当前地区不可用，需要切换到美区等已上架地区账号。",
+                "bullets": [
+                  "由于苹果 App Store 区域限制，不提供 ipa 安装包链接；官方安装入口就是下面的 App Store 页面。"
+                ],
+                "links": [
+                  {
+                    "name": "Clash Mi · App Store 官方页面",
+                    "url": "https://apps.apple.com/us/app/clash-mi/id6744321968",
+                    "purpose": "官方 App Store 跳转链接（美区）；打开后点「获取」安装。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": "",
+          "hideImages": false
+        },
+        {
+          "id": "i2",
+          "title": "导入免费临时订阅并开启代理",
+          "time": "约 3 分钟",
+          "goal": "把临时免费订阅导入 Clash Mi，连接成功并测试代理生效。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已把临时订阅链接导入 Clash Mi。"
+            },
+            {
+              "id": "b",
+              "text": "已启动连接并允许 VPN，刷新 / 测延迟后有延迟数值。"
+            },
+            {
+              "id": "c",
+              "text": "已打开 ChatGPT 网页版，页面能正常加载（代理已生效）。"
+            }
+          ],
+          "links": [
+            {
+              "name": "临时免费订阅链接",
+              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
+              "purpose": "复制后按配图导入手机 Clash。",
+              "copyOnly": true,
+              "copyLabel": "复制订阅链接"
+            },
+            {
+              "name": "ChatGPT 网页版（测试代理）",
+              "url": "https://chatgpt.com/",
+              "purpose": "点「打开」能进入 ChatGPT 页面，就说明代理已生效。"
+            }
+          ],
+          "images": [],
+          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "tip": "Clash Mi 的菜单名称可能随版本略有差异：找「配置 / 订阅 / Profile」里的 URL 导入即可。",
+          "verify": "Clash Mi 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
+          "instructions": [
+            "打开 Clash Mi，进入「配置」或「订阅」页面，点添加订阅。",
+            "粘贴上面的临时订阅链接并保存，回到首页启用该配置。",
+            "允许 VPN 连接，测延迟后打开 ChatGPT 网页验证代理已生效。"
+          ],
+          "linksTitle": "订阅与测试",
+          "hideImages": true
+        },
+        {
+          "id": "i3",
+          "title": "注册自己的机场（可选）",
+          "time": "约 8 分钟（可选）",
+          "goal": "临时免费订阅可以继续用；想更稳定再注册自己的机场（1 元试用是可选，不强迫）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "（可选）已注册机场并选好套餐（1 元试用不强制）。"
+            },
+            {
+              "id": "b",
+              "text": "已把订阅链接导入Clash Mi；有多个卡片时点自己的卡片切换即可。"
+            },
+            {
+              "id": "c",
+              "text": "已回首页重新连接并看到延迟数值。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/ninjacloud-plan-popup.png",
+              "caption": "图 1：机场网站（手机浏览器同样适用）：购买套餐 → 用户中心 → 订阅 → 弹窗复制 / 导入。",
+              "width": 1263,
+              "height": 917,
+              "annotations": [
+                {
+                  "box": [
+                    0.012,
+                    0.138,
+                    0.195,
+                    0.192
+                  ],
+                  "text": "① 点「用户中心」",
+                  "at": [
+                    0.29,
+                    0.165
+                  ]
+                },
+                {
+                  "box": [
+                    0.012,
+                    0.312,
+                    0.195,
+                    0.365
+                  ],
+                  "text": "② 点「购买套餐」",
+                  "at": [
+                    0.28,
+                    0.338
+                  ]
+                },
+                {
+                  "box": [
+                    0.325,
+                    0.612,
+                    0.475,
+                    0.678
+                  ],
+                  "text": "③ 点「订阅」",
+                  "at": [
+                    0.4,
+                    0.565
+                  ]
+                },
+                {
+                  "box": [
+                    0.62,
+                    0.395,
+                    0.905,
+                    0.645
+                  ],
+                  "text": "复制链接 / 导入",
+                  "at": [
+                    0.72,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "",
+          "tip": "不注册也能继续用临时免费订阅；导入自己的订阅后，在「配置」页点卡片切换。",
+          "verify": "手机 Clash 已成功导入自己的订阅链接并能连接成功（显示延迟数值）。",
+          "instructions": [
+            "想注册再点下面任一机场链接；打不开就换备用机场。",
+            "选套餐（1 元试用可选）→ 用户中心 → 订阅 → 复制链接或导入 Clash Mi。",
+            "回 Clash Mi 导入；有多个配置时点自己的卡片切换，再重新连接。"
+          ],
+          "methods": {
+            "title": "注册方式（可选）",
+            "note": "不注册也可以用临时订阅；想更稳定再任选一家，步骤相同。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云",
+                "desc": "步骤见配图；打不开就用备用机场。",
+                "links": [
+                  {
+                    "name": "忍者云",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "注册链接；打开前先确认手机代理已开启。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场",
+                "desc": "步骤完全相同。",
+                "links": [
+                  {
+                    "name": "备用机场",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "打不开忍者云时用这个。"
+                  }
+                ]
+              }
+            ]
+          },
+          "optional": {
+            "buttonLabel": "先不注册，跳过这一步",
+            "note": "不注册也能继续用临时免费订阅；想更稳定再回来注册。",
+            "confirmTitle": "跳过注册机场？",
+            "confirmDesc": "将把这一步标记为已跳过，直接进入下一步；之后仍可回来查看。",
+            "confirmButton": "确认跳过"
+          }
+        },
+        {
+          "id": "i4",
+          "title": "下载并安装 DSH GO（Apple iOS）",
+          "time": "约 8 分钟（含自签）",
+          "goal": "按官方说明安装 DSH GO iOS 版；由于 Apple 限制未签名 IPA 不能直接安装，需要自签。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已到官方发布页确认 iOS 版本说明（官方只提供未签名 ipa / 源码）。"
+            },
+            {
+              "id": "b",
+              "text": "已按自签教程完成安装并打开 DSH GO；只授予必要权限。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "tip": "DSH GO 使用本身不需要🪜；苹果签名问题与自签教程可在 B 站搜索「DSH GO iOS 自签」自查。",
+          "verify": "DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。",
+          "instructions": [
+            "点下方官方 GitHub Releases 跳转链接，查看最新版本说明（官方只提供未签名 ipa / 源码）。",
+            "使用自签工具和教程（B 站搜索「DSH GO iOS 自签」）完成签名安装；官方说明 iOS 15.0+。",
+            "安装后打开 DSH GO，只授予必要权限。"
+          ],
+          "methods": {
+            "title": "下载方式（Apple iOS）",
+            "note": "由于 Apple 对未签名应用的安装限制，无法提供可直接安装的安装包链接；下面只提供官方发布页跳转。",
+            "items": [
+              {
+                "badge": "苹果 iOS",
+                "tone": "sky",
+                "title": "DSH GO iOS（官方发布页）",
+                "desc": "由于 Apple 不允许直接安装未签名 IPA，官方只提供未签名包 / 源码，无法提供可直接安装的安装包链接；需要自签后安装。",
+                "bullets": [
+                  "官方 GitHub Releases 页面有最新版本说明与未签名 ipa，以页面为准。",
+                  "官方说明要求 iOS 15.0+；自签工具与教程可在 B 站搜索「DSH GO iOS 自签」。"
+                ],
+                "links": [
+                  {
+                    "name": "DSH GO 官方发布页（GitHub Releases）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/latest",
+                    "purpose": "官方发布页跳转，查看 iOS 版本说明；不能直接安装，需自签。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": "",
+          "hideImages": true
+        }
+      ],
+      "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
+    },
+    {
+      "id": "harmony-dshgo",
+      "name": "鸿蒙 DSH GO 安装教程",
+      "icon": "phone",
+      "hiddenOnHome": true,
+      "desc": "先确认鸿蒙版本：HarmonyOS 4.x 及以下选兼容安卓版，5.x 及以上选纯血鸿蒙版。",
+      "versionPicker": {
+        "title": "先确认你的鸿蒙版本",
+        "desc": "在手机「设置 → 关于本机」查看 HarmonyOS 版本号。输入后会判断并自动跳转到对应安装路线，不输入也可以直接点下面按钮。",
+        "inputLabel": "输入 HarmonyOS 版本号",
+        "placeholder": "例如 4.2 / 5.0 / 6.0",
+        "submitLabel": "判断版本",
+        "hint": "只在本机判断，不会保存或上传你的输入。",
+        "compatTarget": "harmony-compat",
+        "nextTarget": "harmony-next"
+      },
+      "steps": [
+        {
+          "id": "choose",
+          "title": "确认鸿蒙版本",
+          "time": "约 1 分钟",
+          "goal": "输入或选择你的鸿蒙版本。",
+          "tip": "",
+          "verify": "已确认版本并进入对应安装路线。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已确认我的鸿蒙版本。"
+            }
+          ],
+          "links": [],
+          "hideLinks": true,
+          "hideImages": true,
+          "instructions": []
+        }
+      ],
+      "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
+    },
+    {
+      "id": "harmony-compat",
+      "name": "鸿蒙兼容安卓版 DSH GO 安装教程",
+      "icon": "phone",
+      "hiddenOnHome": true,
+      "desc": "适合 HarmonyOS 4.x 及以下（兼容安卓应用）：装 Clash Meta 安卓 APK 和 DSH GO 安卓版。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。"
+        ]
+      },
+      "steps": [
+        {
+          "id": "hc1",
+          "title": "下载并安装 Clash Meta（兼容安卓版）",
+          "time": "约 6 分钟",
+          "goal": "HarmonyOS 4.x 及以下兼容安卓应用：下载 Clash Meta（cmfa）安卓 APK 并安装。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
+            ],
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已下载并安装 Clash Meta（cmfa）安卓版，能正常打开。"
+            },
+            {
+              "id": "b",
+              "text": "已允许浏览器 / 文件管理「安装未知来源应用」。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "tip": "没有🪜时 GitHub / F-Droid 直链可能很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机。",
+          "verify": "已装好 Clash Meta（cmfa）并能正常打开。",
+          "instructions": [],
+          "methods": {
+            "title": "下载链接（兼容安卓版）",
+            "note": "HarmonyOS 4.x 及以下可以直接安装安卓 APK；如果系统提示「纯净模式 / 外部来源安装」，按提示允许本次安装即可。",
+            "items": [
+              {
+                "badge": "兼容安卓",
+                "tone": "green",
+                "title": "Clash Meta（cmfa）安卓 APK",
+                "desc": "优先 F-Droid 直链；慢就用备用直链或网盘。下载后允许「安装未知来源应用」再安装。",
+                "links": [
+                  {
+                    "name": "安卓官方直链（F-Droid）",
+                    "url": "https://f-droid.org/repo/com.github.metacubex.clash.meta_211036.apk",
+                    "purpose": "安卓官方直链 apk；没代理可能很慢。"
+                  },
+                  {
+                    "name": "安卓备用直链（universal 通用版）",
+                    "url": "https://bucket.universalnetwork.online/clients/cmfa-2.11.30-universal.apk",
+                    "purpose": "官网慢或打不开时用这个。"
+                  },
+                  {
+                    "name": "网盘下载（与电脑端同一网盘）",
+                    "url": "https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db",
+                    "purpose": "提取码 r4db。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": "",
+          "hideImages": true
+        },
+        {
+          "id": "hc2",
+          "title": "导入免费临时订阅并开启代理",
+          "time": "约 3 分钟",
+          "goal": "把临时免费订阅导入手机 Clash，连接成功并测试代理生效。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已把临时订阅链接导入 Clash Meta。"
+            },
+            {
+              "id": "b",
+              "text": "已启动连接并允许 VPN，刷新 / 测延迟后有延迟数值。"
+            },
+            {
+              "id": "c",
+              "text": "已打开 ChatGPT 网页版，页面能正常加载（代理已生效）。"
+            }
+          ],
+          "links": [
+            {
+              "name": "临时免费订阅链接",
+              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
+              "purpose": "复制后按配图导入手机 Clash。",
+              "copyOnly": true,
+              "copyLabel": "复制订阅链接"
+            },
+            {
+              "name": "ChatGPT 网页版（测试代理）",
+              "url": "https://chatgpt.com/",
+              "purpose": "点「打开」能进入 ChatGPT 页面，就说明代理已生效。"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/clash-meta-create-config.jpg",
+              "caption": "图 1（兼容安卓版 Clash Meta）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。",
+              "width": 1272,
+              "height": 2772,
+              "annotations": [
+                {
+                  "box": [
+                    0.16,
+                    0.245,
+                    0.52,
+                    0.315
+                  ],
+                  "text": "选「URL · 从 URL 导入」",
+                  "at": [
+                    0.69,
+                    0.28
+                  ]
+                }
+              ]
+            },
+            {
+              "src": "assets/clash-meta-url.jpg",
+              "caption": "图 2（兼容安卓版 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
+              "width": 1272,
+              "height": 2772,
+              "annotations": [
+                {
+                  "box": [
+                    0.13,
+                    0.455,
+                    0.87,
+                    0.56
+                  ],
+                  "text": "粘贴临时订阅链接",
+                  "at": [
+                    0.5,
+                    0.415
+                  ]
+                },
+                {
+                  "box": [
+                    0.735,
+                    0.588,
+                    0.905,
+                    0.635
+                  ],
+                  "text": "点「确认」",
+                  "at": [
+                    0.58,
+                    0.612
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "tip": "导入失败时先检查链接是否复制完整（不要带空格）；点「配置」页卡片可切换订阅。",
+          "verify": "Clash Meta 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
+          "instructions": [],
+          "linksTitle": "订阅与测试"
+        },
+        {
+          "id": "hc3",
+          "title": "注册自己的机场（可选）",
+          "time": "约 8 分钟（可选）",
+          "goal": "临时免费订阅可以继续用；想更稳定再注册自己的机场（1 元试用是可选，不强迫）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "（可选）已注册机场并选好套餐（1 元试用不强制）。"
+            },
+            {
+              "id": "b",
+              "text": "已把订阅链接导入Clash Meta；有多个卡片时点自己的卡片切换即可。"
+            },
+            {
+              "id": "c",
+              "text": "已回首页重新连接并看到延迟数值。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/ninjacloud-plan-popup.png",
+              "caption": "图 1：机场网站（手机浏览器同样适用）：购买套餐 → 用户中心 → 订阅 → 弹窗复制 / 导入。",
+              "width": 1263,
+              "height": 917,
+              "annotations": [
+                {
+                  "box": [
+                    0.012,
+                    0.138,
+                    0.195,
+                    0.192
+                  ],
+                  "text": "① 点「用户中心」",
+                  "at": [
+                    0.29,
+                    0.165
+                  ]
+                },
+                {
+                  "box": [
+                    0.012,
+                    0.312,
+                    0.195,
+                    0.365
+                  ],
+                  "text": "② 点「购买套餐」",
+                  "at": [
+                    0.28,
+                    0.338
+                  ]
+                },
+                {
+                  "box": [
+                    0.325,
+                    0.612,
+                    0.475,
+                    0.678
+                  ],
+                  "text": "③ 点「订阅」",
+                  "at": [
+                    0.4,
+                    0.565
+                  ]
+                },
+                {
+                  "box": [
+                    0.62,
+                    0.395,
+                    0.905,
+                    0.645
+                  ],
+                  "text": "复制链接 / 导入",
+                  "at": [
+                    0.72,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "",
+          "tip": "不注册也能继续用临时免费订阅；导入自己的订阅后，在「配置」页点卡片切换。",
+          "verify": "手机 Clash 已成功导入自己的订阅链接并能连接成功（显示延迟数值）。",
+          "instructions": [
+            "想注册再点下面任一机场链接；打不开就换备用机场。",
+            "选套餐（1 元试用可选）→ 用户中心 → 订阅 → 复制链接或导入 Clash。",
+            "回手机 Clash 导入；有多个卡片时点自己的卡片切换，再重新连接。"
+          ],
+          "methods": {
+            "title": "注册方式（可选）",
+            "note": "不注册也可以用临时订阅；想更稳定再任选一家，步骤相同。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云",
+                "desc": "步骤见配图；打不开就用备用机场。",
+                "links": [
+                  {
+                    "name": "忍者云",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "注册链接；打开前先确认手机代理已开启。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场",
+                "desc": "步骤完全相同。",
+                "links": [
+                  {
+                    "name": "备用机场",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "打不开忍者云时用这个。"
+                  }
+                ]
+              }
+            ]
+          },
+          "optional": {
+            "buttonLabel": "先不注册，跳过这一步",
+            "note": "不注册也能继续用临时免费订阅；想更稳定再回来注册。",
+            "confirmTitle": "跳过注册机场？",
+            "confirmDesc": "将把这一步标记为已跳过，直接进入下一步；之后仍可回来查看。",
+            "confirmButton": "确认跳过"
+          }
+        },
+        {
+          "id": "hc4",
+          "title": "下载并安装 DSH GO（兼容安卓版）",
+          "time": "约 5 分钟",
+          "goal": "HarmonyOS 4.x 及以下安装 DSH GO 安卓版：优先官网，也可用 GitHub 直链（arm64 apk）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已下载并安装 DSH GO 安卓版，能打开到主界面。"
+            },
+            {
+              "id": "b",
+              "text": "已只授予必要权限，没有把支付、短信、无障碍等敏感权限交给它。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/dshgo-home.jpg",
+              "caption": "图 1（安卓 DSH GO）：装好打开后进入主界面，顶部能看到 DSH 和模型名称，在底部输入框「给 DSH 发消息…」就能开始对话。",
+              "width": 1272,
+              "height": 2772,
+              "annotations": [
+                {
+                  "box": [
+                    0.06,
+                    0.412,
+                    0.64,
+                    0.455
+                  ],
+                  "text": "看到 DSH 主界面",
+                  "at": [
+                    0.42,
+                    0.51
+                  ]
+                },
+                {
+                  "box": [
+                    0.03,
+                    0.925,
+                    0.975,
+                    0.982
+                  ],
+                  "text": "在这里输入问题",
+                  "at": [
+                    0.5,
+                    0.87
+                  ]
+                }
+              ]
+            }
+          ],
+          "tip": "DSH GO 使用本身不需要🪜；GitHub 直链慢就把链接发给任意 AI [[blue:换源]]。",
+          "verify": "DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。",
+          "instructions": [],
+          "methods": {
+            "title": "下载链接（安卓 APK）",
+            "note": "兼容安卓的鸿蒙（4.x 及以下）直接使用安卓版安装包；官网下载一般不用🪜。",
+            "items": [
+              {
+                "badge": "兼容安卓",
+                "tone": "green",
+                "title": "安卓兼容版：DSH GO（官网推荐）",
+                "desc": "优先官网下载（一般不用🪜）；GitHub 直链慢就换源或开 Clash。",
+                "links": [
+                  {
+                    "name": "DSH GO 官网下载（安卓推荐）",
+                    "url": "https://go.chimneys.ai/download",
+                    "purpose": "官网下载页，安卓推荐。"
+                  },
+                  {
+                    "name": "安卓 GitHub 直链（arm64 apk · v2.2.0）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk",
+                    "purpose": "安卓 arm64 安装包（v2.2.0）。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": "",
+          "hideImages": false
+        }
+      ],
+      "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
+    },
+    {
+      "id": "harmony-next",
+      "name": "纯血鸿蒙版 DSH GO 安装教程",
+      "icon": "phone",
+      "hiddenOnHome": true,
+      "desc": "适合 HarmonyOS NEXT 5.x 及以上（纯血鸿蒙）：装鸿蒙原生代理 ClashBox 和 DSH GO 鸿蒙版（需自签）。",
+      "notice": {
+        "title": "使用前必读（很重要）",
+        "items": [
+          "禁止在校园网（校园 Wi-Fi / 有线网）下使用代理，会被学校通报处理。",
+          "只用于查阅学习资料和正常使用 AI，请文明用网、遵守法律法规。",
+          "需要代理时请改用手机热点等非校园网网络，风险与责任自负。"
+        ]
+      },
+      "steps": [
+        {
+          "id": "hn1",
+          "title": "安装鸿蒙原生代理 ClashBox（需自签 / 应用市场）",
+          "time": "约 10 分钟（含自签）",
+          "goal": "纯血鸿蒙 5.x 及以上不能装安卓 APK；先准备原生鸿蒙代理客户端 ClashBox（未签名 HAP 需自签，或看华为应用市场是否可搜到）。",
+          "gate": {
+            "title": "开始前请先阅读使用须知",
+            "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
+            "items": [
+              "文明用网：只用于查阅学习资料、正常使用 AI 工具，不得用于任何违法违规用途，不得传播违法信息。",
+              {
+                "text": "严禁在校园网（校园 Wi-Fi、宿舍有线网）下使用代理，违规会被学校通报并处理。",
+                "level": "danger"
+              },
+              "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
+              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
+            ],
+            "countdown": 5,
+            "note": "同意后才会显示下面的下载地址；不同意会回到路线选择页。",
+            "agreeText": "我已阅读并同意",
+            "declineText": "不同意，返回"
+          },
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已了解纯血鸿蒙不能直接安装安卓 APK。"
+            },
+            {
+              "id": "b",
+              "text": "已通过官方发布页或应用市场获取 ClashBox，并能正常打开。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "tip": "鸿蒙 NEXT 未签名 HAP 需要自签 / 开发者签名；自签工具与教程可在 B 站搜索「鸿蒙 HAP 自签」「Auto-installer」自查。",
+          "verify": "已装好并打开鸿蒙原生代理 ClashBox（或当前可用的原生代理客户端）。",
+          "instructions": [
+            "在手机「设置 → 关于本机」确认是 HarmonyOS NEXT（5.x 及以上）；纯血鸿蒙不能直接安装安卓 APK。",
+            "打开 ClashBox 官方发布页查看最新安装方式：华为应用市场若能搜到可直接安装；未签名 HAP 需自行签名（教程 B 站自查）。",
+            "装好后打开 ClashBox，按提示允许 VPN 等必要权限。"
+          ],
+          "methods": {
+            "title": "获取代理客户端",
+            "note": "由于鸿蒙 NEXT 未签名 HAP 需要开发者签名，无法提供可直接安装的安装包链接；请走官方页面或应用市场。",
+            "items": [
+              {
+                "badge": "纯血鸿蒙",
+                "tone": "orange",
+                "title": "ClashBox（官方发布页 / 应用市场）",
+                "desc": "由于华为应用市场地区与签名限制，无法提供可直接安装的安装包链接；请到官方发布页查看安装说明（未签名 HAP 需自签），或先在华为应用市场搜索「ClashBox」（部分海外区或可用区账号可搜到）。",
+                "bullets": [
+                  "官方发布页提供 HarmonyOS NEXT 版本说明与未签名 HAP（需自签）。",
+                  "若华为应用市场能搜到 ClashBox，优先从应用市场直接安装。"
+                ],
+                "links": [
+                  {
+                    "name": "ClashBox 官方发布页",
+                    "url": "https://clashbox.org/clashbox-releases/",
+                    "purpose": "官方入口：查看鸿蒙 NEXT 版本与安装说明（未签名 HAP 需自签，无法提供可直接安装的安装包链接）。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": "",
+          "hideImages": true
+        },
+        {
+          "id": "hn2",
+          "title": "导入免费临时订阅并开启代理",
+          "time": "约 3 分钟",
+          "goal": "把临时免费订阅导入鸿蒙原生代理 ClashBox，连接成功并测试代理生效。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已把临时订阅链接导入 ClashBox（配置 / 订阅页添加 URL）。"
+            },
+            {
+              "id": "b",
+              "text": "已启动连接并允许 VPN，刷新 / 测延迟后有延迟数值。"
+            },
+            {
+              "id": "c",
+              "text": "已打开 ChatGPT 网页版，页面能正常加载（代理已生效）。"
+            }
+          ],
+          "links": [
+            {
+              "name": "临时免费订阅链接",
+              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
+              "purpose": "复制后按配图导入手机 Clash。",
+              "copyOnly": true,
+              "copyLabel": "复制订阅链接"
+            },
+            {
+              "name": "ChatGPT 网页版（测试代理）",
+              "url": "https://chatgpt.com/",
+              "purpose": "点「打开」能进入 ChatGPT 页面，就说明代理已生效。"
+            }
+          ],
+          "images": [],
+          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "tip": "ClashBox 不同版本界面略有差异：找「配置 / 订阅 / URL 导入」入口即可。",
+          "verify": "ClashBox 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
+          "instructions": [
+            "打开 ClashBox，进入「配置 / 订阅」页面，新建配置或订阅 URL。",
+            "粘贴上面的临时订阅链接并保存。",
+            "回到首页启用该配置，允许 VPN 后测延迟；再打开 ChatGPT 网页验证。"
+          ],
+          "linksTitle": "订阅与测试",
+          "hideImages": true
+        },
+        {
+          "id": "hn3",
+          "title": "注册自己的机场（可选）",
+          "time": "约 8 分钟（可选）",
+          "goal": "临时免费订阅可以继续用；想更稳定再注册自己的机场（1 元试用是可选，不强迫）。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "（可选）已注册机场并选好套餐（1 元试用不强制）。"
+            },
+            {
+              "id": "b",
+              "text": "已把订阅链接导入ClashBox；有多个卡片时点自己的卡片切换即可。"
+            },
+            {
+              "id": "c",
+              "text": "已回首页重新连接并看到延迟数值。"
+            }
+          ],
+          "links": [],
+          "images": [
+            {
+              "src": "assets/ninjacloud-plan-popup.png",
+              "caption": "图 1：机场网站（手机浏览器同样适用）：购买套餐 → 用户中心 → 订阅 → 弹窗复制 / 导入。",
+              "width": 1263,
+              "height": 917,
+              "annotations": [
+                {
+                  "box": [
+                    0.012,
+                    0.138,
+                    0.195,
+                    0.192
+                  ],
+                  "text": "① 点「用户中心」",
+                  "at": [
+                    0.29,
+                    0.165
+                  ]
+                },
+                {
+                  "box": [
+                    0.012,
+                    0.312,
+                    0.195,
+                    0.365
+                  ],
+                  "text": "② 点「购买套餐」",
+                  "at": [
+                    0.28,
+                    0.338
+                  ]
+                },
+                {
+                  "box": [
+                    0.325,
+                    0.612,
+                    0.475,
+                    0.678
+                  ],
+                  "text": "③ 点「订阅」",
+                  "at": [
+                    0.4,
+                    0.565
+                  ]
+                },
+                {
+                  "box": [
+                    0.62,
+                    0.395,
+                    0.905,
+                    0.645
+                  ],
+                  "text": "复制链接 / 导入",
+                  "at": [
+                    0.72,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "",
+          "tip": "不注册也能继续用临时免费订阅；导入自己的订阅后，在「配置」页点卡片切换。",
+          "verify": "手机 Clash 已成功导入自己的订阅链接并能连接成功（显示延迟数值）。",
+          "instructions": [
+            "想注册再点下面任一机场链接；打不开就换备用机场。",
+            "选套餐（1 元试用可选）→ 用户中心 → 订阅 → 复制链接或导入 ClashBox。",
+            "回 ClashBox 导入；有多个配置时点自己的卡片切换，再重新连接。"
+          ],
+          "methods": {
+            "title": "注册方式（可选）",
+            "note": "不注册也可以用临时订阅；想更稳定再任选一家，步骤相同。",
+            "items": [
+              {
+                "badge": "优先",
+                "tone": "sky",
+                "title": "忍者云",
+                "desc": "步骤见配图；打不开就用备用机场。",
+                "links": [
+                  {
+                    "name": "忍者云",
+                    "url": "https://app5.ninjacloud.online/register?code=KQFasPbo",
+                    "purpose": "注册链接；打开前先确认手机代理已开启。"
+                  }
+                ]
+              },
+              {
+                "badge": "备用",
+                "tone": "orange",
+                "title": "备用机场",
+                "desc": "步骤完全相同。",
+                "links": [
+                  {
+                    "name": "备用机场",
+                    "url": "https://url.didiaolink.top/#/desxa4?code=DDeGk4nR",
+                    "purpose": "打不开忍者云时用这个。"
+                  }
+                ]
+              }
+            ]
+          },
+          "optional": {
+            "buttonLabel": "先不注册，跳过这一步",
+            "note": "不注册也能继续用临时免费订阅；想更稳定再回来注册。",
+            "confirmTitle": "跳过注册机场？",
+            "confirmDesc": "将把这一步标记为已跳过，直接进入下一步；之后仍可回来查看。",
+            "confirmButton": "确认跳过"
+          }
+        },
+        {
+          "id": "hn4",
+          "title": "下载并安装 DSH GO（纯血鸿蒙版）",
+          "time": "约 8 分钟（含自签）",
+          "goal": "纯血鸿蒙 5.x 及以上使用 DSH GO 鸿蒙版（ohos 未签名 hap），需要自签 / 侧载。",
+          "substeps": [
+            {
+              "id": "a",
+              "text": "已到官方发布页确认 DSH GO 鸿蒙版安装说明（未签名 HAP 需自签 / 侧载）。"
+            },
+            {
+              "id": "b",
+              "text": "已安装并打开 DSH GO；只授予必要权限。"
+            }
+          ],
+          "links": [],
+          "images": [],
+          "tip": "DSH GO 使用本身不需要🪜；鸿蒙签名问题与自签教程可在 B 站搜索「DSH GO 鸿蒙 自签」自查。",
+          "verify": "DSH GO 已安装并能打开；已确认只授予必要权限、未开放支付等敏感权限。",
+          "instructions": [
+            "点下方官方 GitHub Releases 跳转链接，查看鸿蒙版本说明（官方只提供未签名 hap / 源码）。",
+            "按官方首次上机指南或 B 站自签教程完成 HAP 签名 / 侧载；官方当前说明要求 HarmonyOS 7.0 / API 26+，5.x / 6.x 可能无法安装，以发布页为准。",
+            "安装后打开 DSH GO，只授予必要权限。"
+          ],
+          "methods": {
+            "title": "下载方式（纯血鸿蒙）",
+            "note": "由于鸿蒙未签名 HAP 需要开发者签名，无法提供可直接安装的安装包链接；下面只提供官方发布页跳转。",
+            "items": [
+              {
+                "badge": "纯血鸿蒙",
+                "tone": "orange",
+                "title": "DSH GO 鸿蒙版（官方发布页）",
+                "desc": "由于鸿蒙对未签名 HAP 的安装限制，官方只提供未签名 hap / 源码，无法提供可直接安装的安装包链接；需自签或按官方首次上机指南侧载（官方说明 HarmonyOS 7.0 / API 26+，以发布页为准）。",
+                "bullets": [
+                  "官方 GitHub Releases 页面提供鸿蒙未签名 HAP，需自签后安装。",
+                  "自签与侧载教程可在 B 站搜索「DSH GO 鸿蒙 自签」。"
+                ],
+                "links": [
+                  {
+                    "name": "DSH GO 官方发布页（GitHub Releases）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/latest",
+                    "purpose": "官方发布页跳转，查看鸿蒙版本说明；未签名 HAP 不能直接安装，需自签。"
+                  }
+                ]
+              }
+            ]
+          },
+          "warning": "",
+          "hideImages": true
+        }
+      ],
+      "doneContactPromo": "加我微信，有 [[green:300 元 DeepSeek 额度]]领取教程（仅限大学生）。"
     }
   ],
   "dshgoPurge": {
-    "buttonLabel": "DSH GO 破甲",
+    "buttonLabel": "DSH GO点我",
     "steps": [
       {
         "title": "加微信，要压缩包",
@@ -4938,6 +5933,9 @@ const SITE_CONFIG = {
   let resetModalMode = 'reset';     /* reset：重置路线；skip：跳过可选步骤 */
   let resetModalStepIndex = -1;
   let toastTimer = null;
+  let harmonyCheckTimer = null;
+  let harmonyCheckTarget = null;
+  let harmonyCheckLeft = 0;
   let gateContext = null;      /* 当前弹出的使用须知属于哪条路线的哪一步 */
   let gateTimer = null;        /* 同意按钮的倒计时定时器 */
   let gateLeft = 0;
@@ -5366,43 +6364,136 @@ const SITE_CONFIG = {
   /* ============================================================
    * 3. 进度状态：读取、校验、持久化
    * ============================================================ */
-  const PHONE_PLATFORMS = [
-    { id: 'android', label: '安卓' },
-    { id: 'ios', label: '苹果' },
-    { id: 'harmony', label: '鸿蒙' }
-  ];
-  function normalizePhonePlatform(value) {
-    return (value === 'android' || value === 'ios' || value === 'harmony') ? value : 'android';
-  }
-  function getPhonePlatform() {
-    return normalizePhonePlatform(uiState && uiState.phonePlatform);
-  }
   function normalizeUi(raw) {
-    return {
-      bgHidden: !!(raw && raw.bgHidden === true),
-      phonePlatform: normalizePhonePlatform(raw && raw.phonePlatform)
-    };
+    return { bgHidden: !!(raw && raw.bgHidden === true) };
   }
-  function stepImagesForPlatform(step) {
-    const images = Array.isArray(step.images) ? step.images : [];
-    const platform = getPhonePlatform();
-    return images.filter(function (img) {
-      return !img || typeof img !== 'object' || !img.platform || img.platform === platform;
-    });
+  function findTrackIndexById(id) {
+    return getTracks().findIndex(function (t) { return t.id === id; });
   }
-  function stepHasOnlyPlatformImages(step) {
-    const images = Array.isArray(step.images) ? step.images : [];
-    return images.length > 0 && images.every(function (img) { return img && typeof img === 'object' && !!img.platform; });
+  function routeEyebrowLabel(track, index) {
+    if (!track) return '路线';
+    if (track.id === 'mac-codex') return '路线 A · Mac 版';
+    if (track.id === 'iphone-dshgo') return '路线 B · Apple 版';
+    if (track.id === 'harmony-dshgo' || track.id === 'harmony-compat') return '路线 B · 鸿蒙版';
+    if (track.id === 'harmony-next') return '路线 B · 纯血鸿蒙版';
+    return '路线 ' + trackLetter(index);
   }
-  function renderPhonePlatformSwitchHtml() {
-    const active = getPhonePlatform();
-    return '<div class="phone-platform-bar card" role="group" aria-label="选择手机系统">' +
-      '<span class="phone-platform-label">手机系统</span>' +
-      '<div class="phone-platform-opts">' + PHONE_PLATFORMS.map(function (item) {
-        const isActive = item.id === active;
-        return '<button type="button" class="phone-platform-btn phone-platform-btn--' + item.id + (isActive ? ' is-active' : '') + '" data-action="select-phone-platform" data-platform="' + item.id + '" data-focus-key="phone-platform-' + item.id + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' + item.label + '</button>';
-      }).join('') + '</div>' +
-    '</div>';
+  function isHarmonyPickerTrack(track) {
+    return !!(track && track.id === 'harmony-dshgo' && track.versionPicker && typeof track.versionPicker === 'object');
+  }
+  function parseHarmonyVersion(value) {
+    const raw = String(value == null ? '' : value).trim().toLowerCase();
+    if (!raw) return '';
+    if (/next|纯血/.test(raw)) return 'next';
+    const m = raw.match(/(\d+)(?:\.(\d+))?/);
+    if (!m) return '';
+    const major = parseInt(m[1], 10);
+    if (!isFinite(major)) return '';
+    if (major >= 5) return 'next';
+    if (major >= 2 && major <= 4) return 'compat';
+    return '';
+  }
+  function clearHarmonyCheckTimer() {
+    if (harmonyCheckTimer) {
+      window.clearInterval(harmonyCheckTimer);
+      harmonyCheckTimer = null;
+    }
+    harmonyCheckTarget = null;
+    harmonyCheckLeft = 0;
+  }
+  function openTrackById(trackId) {
+    const idx = findTrackIndexById(trackId);
+    if (idx >= 0) handleSelectTrack(idx);
+  }
+  function scheduleHarmonyRedirect(targetId, label) {
+    clearHarmonyCheckTimer();
+    harmonyCheckTarget = targetId;
+    harmonyCheckLeft = 3;
+    function paint() {
+      const resultEl = document.getElementById('harmonyVersionResult');
+      if (!resultEl) return;
+      resultEl.className = 'harmony-version-result is-ok';
+      resultEl.innerHTML = '识别为 <strong>' + esc(label) + '</strong>：正在跳转到对应安装路线，<strong id="harmonyCountdown">' + harmonyCheckLeft + '</strong> 秒后自动跳转…';
+    }
+    paint();
+    harmonyCheckTimer = window.setInterval(function () {
+      harmonyCheckLeft -= 1;
+      if (harmonyCheckLeft <= 0) {
+        const target = harmonyCheckTarget;
+        clearHarmonyCheckTimer();
+        if (target) openTrackById(target);
+        return;
+      }
+      paint();
+    }, 1000);
+  }
+  function handleHarmonyVersionSubmit() {
+    const input = document.getElementById('harmonyVersionInput');
+    const resultEl = document.getElementById('harmonyVersionResult');
+    if (!input || !resultEl) return;
+    clearHarmonyCheckTimer();
+    const raw = String(input.value == null ? '' : input.value).trim();
+    if (!raw) {
+      resultEl.className = 'harmony-version-result is-warn';
+      resultEl.textContent = '还没有输入版本号：可以输入例如 4.2 或 5.0，或者直接点下面两个按钮进入。';
+      input.focus();
+      return;
+    }
+    const kind = parseHarmonyVersion(raw);
+    if (!kind) {
+      resultEl.className = 'harmony-version-result is-warn';
+      resultEl.textContent = '没看懂「' + raw + '」对应的版本：请输入类似 4.2、5.0、6.0 的数字版本号，或直接点下面按钮自己判断。';
+      return;
+    }
+    const track = getTrackById('harmony-dshgo');
+    const vp = track && track.versionPicker ? track.versionPicker : {};
+    if (kind === 'next') {
+      scheduleHarmonyRedirect(vp.nextTarget || 'harmony-next', '纯血鸿蒙版（HarmonyOS 5.x 及以上）');
+    } else {
+      scheduleHarmonyRedirect(vp.compatTarget || 'harmony-compat', '兼容安卓版（HarmonyOS 4.x 及以下）');
+    }
+  }
+  function renderHarmonyPickerHtml(track, trackIndex) {
+    const vp = track && track.versionPicker ? track.versionPicker : {};
+    const compatTarget = vp.compatTarget || 'harmony-compat';
+    const nextTarget = vp.nextTarget || 'harmony-next';
+    return '<section class="view track-view harmony-picker-view" aria-label="路线：' + esc(routeEyebrowLabel(track, trackIndex)) + '">' +
+      '<section class="route-head route-head--compact card" aria-labelledby="trackHeading">' +
+        '<div class="route-head-row">' +
+          '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>' + esc(routeEyebrowLabel(track, trackIndex)) + '</span></span>' +
+          '<h1 id="trackHeading" class="route-mini-title">' + richText(track.name, '鸿蒙 DSH GO 安装教程') + '</h1>' +
+        '</div>' +
+      '</section>' +
+      '<section class="harmony-picker-card card" aria-labelledby="viewHeading">' +
+        '<span class="eyebrow harmony-picker-eyebrow">' + svgIcon('phone') + '<span>先判断版本，再安装</span></span>' +
+        '<h2 id="viewHeading" tabindex="-1" class="harmony-picker-title">' + fmtInline(vp.title || '先确认你的鸿蒙版本') + '</h2>' +
+        '<p class="harmony-picker-desc">' + fmtInline(vp.desc || '') + '</p>' +
+        '<form class="harmony-version-form" id="harmonyVersionForm" novalidate>' +
+          '<label class="harmony-version-label" for="harmonyVersionInput">' + esc(vp.inputLabel || '输入 HarmonyOS 版本号') + '</label>' +
+          '<div class="harmony-version-row">' +
+            '<input id="harmonyVersionInput" class="harmony-version-input" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(vp.placeholder || '例如 4.2 / 5.0 / 6.0') + '" aria-describedby="harmonyVersionHint">' +
+            '<button type="submit" class="btn btn-primary harmony-version-submit" data-focus-key="harmony-version-submit">' + esc(vp.submitLabel || '判断版本') + '</button>' +
+          '</div>' +
+          '<p id="harmonyVersionHint" class="harmony-version-hint">' + esc(vp.hint || '') + '</p>' +
+        '</form>' +
+        '<div id="harmonyVersionResult" class="harmony-version-result" role="status" aria-live="polite"></div>' +
+        '<div class="harmony-divider"><span>不想输入？自己判断，直接点下面按钮</span></div>' +
+        '<div class="harmony-choice-grid">' +
+          '<button type="button" class="harmony-choice-btn harmony-choice-btn--compat" data-action="harmony-version-pick" data-target="' + esc(compatTarget) + '" data-focus-key="harmony-pick-compat">' +
+            '<span class="harmony-choice-badge">兼容安卓版</span>' +
+            '<strong>HarmonyOS 4.x 及以下</strong>' +
+            '<span class="harmony-choice-desc">装 Clash Meta 安卓 APK + DSH GO 安卓版</span>' +
+            '<em class="harmony-choice-go">点我进入 →</em>' +
+          '</button>' +
+          '<button type="button" class="harmony-choice-btn harmony-choice-btn--next" data-action="harmony-version-pick" data-target="' + esc(nextTarget) + '" data-focus-key="harmony-pick-next">' +
+            '<span class="harmony-choice-badge">纯血鸿蒙版</span>' +
+            '<strong>HarmonyOS 5.x 及以上（NEXT）</strong>' +
+            '<span class="harmony-choice-desc">装鸿蒙原生 ClashBox + DSH GO 鸿蒙版（需自签）</span>' +
+            '<em class="harmony-choice-go">点我进入 →</em>' +
+          '</button>' +
+        '</div>' +
+      '</section>' +
+    '</section>';
   }
 
   /* 加载时按当前 SITE_CONFIG 校正进度：
@@ -5665,7 +6756,9 @@ const SITE_CONFIG = {
 
     if (p) {
       if (p.finished) ctaLabel = '查看完成页';
-      else ctaLabel = '继续这条路线';
+      else ctaLabel = track.id === 'phone-dshgo' ? '继续安装（安卓）' : '继续这条路线';
+    } else if (track.id === 'phone-dshgo') {
+      ctaLabel = '开始安装（安卓）';
     }
     if (!steps.length) ctaLabel = '步骤待补充';
 
@@ -5682,16 +6775,16 @@ const SITE_CONFIG = {
           const macIndex = getTracks().findIndex(function (t) { return t.id === 'mac-codex'; });
           return '<span class="route-top-actions">' +
             '<button type="button" class="route-platform-btn" data-action="select-track" data-track-index="' + index + '" data-focus-key="win64-route-btn" aria-label="进入 64 位 Windows 安装教程">64 位 Windows</button>' +
-            (macIndex >= 0 ? '<button type="button" class="route-mac-btn" data-action="select-track" data-track-index="' + macIndex + '" data-focus-key="mac-route-btn" aria-label="进入 Mac 版安装教程">Mac 版</button>' : '') +
+            (macIndex >= 0 ? '<button type="button" class="route-mac-btn" data-action="select-track" data-track-index="' + macIndex + '" data-focus-key="mac-route-btn" aria-label="进入 Mac 版安装教程">Mac点我</button>' : '') +
           '</span>';
         })() : '') +
         (track.id === 'phone-dshgo' ? (function () {
-          const activePhone = getPhonePlatform();
+          const iosIndex = findTrackIndexById('iphone-dshgo');
+          const harmonyIndex = findTrackIndexById('harmony-dshgo');
           return '<span class="route-top-actions">' +
-            PHONE_PLATFORMS.map(function (item) {
-              return '<button type="button" class="route-platform-btn route-phone-btn--' + item.id + (item.id === activePhone ? ' is-active' : '') + '" data-action="select-phone-platform" data-platform="' + item.id + '" data-focus-key="home-phone-platform-' + item.id + '" aria-label="进入手机 ' + item.label + ' 安装分类">' + item.label + '</button>';
-            }).join('') +
-            '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO 破甲')) + '</span></button>' +
+            (iosIndex >= 0 ? '<button type="button" class="route-platform-btn route-phone-btn--ios" data-action="select-track" data-track-index="' + iosIndex + '" data-focus-key="home-iphone-btn" aria-label="进入 Apple 手机 DSH GO 安装教程">Apple点我</button>' : '') +
+            (harmonyIndex >= 0 ? '<button type="button" class="route-platform-btn route-phone-btn--harmony" data-action="select-track" data-track-index="' + harmonyIndex + '" data-focus-key="home-harmony-btn" aria-label="进入鸿蒙 DSH GO 安装教程">鸿蒙点我</button>' : '') +
+            '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO点我')) + '</span></button>' +
           '</span>';
         })() : '') +
       '</div>' +
@@ -5726,7 +6819,7 @@ const SITE_CONFIG = {
       : '';
     return '<section class="route-head route-head--compact card" aria-labelledby="trackHeading">' +
       '<div class="route-head-row">' +
-        '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>' + (track.id === 'mac-codex' ? '路线 A · Mac 版' : '路线 ' + trackLetter(index)) + '</span></span>' +
+        '<span class="eyebrow">' + svgIcon(getTrackIcon(track)) + '<span>' + esc(routeEyebrowLabel(track, index)) + '</span></span>' +
         '<h1 id="trackHeading" class="route-mini-title">' + richText(track.name, '路线 ' + trackLetter(index)) + '</h1>' +
         (pending ? pendingBadge() : '') +
         '<button type="button" class="route-reset-btn" data-action="open-reset" aria-label="重置本路线" title="重置本路线">' + svgIcon('reset') + '</button>' +
@@ -5821,10 +6914,7 @@ const SITE_CONFIG = {
   /* 多种方法卡片：每种方法下面直接给出对应链接（SITE_CONFIG 的 step.methods，兼容旧 paths） */
   function renderMethodsHtml(step) {
     const cfg = getMethodConfig(step);
-    const phonePlatform = getPhonePlatform();
-    const items = getPathItems(step).filter(function (item) {
-      return !item || typeof item !== 'object' || !item.platform || item.platform === phonePlatform;
-    });
+    const items = getPathItems(step);
     if (!cfg || !items.length) return '';
     const title = plainText(cfg.title, '可选方法');
     const note = isPending(cfg.note) ? '' : '<p class="method-note">' + multiline(cfg.note, '') + '</p>';
@@ -5871,7 +6961,7 @@ const SITE_CONFIG = {
   }
 
   function renderImagesHtml(step, stepIndex) {
-    const images = stepImagesForPlatform(step);
+    const images = Array.isArray(step.images) ? step.images : [];
     if (!images.length && step.hideImages === true) return '';
     if (!images.length) {
       return '<div class="image-grid"><figure class="image-item">' +
@@ -5983,8 +7073,8 @@ const SITE_CONFIG = {
         '</section>'
       : '';
 
-    const imgs = stepImagesForPlatform(step);
-    const imagesFoldHtml = ((step.hideImages === true && !imgs.length) || (!imgs.length && stepHasOnlyPlatformImages(step)))
+    const imgs = Array.isArray(step.images) ? step.images : [];
+    const imagesFoldHtml = (step.hideImages === true && !imgs.length)
       ? ''
       : '<details class="fold-box images-fold" open>' +
           '<summary>' + svgIcon('image') + '<span class="fold-title">配图' + (imgs.length ? '（' + imgs.length + ' 张 · 点击放大）' : '') + '</span><span class="fold-meta" aria-hidden="true"></span></summary>' +
@@ -6029,9 +7119,9 @@ const SITE_CONFIG = {
     const stats = getTrackStats(track);
     const trackIndex = Math.max(0, getTracks().indexOf(track));
 
-    return '<section class="view track-view" aria-label="路线：' + esc(plainText(track.name, track.id === 'mac-codex' ? '路线 A · Mac 版' : '路线 ' + trackLetter(trackIndex))) + '">' +
+    if (isHarmonyPickerTrack(track)) return renderHarmonyPickerHtml(track, trackIndex);
+    return '<section class="view track-view" aria-label="路线：' + esc(routeEyebrowLabel(track, trackIndex)) + '">' +
       renderRouteHeadHtml(track, trackIndex, steps, stats) +
-      (track.id === 'phone-dshgo' ? renderPhonePlatformSwitchHtml() : '') +
       renderStepNavHtml(track, steps, stepIndex, p) +
       renderStepCardHtml(track, stepIndex, p) +
     '</section>';
@@ -6225,6 +7315,7 @@ const SITE_CONFIG = {
   /* 所有路由解析后的统一入口：校验路线、步骤与锁定状态 */
   function applyTarget(target, options) {
     const opts = options || {};
+    clearHarmonyCheckTimer();
 
     if (!target || target.screen === 'home') {
       currentView = { screen: 'home' };
@@ -6927,17 +8018,11 @@ const SITE_CONFIG = {
         } else {
           go({ screen: 'home' });
         }
-      } else if (action === 'select-phone-platform') {
-        const platform = actionEl.dataset.platform;
-        if (platform === 'android' || platform === 'ios' || platform === 'harmony') {
-          uiState.phonePlatform = platform;
-          saveUi();
-          if (currentView.screen === 'track' && currentView.trackId === 'phone-dshgo') {
-            renderView({ focusKey: 'phone-platform-' + platform });
-          } else {
-            const phoneIndex = getTracks().findIndex(function (t) { return t.id === 'phone-dshgo'; });
-            if (phoneIndex >= 0) handleSelectTrack(phoneIndex);
-          }
+      } else if (action === 'harmony-version-pick') {
+        const target = actionEl.dataset.target;
+        if (target === 'harmony-compat' || target === 'harmony-next') {
+          clearHarmonyCheckTimer();
+          openTrackById(target);
         }
       } else if (action === 'select-track') {
         handleSelectTrack(Number(actionEl.dataset.trackIndex));
@@ -6971,6 +8056,14 @@ const SITE_CONFIG = {
         const track = currentTrack();
         if (track && currentView.screen === 'track') openGateModal(track, currentView.stepIndex);
       }
+    });
+
+    /* 鸿蒙版本输入表单：回车 / 点「判断版本」都走这里 */
+    document.addEventListener('submit', function (event) {
+      const form = event.target && event.target.id === 'harmonyVersionForm' ? event.target : null;
+      if (!form) return;
+      event.preventDefault();
+      handleHarmonyVersionSubmit();
     });
 
     /* 小步复选框变化 */
@@ -7075,7 +8168,7 @@ const SITE_CONFIG = {
       uiState = normalizeUi(readJson(STORAGE_KEYS.ui, null));
     } else {
       progressState = createEmptyProgress();
-      uiState = { bgHidden: false, phonePlatform: 'android' };
+      uiState = { bgHidden: false };
     }
     storageBanner.hidden = storageAvailable;
 
