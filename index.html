@@ -6782,7 +6782,7 @@ const SITE_CONFIG = {
           const iosIndex = findTrackIndexById('iphone-dshgo');
           const harmonyIndex = findTrackIndexById('harmony-dshgo');
           return '<span class="route-top-actions">' +
-            (iosIndex >= 0 ? '<button type="button" class="route-platform-btn route-phone-btn--ios" data-action="select-track" data-track-index="' + iosIndex + '" data-focus-key="home-iphone-btn" aria-label="进入 Apple 手机 DSH GO 安装教程">Apple点我</button>' : '') +
+            (iosIndex >= 0 ? '<button type="button" class="route-platform-btn route-phone-btn--ios" data-action="select-track" data-track-index="' + iosIndex + '" data-focus-key="home-iphone-btn" aria-label="进入 iOS 手机 DSH GO 安装教程">iOS点我</button>' : '') +
             (harmonyIndex >= 0 ? '<button type="button" class="route-platform-btn route-phone-btn--harmony" data-action="select-track" data-track-index="' + harmonyIndex + '" data-focus-key="home-harmony-btn" aria-label="进入鸿蒙 DSH GO 安装教程">鸿蒙点我</button>' : '') +
             '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO点我')) + '</span></button>' +
           '</span>';
