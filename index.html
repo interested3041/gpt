@@ -2220,6 +2220,49 @@ body { font-size: 15px; }
   line-height: 1.4;
   white-space: nowrap;
 }
+.route-top-actions .route-tool-btn { margin-left: 0; }
+.route-platform-btn.route-phone-btn--android { border-color: rgba(15, 118, 110, .32); background: #ecfdf8; color: #0f766e; }
+.route-platform-btn.route-phone-btn--android:hover { background: #d9f8ef; border-color: rgba(15, 118, 110, .5); }
+.route-platform-btn.route-phone-btn--ios { border-color: rgba(23, 106, 158, .30); background: #eaf6ff; color: #176a9e; }
+.route-platform-btn.route-phone-btn--ios:hover { background: #d9efff; border-color: rgba(23, 106, 158, .48); }
+.route-platform-btn.route-phone-btn--harmony { border-color: rgba(180, 83, 9, .32); background: #fff4e2; color: #9a5708; }
+.route-platform-btn.route-phone-btn--harmony:hover { background: #ffead0; border-color: rgba(180, 83, 9, .5); }
+.phone-platform-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid var(--line);
+}
+.phone-platform-label { flex: none; color: var(--ink-2); font-size: 12px; font-weight: 800; }
+.phone-platform-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.phone-platform-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(79, 95, 240, .22);
+  background: #f5f7ff;
+  color: #4a5578;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.phone-platform-btn.is-active { background: #e8ecff; border-color: rgba(79, 95, 240, .55); color: #2f3ab8; box-shadow: 0 2px 7px rgba(79, 95, 240, .16); }
+.phone-platform-btn--android.is-active { background: #e3faf3; border-color: rgba(15, 118, 110, .5); color: #0b6b5f; box-shadow: 0 2px 7px rgba(15, 118, 110, .14); }
+.phone-platform-btn--ios.is-active { background: #e3f2ff; border-color: rgba(23, 106, 158, .5); color: #145f8f; box-shadow: 0 2px 7px rgba(23, 106, 158, .14); }
+.phone-platform-btn--harmony.is-active { background: #ffefd7; border-color: rgba(180, 83, 9, .5); color: #8a4b07; box-shadow: 0 2px 7px rgba(180, 83, 9, .14); }
+@media (max-width: 360px) { .phone-platform-bar { gap: 6px; padding: 8px 10px; } .phone-platform-btn { padding: 5px 10px; } }
 .modal-card--guide { width: min(100%, 640px); }
 .guide-body { display: grid; gap: 10px; }
 .guide-step {
@@ -3655,7 +3698,7 @@ const SITE_CONFIG = {
       "id": "phone-dshgo",
       "name": "手机 DSH GO 安装教程",
       "icon": "phone",
-      "desc": "安卓装 Clash Meta、苹果装 Clash Mi，导入订阅并开启代理，再装国产 DSH GO。与电脑路线进度互不影响，随时可以切换。",
+      "desc": "按手机系统分类安装：安卓 / 苹果 iOS / 鸿蒙 HarmonyOS。安卓装 Clash Meta、苹果装 Clash Mi、鸿蒙按系统版本选代理，导入订阅并开启代理，再装 DSH GO。与电脑路线进度互不影响，随时可以切换。",
       "notice": {
         "title": "使用前必读（很重要）",
         "items": [
@@ -3667,9 +3710,9 @@ const SITE_CONFIG = {
       "steps": [
         {
           "id": "b1",
-          "title": "安装 Clash Meta（安卓）/ Clash Mi（iOS）",
+          "title": "按手机系统安装代理（安卓 / 苹果 / 鸿蒙）",
           "time": "约 6 分钟",
-          "goal": "安卓安装 Clash Meta（cmfa）；苹果在 App Store 安装 Clash Mi。",
+          "goal": "先确认手机系统，再装对应代理：安卓 Clash Meta、苹果 Clash Mi、鸿蒙按系统版本选原生代理或用卓易通。",
           "gate": {
             "title": "开始前请先阅读使用须知",
             "intro": "本页面只是操作说明。继续之前，请确认你能遵守下面几条：",
@@ -3691,11 +3734,11 @@ const SITE_CONFIG = {
           "substeps": [
             {
               "id": "a",
-              "text": "已装好对应软件：安卓 Clash Meta（cmfa）或苹果 Clash Mi。"
+              "text": "已按手机系统装好对应代理：安卓 Clash Meta（cmfa）/ 苹果 Clash Mi / 鸿蒙原生代理（旧版鸿蒙也可用卓易通装 Clash Meta）。"
             },
             {
               "id": "b",
-              "text": "能正常打开软件；安卓已允许「安装未知来源应用」。"
+              "text": "能正常打开软件；安卓（含卓易通里安装）已允许「安装未知来源应用」，鸿蒙未签名 HAP 已按教程完成自签。"
             }
           ],
           "links": [],
@@ -3732,15 +3775,16 @@ const SITE_CONFIG = {
                     0.205
                   ]
                 }
-              ]
+              ],
+              "platform": "ios"
             }
           ],
-          "tip": "没有🪜时 GitHub / F-Droid 直链可能很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机。",
-          "verify": "对应手机系统的代理软件已经装好并能打开（安卓 Clash Meta / 苹果 Clash Mi）。",
+          "tip": "没有🪜时 GitHub / F-Droid 直链可能很慢：把链接发给任意 AI [[blue:换源]]，或电脑下载后传手机。苹果 / 鸿蒙自签与安装教程可在 B 站自查。",
+          "verify": "已装好并打开当前手机系统对应的代理软件（安卓 Clash Meta / 苹果 Clash Mi / 鸿蒙原生代理）。",
           "instructions": [],
           "methods": {
             "title": "按手机系统下载",
-            "note": "安卓用 Clash Meta（cmfa），苹果用 Clash Mi。",
+            "note": "先看「设置 → 关于本机」确认系统：安卓用 Clash Meta，苹果用 Clash Mi，鸿蒙分纯血鸿蒙 5+ 和旧版鸿蒙。",
             "items": [
               {
                 "badge": "安卓",
@@ -3763,7 +3807,8 @@ const SITE_CONFIG = {
                     "url": "https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db",
                     "purpose": "提取码 r4db。"
                   }
-                ]
+                ],
+                "platform": "android"
               },
               {
                 "badge": "苹果 iOS",
@@ -3775,6 +3820,25 @@ const SITE_CONFIG = {
                     "name": "苹果 Clash Mi · App Store",
                     "url": "https://apps.apple.com/us/app/clash-mi/id6744321968",
                     "purpose": "跳转 App Store 安装 Clash Mi。"
+                  }
+                ],
+                "platform": "ios"
+              },
+              {
+                "badge": "鸿蒙",
+                "tone": "orange",
+                "platform": "harmony",
+                "title": "鸿蒙 HarmonyOS：按版本选代理",
+                "desc": "纯血鸿蒙（HarmonyOS NEXT 5.x 及以上）不能直接装安卓 APK，需用原生鸿蒙代理并自签；旧版鸿蒙（4.x 及以下）可先用卓易通装安卓版 Clash Meta，再导入订阅。",
+                "bullets": [
+                  "纯血鸿蒙 5.x+：装原生鸿蒙代理（如 ClashBox 未签名 HAP，需自签 / 开发者签名后再安装），教程可在 B 站自查。",
+                  "旧版鸿蒙 4.x 及以下：用卓易通安装安卓版 Clash Meta，按「安卓」卡片下载导入即可。"
+                ],
+                "links": [
+                  {
+                    "name": "ClashBox 官方发布页（鸿蒙 NEXT 未签名 HAP）",
+                    "url": "https://clashbox.org/clashbox-releases/",
+                    "purpose": "鸿蒙 NEXT 原生代理，下载后需按教程自签安装。"
                   }
                 ]
               }
@@ -3790,7 +3854,7 @@ const SITE_CONFIG = {
           "substeps": [
             {
               "id": "a",
-              "text": "已把临时订阅链接导入手机 Clash（安卓 Clash Meta / 苹果 Clash Mi）。"
+              "text": "已把临时订阅链接导入手机代理（安卓 Clash Meta / 苹果 Clash Mi / 鸿蒙原生代理）。"
             },
             {
               "id": "b",
@@ -3818,7 +3882,7 @@ const SITE_CONFIG = {
           "images": [
             {
               "src": "assets/clash-meta-create-config.jpg",
-              "caption": "图 1（安卓 Clash Meta）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。",
+              "caption": "图 1（安卓 Clash Meta 示意）：打开「配置」页点新建，进入「创建配置」后点「URL · 从 URL 导入」。",
               "width": 1272,
               "height": 2772,
               "annotations": [
@@ -3839,7 +3903,7 @@ const SITE_CONFIG = {
             },
             {
               "src": "assets/clash-meta-url.jpg",
-              "caption": "图 2（安卓 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
+              "caption": "图 2（安卓 Clash Meta 示意）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
               "width": 1272,
               "height": 2772,
               "annotations": [
@@ -3873,8 +3937,8 @@ const SITE_CONFIG = {
             }
           ],
           "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
-          "tip": "苹果 Clash Mi 在「配置 / 订阅」里添加订阅 URL，思路一样。",
-          "verify": "手机 Clash 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
+          "tip": "苹果 Clash Mi、鸿蒙原生代理都在「配置 / 订阅」里添加订阅 URL，思路和安卓一样；配图为安卓 Clash Meta 示意。",
+          "verify": "手机代理已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
           "instructions": [],
           "linksTitle": "订阅与测试"
         },
@@ -4010,9 +4074,9 @@ const SITE_CONFIG = {
         },
         {
           "id": "b4",
-          "title": "下载并安装 DSH GO",
+          "title": "按手机系统下载并安装 DSH GO",
           "time": "约 5 分钟",
-          "goal": "按手机系统下载安装 DSH GO；安卓优先官网。安装后只授权必要权限。",
+          "goal": "按手机系统下载安装 DSH GO：安卓优先官网，苹果 / 鸿蒙是未签名包需要自签。安装后只授权必要权限。",
           "substeps": [
             {
               "id": "a",
@@ -4057,7 +4121,8 @@ const SITE_CONFIG = {
                     0.87
                   ]
                 }
-              ]
+              ],
+              "platform": "android"
             }
           ],
           "tip": "DSH GO 使用本身不需要🪜；苹果 / 鸿蒙的签名问题自查 B 站教程。",
@@ -4065,7 +4130,7 @@ const SITE_CONFIG = {
           "instructions": [],
           "methods": {
             "title": "按手机系统下载",
-            "note": "安卓优先官网；苹果 / 鸿蒙是未签名包，需要自签。",
+            "note": "安卓优先官网；苹果 iOS / 鸿蒙 HarmonyOS 是未签名包，需要自签，教程 B 站自查。",
             "items": [
               {
                 "badge": "安卓",
@@ -4079,11 +4144,12 @@ const SITE_CONFIG = {
                     "purpose": "官网下载页，安卓推荐。"
                   },
                   {
-                    "name": "安卓 GitHub 直链（arm64 apk）",
-                    "url": "https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk",
-                    "purpose": "安卓 arm64 安装包。"
+                    "name": "安卓 GitHub 直链（arm64 apk · v2.2.0）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk",
+                    "purpose": "安卓 arm64 安装包（v2.2.0）。"
                   }
-                ]
+                ],
+                "platform": "android"
               },
               {
                 "badge": "苹果 iOS",
@@ -4092,11 +4158,12 @@ const SITE_CONFIG = {
                 "desc": "未签名 ipa，需要自签，教程 B 站自查。",
                 "links": [
                   {
-                    "name": "苹果 GitHub 直链（ios 未签名 ipa）",
-                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa",
-                    "purpose": "iOS 未签名 ipa。"
+                    "name": "苹果 GitHub 直链（ios 未签名 ipa · v2.2.0）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
+                    "purpose": "iOS 未签名 ipa（v2.2.0）。"
                   }
-                ]
+                ],
+                "platform": "ios"
               },
               {
                 "badge": "鸿蒙",
@@ -4105,11 +4172,12 @@ const SITE_CONFIG = {
                 "desc": "未签名 hap，需要自签，教程 B 站自查。",
                 "links": [
                   {
-                    "name": "鸿蒙 GitHub 直链（ohos 未签名 hap）",
-                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ohos-unsigned.hap",
-                    "purpose": "鸿蒙未签名 hap。"
+                    "name": "鸿蒙 GitHub 直链（ohos 未签名 hap · v2.2.0）",
+                    "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ohos-unsigned.hap",
+                    "purpose": "鸿蒙未签名 hap（v2.2.0）。"
                   }
-                ]
+                ],
+                "platform": "harmony"
               }
             ]
           },
@@ -5298,8 +5366,43 @@ const SITE_CONFIG = {
   /* ============================================================
    * 3. 进度状态：读取、校验、持久化
    * ============================================================ */
+  const PHONE_PLATFORMS = [
+    { id: 'android', label: '安卓' },
+    { id: 'ios', label: '苹果' },
+    { id: 'harmony', label: '鸿蒙' }
+  ];
+  function normalizePhonePlatform(value) {
+    return (value === 'android' || value === 'ios' || value === 'harmony') ? value : 'android';
+  }
+  function getPhonePlatform() {
+    return normalizePhonePlatform(uiState && uiState.phonePlatform);
+  }
   function normalizeUi(raw) {
-    return { bgHidden: !!(raw && raw.bgHidden === true) };
+    return {
+      bgHidden: !!(raw && raw.bgHidden === true),
+      phonePlatform: normalizePhonePlatform(raw && raw.phonePlatform)
+    };
+  }
+  function stepImagesForPlatform(step) {
+    const images = Array.isArray(step.images) ? step.images : [];
+    const platform = getPhonePlatform();
+    return images.filter(function (img) {
+      return !img || typeof img !== 'object' || !img.platform || img.platform === platform;
+    });
+  }
+  function stepHasOnlyPlatformImages(step) {
+    const images = Array.isArray(step.images) ? step.images : [];
+    return images.length > 0 && images.every(function (img) { return img && typeof img === 'object' && !!img.platform; });
+  }
+  function renderPhonePlatformSwitchHtml() {
+    const active = getPhonePlatform();
+    return '<div class="phone-platform-bar card" role="group" aria-label="选择手机系统">' +
+      '<span class="phone-platform-label">手机系统</span>' +
+      '<div class="phone-platform-opts">' + PHONE_PLATFORMS.map(function (item) {
+        const isActive = item.id === active;
+        return '<button type="button" class="phone-platform-btn phone-platform-btn--' + item.id + (isActive ? ' is-active' : '') + '" data-action="select-phone-platform" data-platform="' + item.id + '" data-focus-key="phone-platform-' + item.id + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' + item.label + '</button>';
+      }).join('') + '</div>' +
+    '</div>';
   }
 
   /* 加载时按当前 SITE_CONFIG 校正进度：
@@ -5582,7 +5685,15 @@ const SITE_CONFIG = {
             (macIndex >= 0 ? '<button type="button" class="route-mac-btn" data-action="select-track" data-track-index="' + macIndex + '" data-focus-key="mac-route-btn" aria-label="进入 Mac 版安装教程">Mac 版</button>' : '') +
           '</span>';
         })() : '') +
-        (track.id === 'phone-dshgo' ? '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO 破甲')) + '</span></button>' : '') +
+        (track.id === 'phone-dshgo' ? (function () {
+          const activePhone = getPhonePlatform();
+          return '<span class="route-top-actions">' +
+            PHONE_PLATFORMS.map(function (item) {
+              return '<button type="button" class="route-platform-btn route-phone-btn--' + item.id + (item.id === activePhone ? ' is-active' : '') + '" data-action="select-phone-platform" data-platform="' + item.id + '" data-focus-key="home-phone-platform-' + item.id + '" aria-label="进入手机 ' + item.label + ' 安装分类">' + item.label + '</button>';
+            }).join('') +
+            '<button type="button" class="route-tool-btn" data-action="open-dshgo-guide" data-focus-key="dshgo-guide-btn">' + svgIcon('terminal') + '<span>' + esc(plainText((SITE_CONFIG.dshgoPurge || {}).buttonLabel, 'DSH GO 破甲')) + '</span></button>' +
+          '</span>';
+        })() : '') +
       '</div>' +
       '<h2 id="routeTitle' + index + '">' + richText(track.name, '路线 ' + trackLetter(index) + ' 名称') + '</h2>' +
       '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
@@ -5710,7 +5821,10 @@ const SITE_CONFIG = {
   /* 多种方法卡片：每种方法下面直接给出对应链接（SITE_CONFIG 的 step.methods，兼容旧 paths） */
   function renderMethodsHtml(step) {
     const cfg = getMethodConfig(step);
-    const items = getPathItems(step);
+    const phonePlatform = getPhonePlatform();
+    const items = getPathItems(step).filter(function (item) {
+      return !item || typeof item !== 'object' || !item.platform || item.platform === phonePlatform;
+    });
     if (!cfg || !items.length) return '';
     const title = plainText(cfg.title, '可选方法');
     const note = isPending(cfg.note) ? '' : '<p class="method-note">' + multiline(cfg.note, '') + '</p>';
@@ -5757,7 +5871,7 @@ const SITE_CONFIG = {
   }
 
   function renderImagesHtml(step, stepIndex) {
-    const images = Array.isArray(step.images) ? step.images : [];
+    const images = stepImagesForPlatform(step);
     if (!images.length && step.hideImages === true) return '';
     if (!images.length) {
       return '<div class="image-grid"><figure class="image-item">' +
@@ -5869,8 +5983,8 @@ const SITE_CONFIG = {
         '</section>'
       : '';
 
-    const imgs = Array.isArray(step.images) ? step.images : [];
-    const imagesFoldHtml = (step.hideImages === true && !imgs.length)
+    const imgs = stepImagesForPlatform(step);
+    const imagesFoldHtml = ((step.hideImages === true && !imgs.length) || (!imgs.length && stepHasOnlyPlatformImages(step)))
       ? ''
       : '<details class="fold-box images-fold" open>' +
           '<summary>' + svgIcon('image') + '<span class="fold-title">配图' + (imgs.length ? '（' + imgs.length + ' 张 · 点击放大）' : '') + '</span><span class="fold-meta" aria-hidden="true"></span></summary>' +
@@ -5917,6 +6031,7 @@ const SITE_CONFIG = {
 
     return '<section class="view track-view" aria-label="路线：' + esc(plainText(track.name, track.id === 'mac-codex' ? '路线 A · Mac 版' : '路线 ' + trackLetter(trackIndex))) + '">' +
       renderRouteHeadHtml(track, trackIndex, steps, stats) +
+      (track.id === 'phone-dshgo' ? renderPhonePlatformSwitchHtml() : '') +
       renderStepNavHtml(track, steps, stepIndex, p) +
       renderStepCardHtml(track, stepIndex, p) +
     '</section>';
@@ -6812,6 +6927,18 @@ const SITE_CONFIG = {
         } else {
           go({ screen: 'home' });
         }
+      } else if (action === 'select-phone-platform') {
+        const platform = actionEl.dataset.platform;
+        if (platform === 'android' || platform === 'ios' || platform === 'harmony') {
+          uiState.phonePlatform = platform;
+          saveUi();
+          if (currentView.screen === 'track' && currentView.trackId === 'phone-dshgo') {
+            renderView({ focusKey: 'phone-platform-' + platform });
+          } else {
+            const phoneIndex = getTracks().findIndex(function (t) { return t.id === 'phone-dshgo'; });
+            if (phoneIndex >= 0) handleSelectTrack(phoneIndex);
+          }
+        }
       } else if (action === 'select-track') {
         handleSelectTrack(Number(actionEl.dataset.trackIndex));
       } else if (action === 'goto-step') {
@@ -6948,7 +7075,7 @@ const SITE_CONFIG = {
       uiState = normalizeUi(readJson(STORAGE_KEYS.ui, null));
     } else {
       progressState = createEmptyProgress();
-      uiState = { bgHidden: false };
+      uiState = { bgHidden: false, phonePlatform: 'android' };
     }
     storageBanner.hidden = storageAvailable;
 
