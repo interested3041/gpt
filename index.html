@@ -2206,6 +2206,21 @@ body { font-size: 15px; }
 .route-mac-btn:hover { background: #d9f8ef; border-color: rgba(15, 118, 110, .5); }
 .route-limit-line { display: flex; margin: -6px 0 14px; }
 .route-limit-line .route-limit-note { margin-left: 0; }
+.route-default-line { display: flex; margin: -6px 0 14px; }
+.route-default-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(79, 95, 240, .26);
+  background: #eef1ff;
+  color: #3f4bd8;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.route-default-tag--android { border-color: rgba(15, 118, 110, .28); background: #ecfdf8; color: #0f766e; }
 .route-limit-note {
   margin-left: auto;
   display: inline-flex;
@@ -3704,7 +3719,7 @@ const SITE_CONFIG = {
       "id": "phone-dshgo",
       "name": "手机 DSH GO 安装教程（安卓）",
       "icon": "phone",
-      "desc": "安卓手机默认安装路线：先装 Clash Meta、导入订阅并开启代理，再装 DSH GO。Apple / 鸿蒙请点卡片右上角对应按钮进入专属路线。与电脑路线进度互不影响，随时可以切换。",
+      "desc": "安卓手机默认安装路线：先装 Clash Meta、导入订阅并开启代理，再装 DSH GO。iOS / 鸿蒙请点卡片右上角对应按钮进入专属路线。与电脑路线进度互不影响，随时可以切换。",
       "notice": {
         "title": "使用前必读（很重要）",
         "items": [
@@ -6774,7 +6789,7 @@ const SITE_CONFIG = {
         (track.id === 'pc-codex' ? (function () {
           const macIndex = getTracks().findIndex(function (t) { return t.id === 'mac-codex'; });
           return '<span class="route-top-actions">' +
-            '<button type="button" class="route-platform-btn" data-action="select-track" data-track-index="' + index + '" data-focus-key="win64-route-btn" aria-label="进入 64 位 Windows 安装教程">64 位 Windows</button>' +
+            '<span class="route-limit-note" role="note" title="Clash Verge、ChatGPT 桌面版和 CC Switch 官方都没有 32 位 Windows 安装包">32 位系统不能安装</span>' +
             (macIndex >= 0 ? '<button type="button" class="route-mac-btn" data-action="select-track" data-track-index="' + macIndex + '" data-focus-key="mac-route-btn" aria-label="进入 Mac 版安装教程">Mac点我</button>' : '') +
           '</span>';
         })() : '') +
@@ -6790,7 +6805,8 @@ const SITE_CONFIG = {
       '</div>' +
       '<h2 id="routeTitle' + index + '">' + richText(track.name, '路线 ' + trackLetter(index) + ' 名称') + '</h2>' +
       '<p class="route-desc">' + multiline(track.desc, '路线简介写在这里：适合谁、做完能得到什么。') + '</p>' +
-      (track.id === 'pc-codex' ? '<div class="route-limit-line" role="note" title="Clash Verge、ChatGPT 桌面版和 CC Switch 官方都没有 32 位 Windows 安装包"><span class="route-limit-note">32 位系统不能安装</span></div>' : '') +
+      (track.id === 'pc-codex' ? '<div class="route-default-line"><span class="route-default-tag">64 位 Windows</span></div>' : '') +
+      (track.id === 'phone-dshgo' ? '<div class="route-default-line"><span class="route-default-tag route-default-tag--android">Android</span></div>' : '') +
       '<div class="route-progress">' +
         '<div class="progress-meta">' +
           '<span>' + esc(subText) + '</span>' +
