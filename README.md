@@ -252,7 +252,7 @@ links: [
 - 换源直链 ①：`https://gh.dpik.top/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe`
 - 换源直链 ②：`https://gh-proxy.com/https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe`
 - 百度网盘：`https://pan.baidu.com/s/148U3tRbFK23tEnX2Gc9VYA?pwd=r4db`
-- 临时订阅：`https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596`
+- 临时订阅：已关闭在线免费直链提供（防止恶意盗用消耗流量），改为加微信 `_gptinstall` 备注来意免费领取并导入。
 - 忍者云专属注册：`https://app5.ninjacloud.online/register?code=KQFasPbo`
 - 备用机场注册：`https://url.didiaolink.top/#/desxa4?code=DDeGk4nR`
 - ChatGPT 下载：`https://chatgpt.com/zh-Hans-CN/download/`

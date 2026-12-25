@@ -903,6 +903,8 @@ a:hover { color: var(--primary-600); }
   border: 1.5px solid #e6eaf7;
 }
 .link-card.is-pending { border-style: dashed; background: #fafbff; }
+.link-card.is-wechat-claim { border-color: rgba(15, 145, 110, .28); background: #f2fcf8; }
+.link-card.is-wechat-claim .link-icon { color: #0f916e; border-color: rgba(15, 145, 110, .22); }
 .link-icon {
   width: 38px; height: 38px;
   flex: none;
@@ -2748,7 +2750,7 @@ const SITE_CONFIG = {
                 "level": "danger"
               },
               "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
-              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "页面里的临时订阅链接已改为加微信免费领取（防止被恶意盗用消耗流量），拿到后请勿外传；链接随时可能失效、限速，想更稳定请尽早自备机场。",
               "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
             "countdown": 5,
@@ -2847,11 +2849,9 @@ const SITE_CONFIG = {
           ],
           "links": [
             {
-              "name": "临时免费订阅链接",
-              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
-              "purpose": "复制后粘贴到 Clash Verge「订阅」页导入。",
-              "copyOnly": true,
-              "copyLabel": "复制订阅链接"
+              "name": "临时订阅链接（加微信免费领取）",
+              "wechatClaim": true,
+              "purpose": "防止被恶意盗用消耗流量，已关闭在线免费提供。加我微信（备注来意），免费发给你导入。"
             }
           ],
           "images": [
@@ -2903,11 +2903,11 @@ const SITE_CONFIG = {
               ]
             }
           ],
-          "warning": "临时订阅是免费共享的，[[red:随时可能失效或限速]]；想更稳定可在第 4 步注册自己的机场（可选）。",
+          "warning": "微信领取的临时订阅，[[red:随时可能失效或限速]]；想更稳定可在第 4 步注册自己的机场（可选）。",
           "tip": "粘贴时不要带空格或换行；没出现卡片就重新复制完整链接再导入。",
           "verify": "「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。",
           "instructions": [],
-          "linksTitle": "订阅链接（只复制，不打开）"
+          "linksTitle": "临时订阅链接（加微信免费领取）"
         },
         {
           "id": "s3",
@@ -3744,7 +3744,7 @@ const SITE_CONFIG = {
                 "level": "danger"
               },
               "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
-              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "页面里的临时订阅链接已改为加微信免费领取（防止被恶意盗用消耗流量），拿到后请勿外传；链接随时可能失效、限速，想更稳定请尽早自备机场。",
               "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
             "countdown": 5,
@@ -3820,11 +3820,9 @@ const SITE_CONFIG = {
           ],
           "links": [
             {
-              "name": "临时免费订阅链接",
-              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
-              "purpose": "复制后按配图导入手机 Clash。",
-              "copyOnly": true,
-              "copyLabel": "复制订阅链接"
+              "name": "临时订阅链接（加微信免费领取）",
+              "wechatClaim": true,
+              "purpose": "防止被恶意盗用消耗流量，已关闭在线免费提供。加我微信（备注来意），免费发给你导入。"
             },
             {
               "name": "ChatGPT 网页版（测试代理）",
@@ -3856,7 +3854,7 @@ const SITE_CONFIG = {
             },
             {
               "src": "assets/clash-meta-url.jpg",
-              "caption": "图 2（安卓 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
+              "caption": "图 2（安卓 Clash Meta）：把微信领取后复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
               "width": 1272,
               "height": 2772,
               "annotations": [
@@ -3889,11 +3887,11 @@ const SITE_CONFIG = {
               ]
             }
           ],
-          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "warning": "微信领取的临时订阅，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
           "tip": "如果导入失败，先检查链接是否复制完整（不要带空格）；点「配置」页卡片可切换订阅。",
           "verify": "Clash Meta 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
           "instructions": [],
-          "linksTitle": "订阅与测试"
+          "linksTitle": "订阅链接（加微信免费领取）与测试"
         },
         {
           "id": "b3",
@@ -4140,7 +4138,7 @@ const SITE_CONFIG = {
                 "level": "danger"
               },
               "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
-              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "页面里的临时订阅链接已改为加微信免费领取（防止被恶意盗用消耗流量），拿到后请勿外传；链接随时可能失效、限速，想更稳定请尽早自备机场。",
               "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
             "countdown": 5,
@@ -4247,20 +4245,65 @@ const SITE_CONFIG = {
           ],
           "links": [
             {
-              "name": "临时免费订阅链接",
-              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
-              "purpose": "复制后粘贴到 Clash Verge「订阅」页导入。",
-              "copyOnly": true,
-              "copyLabel": "复制订阅链接"
+              "name": "临时订阅链接（加微信免费领取）",
+              "wechatClaim": true,
+              "purpose": "防止被恶意盗用消耗流量，已关闭在线免费提供。加我微信（备注来意），免费发给你导入。"
             }
           ],
-          "images": [],
-          "hideImages": true,
-          "warning": "临时订阅是免费共享的，[[red:随时可能失效或限速]]；想更稳定可在第 4 步注册自己的机场（可选）。",
+          "images": [
+            {
+              "src": "assets/clash-subscribe.png",
+              "caption": "Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。",
+              "width": 1181,
+              "height": 907,
+              "annotations": [
+                {
+                  "box": [
+                    0.0152,
+                    0.2944,
+                    0.2049,
+                    0.3605
+                  ],
+                  "text": "① 点「订阅」",
+                  "at": [
+                    0.17,
+                    0.42
+                  ]
+                },
+                {
+                  "box": [
+                    0.2269,
+                    0.1345,
+                    0.834,
+                    0.1797
+                  ],
+                  "text": "② 粘贴订阅链接",
+                  "at": [
+                    0.42,
+                    0.225
+                  ]
+                },
+                {
+                  "box": [
+                    0.8433,
+                    0.1367,
+                    0.9111,
+                    0.1786
+                  ],
+                  "text": "③ 点「导入」",
+                  "at": [
+                    0.82,
+                    0.235
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "微信领取的临时订阅，[[red:随时可能失效或限速]]；想更稳定可在第 4 步注册自己的机场（可选）。",
           "tip": "粘贴时不要带空格或换行；没出现卡片就重新复制完整链接再导入。官方安装包已签名/公证，不用自己弄证书。",
           "verify": "「订阅」页面出现机场卡片，卡片上能看到剩余流量与更新时间。",
           "instructions": [],
-          "linksTitle": "订阅链接（只复制，不打开）"
+          "linksTitle": "临时订阅链接（加微信免费领取）"
         },
         {
           "id": "m3",
@@ -4761,7 +4804,7 @@ const SITE_CONFIG = {
                 "level": "danger"
               },
               "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
-              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "页面里的临时订阅链接已改为加微信免费领取（防止被恶意盗用消耗流量），拿到后请勿外传；链接随时可能失效、限速，想更稳定请尽早自备机场。",
               "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
             "countdown": 5,
@@ -4865,11 +4908,9 @@ const SITE_CONFIG = {
           ],
           "links": [
             {
-              "name": "临时免费订阅链接",
-              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
-              "purpose": "复制后按配图导入手机 Clash。",
-              "copyOnly": true,
-              "copyLabel": "复制订阅链接"
+              "name": "临时订阅链接（加微信免费领取）",
+              "wechatClaim": true,
+              "purpose": "防止被恶意盗用消耗流量，已关闭在线免费提供。加我微信（备注来意），免费发给你导入。"
             },
             {
               "name": "ChatGPT 网页版（测试代理）",
@@ -4877,8 +4918,56 @@ const SITE_CONFIG = {
               "purpose": "点「打开」能进入 ChatGPT 页面，就说明代理已生效。"
             }
           ],
-          "images": [],
-          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "images": [
+            {
+              "src": "assets/clash-subscribe.png",
+              "caption": "Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。",
+              "width": 1181,
+              "height": 907,
+              "annotations": [
+                {
+                  "box": [
+                    0.0152,
+                    0.2944,
+                    0.2049,
+                    0.3605
+                  ],
+                  "text": "① 点「订阅」",
+                  "at": [
+                    0.17,
+                    0.42
+                  ]
+                },
+                {
+                  "box": [
+                    0.2269,
+                    0.1345,
+                    0.834,
+                    0.1797
+                  ],
+                  "text": "② 粘贴订阅链接",
+                  "at": [
+                    0.42,
+                    0.225
+                  ]
+                },
+                {
+                  "box": [
+                    0.8433,
+                    0.1367,
+                    0.9111,
+                    0.1786
+                  ],
+                  "text": "③ 点「导入」",
+                  "at": [
+                    0.82,
+                    0.235
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "微信领取的临时订阅，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
           "tip": "Clash Mi 的菜单名称可能随版本略有差异：找「配置 / 订阅 / Profile」里的 URL 导入即可。",
           "verify": "Clash Mi 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
           "instructions": [
@@ -4886,8 +4975,7 @@ const SITE_CONFIG = {
             "粘贴上面的临时订阅链接并保存，回到首页启用该配置。",
             "允许 VPN 连接，测延迟后打开 ChatGPT 网页验证代理已生效。"
           ],
-          "linksTitle": "订阅与测试",
-          "hideImages": true
+          "linksTitle": "订阅链接（加微信免费领取）与测试"
         },
         {
           "id": "i3",
@@ -5140,7 +5228,7 @@ const SITE_CONFIG = {
                 "level": "danger"
               },
               "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
-              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "页面里的临时订阅链接已改为加微信免费领取（防止被恶意盗用消耗流量），拿到后请勿外传；链接随时可能失效、限速，想更稳定请尽早自备机场。",
               "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
             "countdown": 5,
@@ -5216,11 +5304,9 @@ const SITE_CONFIG = {
           ],
           "links": [
             {
-              "name": "临时免费订阅链接",
-              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
-              "purpose": "复制后按配图导入手机 Clash。",
-              "copyOnly": true,
-              "copyLabel": "复制订阅链接"
+              "name": "临时订阅链接（加微信免费领取）",
+              "wechatClaim": true,
+              "purpose": "防止被恶意盗用消耗流量，已关闭在线免费提供。加我微信（备注来意），免费发给你导入。"
             },
             {
               "name": "ChatGPT 网页版（测试代理）",
@@ -5252,7 +5338,7 @@ const SITE_CONFIG = {
             },
             {
               "src": "assets/clash-meta-url.jpg",
-              "caption": "图 2（兼容安卓版 Clash Meta）：把上一步复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
+              "caption": "图 2（兼容安卓版 Clash Meta）：把微信领取后复制的临时订阅链接粘贴到「配置 URL」，再点「确认」保存。",
               "width": 1272,
               "height": 2772,
               "annotations": [
@@ -5285,11 +5371,11 @@ const SITE_CONFIG = {
               ]
             }
           ],
-          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "warning": "微信领取的临时订阅，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
           "tip": "导入失败时先检查链接是否复制完整（不要带空格）；点「配置」页卡片可切换订阅。",
           "verify": "Clash Meta 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
           "instructions": [],
-          "linksTitle": "订阅与测试"
+          "linksTitle": "订阅链接（加微信免费领取）与测试"
         },
         {
           "id": "hc3",
@@ -5536,7 +5622,7 @@ const SITE_CONFIG = {
                 "level": "danger"
               },
               "如果确实需要用，请改用手机热点等非校园网网络，并自行承担由此产生的风险与责任。",
-              "页面里的订阅链接是临时免费共享的，随时可能失效、限速或被他人用完流量，请尽早自备机场。",
+              "页面里的临时订阅链接已改为加微信免费领取（防止被恶意盗用消耗流量），拿到后请勿外传；链接随时可能失效、限速，想更稳定请尽早自备机场。",
               "本页面不对第三方软件、下载镜像与订阅服务的可用性、安全性做任何担保，下载与使用风险自负。"
             ],
             "countdown": 5,
@@ -5610,11 +5696,9 @@ const SITE_CONFIG = {
           ],
           "links": [
             {
-              "name": "临时免费订阅链接",
-              "url": "https://sub.universalnetwork.online/s/162f3dce1f3259c0f29329d25fd6a596",
-              "purpose": "复制后按配图导入手机 Clash。",
-              "copyOnly": true,
-              "copyLabel": "复制订阅链接"
+              "name": "临时订阅链接（加微信免费领取）",
+              "wechatClaim": true,
+              "purpose": "防止被恶意盗用消耗流量，已关闭在线免费提供。加我微信（备注来意），免费发给你导入。"
             },
             {
               "name": "ChatGPT 网页版（测试代理）",
@@ -5622,8 +5706,56 @@ const SITE_CONFIG = {
               "purpose": "点「打开」能进入 ChatGPT 页面，就说明代理已生效。"
             }
           ],
-          "images": [],
-          "warning": "临时订阅免费共享，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
+          "images": [
+            {
+              "src": "assets/clash-subscribe.png",
+              "caption": "Clash Verge「订阅」页：左侧订阅 → 顶部输入框粘贴链接 → 点右侧「导入」。",
+              "width": 1181,
+              "height": 907,
+              "annotations": [
+                {
+                  "box": [
+                    0.0152,
+                    0.2944,
+                    0.2049,
+                    0.3605
+                  ],
+                  "text": "① 点「订阅」",
+                  "at": [
+                    0.17,
+                    0.42
+                  ]
+                },
+                {
+                  "box": [
+                    0.2269,
+                    0.1345,
+                    0.834,
+                    0.1797
+                  ],
+                  "text": "② 粘贴订阅链接",
+                  "at": [
+                    0.42,
+                    0.225
+                  ]
+                },
+                {
+                  "box": [
+                    0.8433,
+                    0.1367,
+                    0.9111,
+                    0.1786
+                  ],
+                  "text": "③ 点「导入」",
+                  "at": [
+                    0.82,
+                    0.235
+                  ]
+                }
+              ]
+            }
+          ],
+          "warning": "微信领取的临时订阅，[[red:随时可能失效或限速]]；想更稳定可做下一步（可选）。[[red:禁止校园网]]，需要时用手机热点。",
           "tip": "ClashBox 不同版本界面略有差异：找「配置 / 订阅 / URL 导入」入口即可。",
           "verify": "ClashBox 已导入订阅、允许 VPN 并连接成功（节点有延迟数值）。",
           "instructions": [
@@ -5631,8 +5763,7 @@ const SITE_CONFIG = {
             "粘贴上面的临时订阅链接并保存。",
             "回到首页启用该配置，允许 VPN 后测延迟；再打开 ChatGPT 网页验证。"
           ],
-          "linksTitle": "订阅与测试",
-          "hideImages": true
+          "linksTitle": "订阅链接（加微信免费领取）与测试"
         },
         {
           "id": "hn3",
@@ -6110,7 +6241,7 @@ const SITE_CONFIG = {
         (Array.isArray(m.links) ? m.links : []).forEach(function (l) { methodLinks.push(l); });
       });
       const allLinks = links.concat(methodLinks);
-      if (allLinks.some(function (link) { return !link || isPending(link.name) || isPending(link.purpose) || !validUrl(link.url); })) return true;
+      if (allLinks.some(function (link) { if (link && link.wechatClaim === true) return !!(isPending(link.name) || isPending(link.purpose)); return !link || isPending(link.name) || isPending(link.purpose) || !validUrl(link.url); })) return true;
       if (!methodItems.length && step.hideLinks !== true && !links.length) return true;
       if (methodItems.some(function (m) { return isPending(m.title); })) return true;
       const images = Array.isArray(step.images) ? step.images : [];
@@ -6325,6 +6456,26 @@ const SITE_CONFIG = {
         svgIcon('external') + '<span>打开</span></a>' + copyBtn;
   }
   function renderLinkCardHtml(safeLink) {
+    if (safeLink.wechatClaim === true) {
+      const wx = String((SITE_CONFIG.contact || {}).wechat || '').trim();
+      const claimName = plainText(safeLink.name, '临时订阅链接');
+      const claimPurpose = isPending(safeLink.purpose) ? '' : String(safeLink.purpose == null ? '' : safeLink.purpose).trim();
+      const claimBtn = wx
+        ? '<button type="button" class="btn btn-primary btn-sm" data-action="copy-text" data-text="' + esc(wx) + '" data-toast="微信号已复制" aria-label="复制微信号 ' + esc(wx) + ' 免费领取临时订阅链接">' +
+            svgIcon('copy') + '<span class="copy-label">复制微信号免费领取</span></button>'
+        : '';
+      return '<div class="link-card is-wechat-claim">' +
+        '<span class="link-icon" aria-hidden="true">' + svgIcon('link') + '</span>' +
+        '<div class="link-main">' +
+          '<div class="link-head">' +
+            '<span class="link-name">' + richText(safeLink.name, '链接名称') + '</span>' +
+            (wx ? '<span class="link-host">微信 ' + esc(wx) + '</span>' : '') +
+          '</div>' +
+          (claimPurpose ? '<p class="link-purpose">' + multiline(safeLink.purpose, '') + '</p>' : '') +
+          '<div class="link-actions">' + claimBtn + '</div>' +
+        '</div>' +
+      '</div>';
+    }
     const url = validUrl(safeLink.url);
     const host = url ? hostOf(url) : '';
     const nameText = plainText(safeLink.name, '链接名称');
